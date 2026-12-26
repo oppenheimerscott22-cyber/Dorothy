@@ -1,0 +1,58 @@
+name: Windows portable release
+on:
+  push:
+    tags: ['v1.4.1']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+          architecture: x64
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.400'
+      - name: Build ZIP, re-extract and run offline engine and desktop tests
+        run: python -I -B -X utf8 packaging/portable.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portable
+          path: dist/Dorothy-1.4.1-windows-x64.zip*
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
+  publish:
+    needs: build
+    if: github.ref == 'refs/tags/v1.4.1' && github.repository == 'oppenheimerscott22-cyber/Dorothy'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: packaging
+      - uses: actions/download-artifact@v4
+        with:
+          name: portable
+          path: dist
+      - name: Publish verified files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          sha256sum -c Dorothy-1.4.1-windows-x64.zip.sha256
+          gh release create v1.4.1 --verify-tag --repo "$GITHUB_REPOSITORY" --latest \
+            --title "Dorothy 1.4.1 · Windows x64 免安装版" \
+            --notes-file ../packaging/release.md Dorothy-1.4.1-windows-x64.zip Dorothy-1.4.1-windows-x64.zip.sha256

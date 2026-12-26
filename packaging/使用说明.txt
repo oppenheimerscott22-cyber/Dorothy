@@ -1,0 +1,12 @@
+Dorothy 1.4.1 · Windows x64 免安装版
+
+1. 右键 ZIP → 全部提取，选择可写、较短的路径，例如 C:\Apps。不要在压缩包里直接运行。
+2. 进入解压的文件夹，双击 Dorothy.exe。无需安装 Python、.NET、PyTorch、Docker 或显卡驱动。
+3. 首次本地加载会花一点时间。默认仅本地，不用填 API 密钥。睡着后请先发“醒醒”。
+4. 程序和 engine、model、runtime 文件夹必须保持在一起。请预留至少 2 GB 可用空间。
+5. 使用后产生的 local 文件夹含私人经历。升级前请在“档案”页备份，解压新版到新目录后导入。不要上传个人数据。
+
+适用于 Windows 10/11 x64 近期版本和支持 PyTorch CPU 的处理器。此版本未做代码签名。
+下载、校验和及问题反馈：https://github.com/oppenheimerscott22-cyber/Dorothy/releases
+项目自有代码与模型按 MIT 授权。Python 和各依赖的许可见 runtime 下的 LICENSE 及 *.dist-info 目录。
+.NET 许可见 notices。随附的 Microsoft Visual C++ 运行库是应用依赖，不属于本项目 MIT 许可。

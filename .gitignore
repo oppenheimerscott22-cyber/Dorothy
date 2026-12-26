@@ -23,3 +23,5 @@ obj/
 build-local/
 TestResults/
 *.tmp
+.portable-cache/
+dist/
