@@ -1,5 +1,7 @@
 # Windows 便携版构建与更新
 
+**1.5.0 主入口**：Windows x64 + CPython 3.14.7（含 Tk 9）+ .NET 10 SDK + Git LFS。在根目录运行 `py -3.14 -I -B -X utf8 continuity/build_v5f.py release`。脚本在干净副本上集成面板、渠道、运行时与原引擎，校验 ZIP 解压、UI、IPC、隔离演练和模拟升级。参阅[专号使用说明](../continuity/README.md)与[发行工作流](../.github/workflows/portable.yml)。下面直接运行 portable.py 的说明仅用于重现 1.4.2 基线。
+
 旧版首次升级：先备份并退出，将新版解压到全新目录。首次运行前，把旧版完整的 local 文件夹复制到新版 Dorothy.exe 旁边（不是 local/local），保留原目录。请使用同一 Windows 账户。以后始终启动最外层 Dorothy.exe。
 
 便携版默认每天向 GitHub 检查一次正式版，后台下载并核对 SHA-256，正常退出、下次启动时备份并试读档案，成功后切换。点击「版本 · 更新」可关闭自动检查。更新请求不发送聊天或记忆。启动器从 .dorothy-updates/active 选择程序，数据始终在最外层 local。备份在 .dorothy-updates/backups，未加密。不要共享整个安装目录。手动回退时先退出、另存整个目录，再在新目录解压旧版并复制兼容的备份为 local；旧备份不含之后的对话。

@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v1.5.0) · 多渠道陪伴与专号值守
+
+- 便携版内置值守面板与运行环境，不再绑定开发机路径。保留七层拟脑结构与原数值模型。
+- QQ／抖音指定私聊与桌面单写入同步：输入分级、跨渠道去重、回执确认、睡眠暂停及未决核对。
+- 独立授权点赞、关注、评论和原创作品发布。公开经历与私聊分开，先预演，允许不行动；不把平台点击成功当作正奖励。
+- [接入方法与限制](continuity/README.md) · [发布说明](packaging/release-1.5.md)。未用真实账号试发。
+
 ## [1.4.2](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v1.4.2) · 自动更新与档案保护
 
 - 便携版默认每天向 GitHub 检查一次正式版，后台下载并核对 SHA-256，正常退出、下次启动时备份并试读档案，成功后切换。点击「版本 · 更新」可关闭自动检查。更新请求不发送聊天或记忆。

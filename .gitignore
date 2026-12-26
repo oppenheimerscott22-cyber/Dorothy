@@ -26,3 +26,11 @@ TestResults/
 .portable-cache/
 .dorothy-updates/
 dist/
+*.dpapi
+v5f.active
+v5f.ready
+v5f.resume
+browser-*/
+DorothyChannelsPilot/
+*.mp4
+*.dmp
