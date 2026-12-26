@@ -1,0 +1,147 @@
+{
+  "ok": true,
+  "tests": 213,
+  "suites": [
+    {
+      "suite": "test_adaptive_reliability.py",
+      "tests": 9,
+      "passed": true
+    },
+    {
+      "suite": "test_commands.py",
+      "tests": 5,
+      "passed": true
+    },
+    {
+      "suite": "test_desktop.py",
+      "tests": 18,
+      "passed": true
+    },
+    {
+      "suite": "test_dialogue.py",
+      "tests": 21,
+      "passed": true
+    },
+    {
+      "suite": "test_encounter.py",
+      "tests": 9,
+      "passed": true
+    },
+    {
+      "suite": "test_inbox.py",
+      "tests": 23,
+      "passed": true
+    },
+    {
+      "suite": "test_integration.py",
+      "tests": 9,
+      "passed": true
+    },
+    {
+      "suite": "test_intent.py",
+      "tests": 11,
+      "passed": true
+    },
+    {
+      "suite": "test_model_path.py",
+      "tests": 7,
+      "passed": true
+    },
+    {
+      "suite": "test_offline.py",
+      "tests": 19,
+      "passed": true
+    },
+    {
+      "suite": "test_providers.py",
+      "tests": 18,
+      "passed": true
+    },
+    {
+      "suite": "test_references.py",
+      "tests": 5,
+      "passed": true
+    },
+    {
+      "suite": "test_reliability.py",
+      "tests": 11,
+      "passed": true
+    },
+    {
+      "suite": "test_rescue.py",
+      "tests": 1,
+      "passed": true
+    },
+    {
+      "suite": "test_resonance.py",
+      "tests": 17,
+      "passed": true
+    },
+    {
+      "suite": "test_reverberation.py",
+      "tests": 5,
+      "passed": true
+    },
+    {
+      "suite": "test_snapshot.py",
+      "tests": 11,
+      "passed": true
+    },
+    {
+      "suite": "test_transcripts.py",
+      "tests": 14,
+      "passed": true
+    }
+  ],
+  "unchanged": true,
+  "inventory": {
+    "model/SHA256SUMS": "bcedf6f1394d8379a0e606c379f31053b93922346bf0619dadd684995e5841b4",
+    "engine/adaptive_reliability.py": "ac32bf8e9b872eb2b0874aa79235eb6d4ecda38764aafd6748f1cc427ce490ac",
+    "engine/affinity.py": "106db88ccd25142539da540cf593bdfe7cf78f5fd0c57f218efc33bb57197da2",
+    "engine/body.py": "1596424a56682a15499ee2e865f34d636a01fe56e01ee437812dbb6cdf5beaed",
+    "engine/checkpoint.py": "43451679b4dff4c7770df217dc3a1d80571b9da4eeeee926f0afa21c3b8922d5",
+    "engine/core.py": "ec9b63cc57fafc6e9b9a80603546ed8b5319f35febc02965e32f4ded112273ee",
+    "engine/dialogue.py": "490cd0434ba814110fe3a03e39d844596d1996e9a29edc27106cf475aae51551",
+    "engine/domain_head.py": "d982821daac0f5280041a2d6f519b1e849c6df3f315db38052e2177eb7241f8c",
+    "engine/encounter.py": "0930868d0aa8627912bfef2f7b7c8655b7bd3e39f24bf1d254e31754ab27903b",
+    "engine/episodes.py": "ecb015d7a9add5f9adc42a3044cd504746271d65a33e113115ab95f193f14e1e",
+    "engine/horizon.py": "28679cd9dd4d8338b36517c9d7b82be2d878b0778cc6e224ef838961cb0c26f2",
+    "engine/inbox.py": "ccb1269ae09069b338d4601a20117db746e5ccfe875328534cf52d30c59a089b",
+    "engine/ipc.py": "3daa5efab043740b01ea26e265088423e693449a9854a6ba8d5d209ebe53253f",
+    "engine/language.py": "a9cadfe96435072a4235317156b518bb0af30892e5f1b7800f138604c109d264",
+    "engine/plastic.py": "d381418418b42fac73f51628db34b3ff05b434c9f557af41ce2c11fa58d0c7a9",
+    "engine/profile_archive.py": "6acfcea3c2da820ccc62fc06abebd362fe6253354e60caa76b61148831e2b69a",
+    "engine/providers.py": "a465acb705e46e5383648e094f4e39d24965e050759d7db04d2f9624e3b1f47d",
+    "engine/reading.py": "b2e8442850d8013e2667ae9e0fb7bef278374a786397fb7f46b7eb98fef8ef7f",
+    "engine/reliability.py": "e8afba446d44d3ba658b74aa039eed959d042fd7060aeb9ca39e5a036a53f4c3",
+    "engine/resonance.py": "6c4a9dd8d7f77817f96163fe746a900078e25d5ad32589e3f2e4a9a4bc2c8a3b",
+    "engine/reverberation.py": "188359667dadf58d824fd87d168d55b64a427004d0cbf15aa0cb679c66542196",
+    "engine/skills.py": "8ea317de6aeb20834b2d44b4081fbb153077803642e11b8532e8659d644711f1",
+    "engine/sources.py": "87fce2aa0a4a1cc35c19b5489c418f6d3b3c6b833dcd06e3b53ac9a6cc7f938e",
+    "engine/storage.py": "d6b09f52ca4a818c093390ac6a78bdc677d672b7ee51a8be6b64670cbe830c3b",
+    "engine/transcripts.py": "83f3255632ecdf08c72d9c2aea1f8d3379f87aa1a1af4e2b8accf7b6c14067b2",
+    "engine/residual.npz": "8e468fc73307e84b7ae2c635d086c77d4df08d83fcaf4555cff98808ccb11f31",
+    "tests/test_adaptive_reliability.py": "324283d2e0bd5b1901ae031592591d65a62e80c1f28e76868cc22ce674540659",
+    "tests/test_commands.py": "3405ed8c63bfb2059aeba754860559e37057f287c5ddfbbffe281e6418a1e3f8",
+    "tests/test_desktop.py": "26ba95cb8d3212d042612e7b1930d8d0694154b0852ce05a5527b791cdd6ee30",
+    "tests/test_dialogue.py": "ebe2f771d0cd19b2a3b1773c6c87a1a1774689c4e5aadaeeaf5da5905b57f60f",
+    "tests/test_encounter.py": "0d20e123ca958afdee7dbd9b4074f736a769a720a8115ccce09cbca9baf3aabb",
+    "tests/test_inbox.py": "c35ec8f05a2f002c4a18a57889eba724ab4d605deb720a2a98202d36a2872783",
+    "tests/test_integration.py": "728cdc7d6e7a3d6e513f4a18fa6c83f646c01c734d491c377d279f2d5ca8c713",
+    "tests/test_intent.py": "48ed54971cec3732a0d8d9b564f25fb6509a90ba65db29804d1b59bfdc00428d",
+    "tests/test_model_path.py": "ed58acaddbbc3dc2933a4727c8f91ce1083f8f3e9ed52e5c813664a56e47f008",
+    "tests/test_offline.py": "561f0cac35a1fa8e3e1cd7cea46d5526cba8505e0a658979d777dd4fc03ff40c",
+    "tests/test_providers.py": "b888605693e72717447ad6b83c5c28d542d40129c5410c20074199b98daaeae3",
+    "tests/test_references.py": "7f43c241bf9141784615de8dc4f65666952891fb0e84d3dd93dcd68dc3c70326",
+    "tests/test_reliability.py": "8108861e0bc66a82571d291deb059de25abfbe2368af55c0edb9ba2e289611fe",
+    "tests/test_rescue.py": "344b3776acd6978a4a553c7e480e99cb4dfa47e3cedd9e633eac63863847602a",
+    "tests/test_resonance.py": "b7f5279db1cd6005a8ae7e04067ed1c769ad60e12ff1954ef93a18bc91965f34",
+    "tests/test_reverberation.py": "5ea3a80df1a9ba36899cc5c605ec60e88639ff6e41d80f4457b661eeb20b1897",
+    "tests/test_snapshot.py": "ac169afbf836e6f24ab31cbf29219d1db25155bca45cbf4c7edccb1ed9e48786",
+    "tests/test_transcripts.py": "9a3821c9d554133c6c06dac5b6b1a9af4c47e37e98adb9c8c695757c9a2f50ea",
+    "tests/run_all.py": "fe0423cf532135e1d5c6820f9dabda40f327c9608109ab0a7269dfd7c8c8dced"
+  },
+  "python": "3.14.7",
+  "platform": "win32",
+  "note": "Fresh test profiles, Windows CPU. External language responses are test doubles. No real user chat or paid requests."
+}

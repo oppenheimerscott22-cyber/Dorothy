@@ -1,0 +1,22 @@
+{
+  "name": "Dorothy V4E / offline numerical re-encounter",
+  "seeds": [7311,7321,7331],
+  "exposure_block": 8,
+  "unit": 0.035,
+  "train": {"seed": 461011, "lives": 768, "blocks": 128},
+  "valid": {"seed": 461017, "lives": 160, "blocks": 128},
+  "optimizer": {"epochs": 64, "batch": 64, "lr": 0.004, "clip": 2, "weight_decay": 0.001, "objective": "isotropic Gaussian NLL plus normalized delayed MSE", "pick": "lowest validation delayed MSE"},
+  "half_life_grid_for_baseline_in_events": [1,4,8,16,32,64,128,256,512,1024,4096],
+  "motor": {"capacity_per_action": 32, "minimum_per_action": 2, "calibration_steps": 64, "online_steps": 64, "inverse_steps": 16, "inverse_lr": 1.0, "ridge": 0.04},
+  "test": {"seed": 462019, "pairs": 256, "early": 640, "shared": 160, "reverse": 640, "shared_again": 160, "short_early": 64, "future": 8, "action_count": 2},
+  "external": {"seed": 463013, "lives": 192, "blocks": 157},
+  "bootstrap": {"seed": 464011, "iterations": 4000, "unit": "whole pair after averaging across the three models; independent life for external check"},
+  "accept": {
+    "judgment": "Lower 95% CI of relative improvement in delayed MSE over the unaltered D3 immediate forecast > 0 at BOTH 800 and 1600. Compare also raw mean and validation-selected exponential baseline; superiority over these is a separate question.",
+    "preference": "At BOTH 800 and 1600, lower 95% CI of mean absolute action-0 probability difference > 0.10 AND same-draw actual first action disagreement > 0.10. No normative best action.",
+    "causality": "At BOTH checkpoints, clearing only slow memory removes > 80% of probability separation and exchanging only slow memory transfers > 80% (lower bootstrap limits), with current D3 and action histories held fixed. Identical histories, no motor evidence and blank starts neutral as applicable.",
+    "change": "After swapping ongoing environments, the 1600 predictions AND choice distributions move closer to the other person's own 800 values than their own previous values, lower 95% CI for the joint proportion > 0.50. Include every pair, ties fail. Also report the no-exchange branch.",
+    "closed_loop": "At 800, 64 executed choices, selected effects only. Lower 95% CI of mean within-pair absolute difference in empirical action-0 frequencies > 0.10, against shared random numbers; repeat with independent draws and identical-history control."
+  },
+  "safeguards": "Numerical simulation only. No actor IDs, phases, goals, emotion classes, action utilities, feedback ratings, chatbot text or unchosen outcomes in the observer. Choice policies never train on a correct action. Preserve immediate D3 prediction separately."
+}

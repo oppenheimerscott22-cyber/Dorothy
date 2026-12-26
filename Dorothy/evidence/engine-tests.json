@@ -1,0 +1,319 @@
+{
+  "ok": true,
+  "tests": 439,
+  "suites": [
+    {
+      "suite": "test_action_evidence.py",
+      "tests": 14,
+      "passed": true
+    },
+    {
+      "suite": "test_adaptive_reliability.py",
+      "tests": 9,
+      "passed": true
+    },
+    {
+      "suite": "test_binding.py",
+      "tests": 10,
+      "passed": true
+    },
+    {
+      "suite": "test_binding_edges.py",
+      "tests": 6,
+      "passed": true
+    },
+    {
+      "suite": "test_binding_general.py",
+      "tests": 8,
+      "passed": true
+    },
+    {
+      "suite": "test_binding_read.py",
+      "tests": 9,
+      "passed": true
+    },
+    {
+      "suite": "test_bookmarks.py",
+      "tests": 5,
+      "passed": true
+    },
+    {
+      "suite": "test_boundaries.py",
+      "tests": 11,
+      "passed": true
+    },
+    {
+      "suite": "test_commands.py",
+      "tests": 5,
+      "passed": true
+    },
+    {
+      "suite": "test_context_alignment.py",
+      "tests": 3,
+      "passed": true
+    },
+    {
+      "suite": "test_context_care.py",
+      "tests": 3,
+      "passed": true
+    },
+    {
+      "suite": "test_context_presence.py",
+      "tests": 14,
+      "passed": true
+    },
+    {
+      "suite": "test_context_questions.py",
+      "tests": 7,
+      "passed": true
+    },
+    {
+      "suite": "test_desktop.py",
+      "tests": 18,
+      "passed": true
+    },
+    {
+      "suite": "test_dialogue.py",
+      "tests": 21,
+      "passed": true
+    },
+    {
+      "suite": "test_encounter.py",
+      "tests": 9,
+      "passed": true
+    },
+    {
+      "suite": "test_inbox.py",
+      "tests": 23,
+      "passed": true
+    },
+    {
+      "suite": "test_inbox_revision.py",
+      "tests": 11,
+      "passed": true
+    },
+    {
+      "suite": "test_intake_caution.py",
+      "tests": 2,
+      "passed": true
+    },
+    {
+      "suite": "test_integration.py",
+      "tests": 9,
+      "passed": true
+    },
+    {
+      "suite": "test_intent.py",
+      "tests": 11,
+      "passed": true
+    },
+    {
+      "suite": "test_model_path.py",
+      "tests": 7,
+      "passed": true
+    },
+    {
+      "suite": "test_motif.py",
+      "tests": 7,
+      "passed": true
+    },
+    {
+      "suite": "test_offline.py",
+      "tests": 19,
+      "passed": true
+    },
+    {
+      "suite": "test_passages.py",
+      "tests": 9,
+      "passed": true
+    },
+    {
+      "suite": "test_personal_questions.py",
+      "tests": 16,
+      "passed": true
+    },
+    {
+      "suite": "test_presence.py",
+      "tests": 8,
+      "passed": true
+    },
+    {
+      "suite": "test_providers.py",
+      "tests": 18,
+      "passed": true
+    },
+    {
+      "suite": "test_reading_clues.py",
+      "tests": 11,
+      "passed": true
+    },
+    {
+      "suite": "test_recall_routes.py",
+      "tests": 12,
+      "passed": true
+    },
+    {
+      "suite": "test_receipt_alignment.py",
+      "tests": 5,
+      "passed": true
+    },
+    {
+      "suite": "test_references.py",
+      "tests": 5,
+      "passed": true
+    },
+    {
+      "suite": "test_reliability.py",
+      "tests": 11,
+      "passed": true
+    },
+    {
+      "suite": "test_rescue.py",
+      "tests": 1,
+      "passed": true
+    },
+    {
+      "suite": "test_resonance.py",
+      "tests": 17,
+      "passed": true
+    },
+    {
+      "suite": "test_reverberation.py",
+      "tests": 5,
+      "passed": true
+    },
+    {
+      "suite": "test_review_commands.py",
+      "tests": 5,
+      "passed": true
+    },
+    {
+      "suite": "test_revision_slots.py",
+      "tests": 6,
+      "passed": true
+    },
+    {
+      "suite": "test_search_context.py",
+      "tests": 9,
+      "passed": true
+    },
+    {
+      "suite": "test_shelf_context.py",
+      "tests": 3,
+      "passed": true
+    },
+    {
+      "suite": "test_snapshot.py",
+      "tests": 11,
+      "passed": true
+    },
+    {
+      "suite": "test_transcripts.py",
+      "tests": 14,
+      "passed": true
+    },
+    {
+      "suite": "test_turn_shape.py",
+      "tests": 12,
+      "passed": true
+    },
+    {
+      "suite": "test_utterance_boundary.py",
+      "tests": 12,
+      "passed": true
+    },
+    {
+      "suite": "test_voice_contract.py",
+      "tests": 8,
+      "passed": true
+    }
+  ],
+  "unchanged": true,
+  "inventory": {
+    "model/SHA256SUMS": "bcedf6f1394d8379a0e606c379f31053b93922346bf0619dadd684995e5841b4",
+    "engine/action_evidence.py": "95cda2fa7be2af80de09c1ef3b843d39529d3ecb6a0d063ff347df9f47195c65",
+    "engine/adaptive_reliability.py": "b1b57f31b0e1c0ff00a975835a09a331f66987af485b2826c3190c2a5545b5e4",
+    "engine/affinity.py": "106db88ccd25142539da540cf593bdfe7cf78f5fd0c57f218efc33bb57197da2",
+    "engine/binding.py": "a5bfeaeacfc5aa5ceff4de6c0898a30cb21ed0bd2b1da0851dca4c05aa617d18",
+    "engine/binding_read.py": "b2a67e6f6e6c83a403226a88612d2c3b93f5eea545766e012810aec7b7bab800",
+    "engine/body.py": "5c3d863bc1c478ea18576fbda9ba5fb29fe648c03d28aafc446bb319a0e12cfc",
+    "engine/checkpoint.py": "43451679b4dff4c7770df217dc3a1d80571b9da4eeeee926f0afa21c3b8922d5",
+    "engine/core.py": "3a9105fedd020b3739cf54052fdfabf2299daa083da7d6d9ffcfbffcbdc6872c",
+    "engine/dialogue.py": "2b04002084c35bb6aa47d17db06ca11a9c96bf853b08aa54b415d39bfa438ec3",
+    "engine/domain_head.py": "d982821daac0f5280041a2d6f519b1e849c6df3f315db38052e2177eb7241f8c",
+    "engine/encounter.py": "94feed5db3849f37a2b4d93021863bdb0d19c4b67907870b78d72c4f01369e01",
+    "engine/episodes.py": "f9efde234602d8a7ea58f6c35fd8e0262de01addbb1f1ab2ac198511441cabbe",
+    "engine/horizon.py": "28679cd9dd4d8338b36517c9d7b82be2d878b0778cc6e224ef838961cb0c26f2",
+    "engine/inbox.py": "ae028416216cf14d76a17dd553933593de9c075e8632c66e694de812f9181c10",
+    "engine/ipc.py": "7bf2ef499d9c15a6549e0864979b2ad487022316e4444516b48395b3f60ce385",
+    "engine/language.py": "0d9cda8915c45d5bfe0e5c00dcd2b5e317d2fedaf9dfe3839e89d85951f1f29f",
+    "engine/measurements.py": "545ef2c453ec27597395f3115c765c4cf1e2e94ff9f173b1c7c49d35136e2ddd",
+    "engine/motif.py": "031ea4985cf17cc7f79a58675c1adcaf34ff92965b3a5c829c5af14c514be393",
+    "engine/personal_questions.py": "deedee299829d14219b401e97d38d7a06852ceffb0127400c64aa30ade4b52e8",
+    "engine/plastic.py": "d381418418b42fac73f51628db34b3ff05b434c9f557af41ce2c11fa58d0c7a9",
+    "engine/presence.py": "11a579409bf01ad7a0d1c5f2cd298ecd954f0f59f345ee85040be12c43f1de82",
+    "engine/profile_archive.py": "69d27100dc05c0c7d8f3a0861ab8816b5018d95a1b630b3ee2c8f1933e499e8f",
+    "engine/providers.py": "957538cfd868e54237e5acb159c8ab91e89b020bfcf8e537090712e79176b0c6",
+    "engine/reading.py": "a176bd14d2fd1268f3e963ecba394f1cfe1f5adf44ae50b6cb0fcab170c22691",
+    "engine/reference_scope.py": "6ff31c960f6eb6f471d5d2522136d308c73f16268d0ff6b61f5c1104473893e6",
+    "engine/reliability.py": "b0ce97b1d1e3d998d6f33ba4d16e1f4150b7ed71e38c9091097d3ade32031ef5",
+    "engine/resonance.py": "0a744488b5120ae348c9e3aaaa2b541fbdc46f48026e81b053f0c3fbc214f662",
+    "engine/reverberation.py": "188359667dadf58d824fd87d168d55b64a427004d0cbf15aa0cb679c66542196",
+    "engine/skills.py": "70ae9ddd9953f54861cb6cfb41c20d07f3e3e24541dc4f3d5174904f7004d62a",
+    "engine/sources.py": "87fce2aa0a4a1cc35c19b5489c418f6d3b3c6b833dcd06e3b53ac9a6cc7f938e",
+    "engine/storage.py": "aa26d0a2e2e5975aacb8ad7c8052775a5d45201deec74d1922c5b492dec25b47",
+    "engine/transcripts.py": "83f3255632ecdf08c72d9c2aea1f8d3379f87aa1a1af4e2b8accf7b6c14067b2",
+    "engine/turn_shape.py": "72d39ac0ae458d095ce7564c78719ecd9a47d55d4fac9a0674cdaaa0b67cfcf7",
+    "engine/voice_contract.py": "224a08b99637d0a151f31646f39a953aa2ee83d4764a8bfe11cf0796be0830ec",
+    "engine/residual.npz": "8e468fc73307e84b7ae2c635d086c77d4df08d83fcaf4555cff98808ccb11f31",
+    "tests/test_action_evidence.py": "c13525a7c680fb047f9d4b54512f2fc16eada312802b14dbfeb5292f0e24311a",
+    "tests/test_adaptive_reliability.py": "324283d2e0bd5b1901ae031592591d65a62e80c1f28e76868cc22ce674540659",
+    "tests/test_binding.py": "b8aee0b606ca9868b2800c37a68a8754efe59b35a6e862ed6e616605bab8eca2",
+    "tests/test_binding_edges.py": "9970e736778ce87144b14d052196024976725ca7636e88488d5d4bf635457a6b",
+    "tests/test_binding_general.py": "0e35d6bf1b5863fe2cceced891e58e81ec83bbe50c92f434b0cded6e51072f23",
+    "tests/test_binding_read.py": "dd2e9d930dcb4c4732f3bcaed37626a3a949fe920e61a5a9eae04f93a9401f4e",
+    "tests/test_bookmarks.py": "e419ad37e519fe9ee8525169d5c92c2c423a541b73aa3dcff874836e7d7746f2",
+    "tests/test_boundaries.py": "d62e18cdb7ea4e9ac3a3f1196dda4b6ba664b074d31e9208943ce04f50239031",
+    "tests/test_commands.py": "3405ed8c63bfb2059aeba754860559e37057f287c5ddfbbffe281e6418a1e3f8",
+    "tests/test_context_alignment.py": "37d217a4a7b200a3d1e8ed11a9108efdbd7a69fd4786bf168faed858ef68df0a",
+    "tests/test_context_care.py": "6286c5d97b35db4cd32588c166c8df90e71bb0448c0363504a7a605bfe00f33b",
+    "tests/test_context_presence.py": "b8520976d453e825f3744ed8b74c043a462f268e63b682d3ec1316ea44efb472",
+    "tests/test_context_questions.py": "ab49b6f05f83dd6978a999cf998cdbfa2cd6144bdb1a0627eaf37efe83c5abc8",
+    "tests/test_desktop.py": "26ba95cb8d3212d042612e7b1930d8d0694154b0852ce05a5527b791cdd6ee30",
+    "tests/test_dialogue.py": "5d4df6d61d2843da107c346f7d8e6aee65202542ae24d06a5152d6edb69e290b",
+    "tests/test_encounter.py": "fa4d036511589fabfde19d9f12424ed50ca416367f0643b4b711df6c2e5cc3df",
+    "tests/test_inbox.py": "c35ec8f05a2f002c4a18a57889eba724ab4d605deb720a2a98202d36a2872783",
+    "tests/test_inbox_revision.py": "9070d4dc06deac643dce86259b805bcbd61c2f7e1b79c8a8c4f2a9168db10890",
+    "tests/test_intake_caution.py": "bf63f208e24fead2c3bbec84c8a98b6e602bd07fb51860ff3a07aa8fc845d9c2",
+    "tests/test_integration.py": "728cdc7d6e7a3d6e513f4a18fa6c83f646c01c734d491c377d279f2d5ca8c713",
+    "tests/test_intent.py": "48ed54971cec3732a0d8d9b564f25fb6509a90ba65db29804d1b59bfdc00428d",
+    "tests/test_model_path.py": "ed58acaddbbc3dc2933a4727c8f91ce1083f8f3e9ed52e5c813664a56e47f008",
+    "tests/test_motif.py": "4a8ddf9fb8563f70f666c5febefd6e71ded0831a1a943faec009bd61ac552bff",
+    "tests/test_offline.py": "561f0cac35a1fa8e3e1cd7cea46d5526cba8505e0a658979d777dd4fc03ff40c",
+    "tests/test_passages.py": "be0c076abd314125b6b065ae7d942ce0911059a28e404fe5ad380af47c540c8f",
+    "tests/test_personal_questions.py": "65e01bc2cce53d0cda83e1660d6f54e49b70fbfe60f618328843479d039faf96",
+    "tests/test_presence.py": "9d45b2a278c1b1cd1d27b9d97a1ad7c5fae4d6ee79cfa1ee02a7ab441dd3848b",
+    "tests/test_providers.py": "6db4f42fdf57ce9fd4f7b45ec9fdbe6485f7546a1a57cb94c97e31116e8e392f",
+    "tests/test_reading_clues.py": "97f2a13d914940333c66b93609130da8ef53fc103e87b3fb1f57dbaf4ae3ee53",
+    "tests/test_recall_routes.py": "f2e50b3e4dc30ac1f8833d69a312eb1eb4e41fe0aa4a3dd9f1fa6e54419fd50b",
+    "tests/test_receipt_alignment.py": "998791c7300efff7cccbf303aa7647df89b1676fd5fe5eb50b03b0361244bf15",
+    "tests/test_references.py": "7f43c241bf9141784615de8dc4f65666952891fb0e84d3dd93dcd68dc3c70326",
+    "tests/test_reliability.py": "8108861e0bc66a82571d291deb059de25abfbe2368af55c0edb9ba2e289611fe",
+    "tests/test_rescue.py": "344b3776acd6978a4a553c7e480e99cb4dfa47e3cedd9e633eac63863847602a",
+    "tests/test_resonance.py": "b7f5279db1cd6005a8ae7e04067ed1c769ad60e12ff1954ef93a18bc91965f34",
+    "tests/test_reverberation.py": "5ea3a80df1a9ba36899cc5c605ec60e88639ff6e41d80f4457b661eeb20b1897",
+    "tests/test_review_commands.py": "e73dfc64dd82601a437aaf5c90a9831fb47ddea39a229cc30cf4cb7ba5188575",
+    "tests/test_revision_slots.py": "fecda0835cacadf4466a6ceffbf4bc9f173ca0ee13e1f59d2508b8b942425ecd",
+    "tests/test_search_context.py": "8709a0e72e7f019603974e1069aad47ff089e368c323973c42602d69cdfd3497",
+    "tests/test_shelf_context.py": "79f3b4feb5efc9035168eca77bf1021830cb137277e9a616937d65dd7b795e55",
+    "tests/test_snapshot.py": "ac169afbf836e6f24ab31cbf29219d1db25155bca45cbf4c7edccb1ed9e48786",
+    "tests/test_transcripts.py": "9a3821c9d554133c6c06dac5b6b1a9af4c47e37e98adb9c8c695757c9a2f50ea",
+    "tests/test_turn_shape.py": "6143a633d45de74108a978876da2604b9ca1290bd17bb85f8534754a910b93ad",
+    "tests/test_utterance_boundary.py": "fca34a39e8d5e5ef544a27b6d86752127430f14d5b164b2bb8f7a435c814de93",
+    "tests/test_voice_contract.py": "60c1b7b783d97e07a98d7402e3dd4dfa6d0635c4c0c6995ec126bb58c65966ed",
+    "tests/run_all.py": "fe0423cf532135e1d5c6820f9dabda40f327c9608109ab0a7269dfd7c8c8dced"
+  },
+  "python": "3.14.7",
+  "platform": "win32",
+  "note": "Fresh test profiles, Windows CPU. External language responses are test doubles. No real user chat or paid requests."
+}

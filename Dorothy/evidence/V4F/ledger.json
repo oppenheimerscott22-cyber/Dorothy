@@ -1,0 +1,177 @@
+{
+  "cohorts": {
+    "align": {
+      "counts": {
+        "after_self_sense": 2887,
+        "appraised": 5878,
+        "attached": 8950,
+        "care": 1402,
+        "circle": 8950,
+        "delivered": 3072,
+        "duplicates": 710,
+        "feedback": 2806,
+        "nights": 768,
+        "social_battery": 8950,
+        "theory_of_mind": 5878,
+        "workload": 8716
+      },
+      "numeric_shape": [
+        64,
+        48,
+        12
+      ],
+      "outer_std": [
+        0.054299529641866684,
+        0.23392033576965332
+      ],
+      "own_std": [
+        0.0007451368728652596,
+        0.005708031821995974
+      ],
+      "transitions": 3008
+    },
+    "fit": {
+      "counts": {
+        "after_self_sense": 5509,
+        "appraised": 11016,
+        "attached": 16776,
+        "care": 2629,
+        "circle": 16776,
+        "delivered": 5760,
+        "duplicates": 1334,
+        "feedback": 5256,
+        "nights": 1440,
+        "social_battery": 16776,
+        "theory_of_mind": 11016,
+        "workload": 14954
+      },
+      "numeric_shape": [
+        144,
+        40,
+        12
+      ],
+      "outer_std": [
+        0.051940176635980606,
+        0.23684284090995789
+      ],
+      "own_std": [
+        0.0006997003802098334,
+        0.005139087326824665
+      ],
+      "transitions": 5616
+    },
+    "held": {
+      "counts": {
+        "after_self_sense": 4873,
+        "appraised": 9768,
+        "attached": 14888,
+        "care": 2322,
+        "circle": 14888,
+        "delivered": 5120,
+        "duplicates": 1154,
+        "feedback": 4648,
+        "nights": 1280,
+        "social_battery": 14888,
+        "theory_of_mind": 9768,
+        "workload": 13322
+      },
+      "numeric_shape": [
+        128,
+        40,
+        12
+      ],
+      "outer_std": [
+        0.05056002736091614,
+        0.2264726161956787
+      ],
+      "own_std": [
+        0.000684291822835803,
+        0.005047440063208342
+      ],
+      "transitions": 4992
+    },
+    "transfer": {
+      "counts": {
+        "after_self_sense": 3432,
+        "appraised": 6884,
+        "attached": 10468,
+        "care": 1650,
+        "circle": 10468,
+        "delivered": 3584,
+        "duplicates": 830,
+        "feedback": 3300,
+        "nights": 896,
+        "social_battery": 10468,
+        "theory_of_mind": 6884,
+        "workload": 7922
+      },
+      "numeric_shape": [
+        64,
+        56,
+        12
+      ],
+      "outer_std": [
+        0.04705483838915825,
+        0.21649165451526642
+      ],
+      "own_std": [
+        0.0006868532509543002,
+        0.004797444213181734
+      ],
+      "transitions": 3520
+    },
+    "valid": {
+      "counts": {
+        "after_self_sense": 1208,
+        "appraised": 2426,
+        "attached": 3706,
+        "care": 572,
+        "circle": 3706,
+        "delivered": 1280,
+        "duplicates": 298,
+        "feedback": 1146,
+        "nights": 320,
+        "social_battery": 3706,
+        "theory_of_mind": 2426,
+        "workload": 3590
+      },
+      "numeric_shape": [
+        32,
+        40,
+        12
+      ],
+      "outer_std": [
+        0.05157354846596718,
+        0.21742846071720123
+      ],
+      "own_std": [
+        0.0007009976543486118,
+        0.005497469566762447
+      ],
+      "transitions": 1248
+    }
+  },
+  "groups": {
+    "align": {
+      "distinct": 64,
+      "lives": 64
+    },
+    "fit": {
+      "distinct": 144,
+      "lives": 144
+    },
+    "held": {
+      "distinct": 128,
+      "lives": 128
+    },
+    "transfer": {
+      "distinct": 64,
+      "lives": 64
+    },
+    "valid": {
+      "distinct": 32,
+      "lives": 32
+    }
+  },
+  "source": "70cd99522ab65353935005a6bb3909df1f9195ff094fdd084aef0687428a36e0"
+}

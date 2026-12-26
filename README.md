@@ -1,0 +1,83 @@
+<div align="center">
+
+# Dorothy
+
+**从经历中学习的本地桌面伙伴 · A local-first desktop companion that learns from experience**
+
+![Windows](https://img.shields.io/badge/Windows-x64-0078D4)
+![Python](https://img.shields.io/badge/Python-3.14-3776AB)
+![WPF](https://img.shields.io/badge/WPF-.NET%2010-512BD4)
+![CPU](https://img.shields.io/badge/inference-CPU-13795b)
+![Version](https://img.shields.io/badge/baseline-1.4.0-173b37)
+[![MIT](https://img.shields.io/badge/license-MIT-13795b)](LICENSE)
+
+简体中文 · [English](README.en.md) · [更新记录](CHANGELOG.md) · [报告问题](../../issues/new/choose)
+
+</div>
+
+Windows 桌面应用，C# / WPF 界面 + Python / PyTorch 本地引擎。这个项目研究一个问题：**同样的基础模型，如果积累了不同的经历，下次会做出不同选择吗？**
+
+[快速上手](Dorothy/README.md) · [七层结构](Dorothy/docs/训练与七层验收.md) · [模型接入](Dorothy/docs/接入模型.md) · [实测与局限](Dorothy/docs/变更与复核.md) · [参与开发](CONTRIBUTING.md)
+
+![Dorothy 初次见面](Dorothy/evidence/01-welcome.png)
+
+## 有什么不同
+
+- 新个体从零经历开始，共用 40,202,627 个已训练参数。个人预测、行为证据和快慢记忆随相处更新，不在每轮聊天时重训主干。
+- 代码负责身体、精力消耗、时间与约束；本地模型提供预测。当前自主回应主要在「先听」和「提供思路」之间选择。睡着后，要先明确叫醒才能聊天和进食。
+- 云端默认关闭。可选 GPT、Gemini、DeepSeek、GLM 等接口做理解、知识和表达。外部资料先进入待审区，不自动当作个人经历。
+- 描述词不是人格参数。实验显示慢记忆会改变部分选择，但没有证明模型具有人类主观体验。[V5E 配对试验](Dorothy_runs/V5E/结论.md)区分了命名、实际显示和后续反应。
+
+## 看一次对话怎样改变下一次选择
+
+~~~mermaid
+flowchart LR
+  A[输入与身体状态] --> B[情境和过去的经历]
+  B --> C[本地预测与动作选择]
+  C --> D[本地表达或可选语言服务]
+  D --> E{确认显示}
+  E -->|是| F[身体消耗与记忆更新]
+  E -->|撤回| G[丢弃草稿]
+  F -->|下次接触| B
+~~~
+
+| 感受与关系 | 外界资料审核 |
+|---|---|
+| ![关系回顾](Dorothy/evidence/10-relations.png) | ![资料筛选](Dorothy/evidence/27-review.png) |
+
+## 运行 1.4.0
+
+源码和自有模型权重均以 [MIT 许可](NOTICE.md) 开放。在 Windows x64 安装 Git、[Git LFS](https://git-lfs.com/)、[.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)、Python 3.14 x64 和 PowerShell 7。在可写的工作目录执行以下命令；已克隆的开发者从仓库根目录的 `git lfs pull` 开始。
+
+~~~powershell
+git lfs install
+git clone https://github.com/oppenheimerscott22-cyber/Dorothy.git
+cd Dorothy
+git lfs pull
+py -3.14 -m venv .venv
+$env:DOROTHY_PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
+& $env:DOROTHY_PYTHON -m pip install -r requirements.txt
+.\Dorothy\检查环境.ps1
+.\Dorothy\release\Dorothy.exe
+~~~
+
+首次只用 CPU，不需要 CUDA、Docker、Coze、Qwen 或云端密钥。使用虚拟环境时，每次新开终端先重新设置上面的 DOROTHY_PYTHON。安装依赖与首次下载权重需要联网。主权重约 153 MiB，如果环境校验报 full.npz 摘要不符，先执行 `git lfs pull`。本机验证版本为 Python 3.14.7、NumPy 2.5.2、PyTorch 2.15.0+cpu、Windows Desktop Runtime 10.0.10。
+
+## 代码地图
+
+| 路径 | 职责 |
+|---|---|
+| [src](Dorothy/src) | WPF、进程通信、显示确认、档案与七个页面 |
+| [engine](Dorothy/engine) | 从 [core.py](Dorothy/engine/core.py) 进入感知、决策、表达和确认事务 |
+| [model](Dorothy/model) | 冻结推理权重、专家路由、CPU 加载与状态恢复 |
+| [tests](Dorothy/tests) | 临时档案回归测试，基线 45 组 439 项 |
+| [evidence](Dorothy/evidence) | 基线 UI 的 149 项检查、实测报告和截图 |
+| [V5E](Dorothy_runs/V5E/复验.md) | 12 组描述词对照、轨迹、重算和模拟请求测试 |
+
+这里提供当前桌面版运行、二次开发及 V5E 复验所需文件，不是从零预训练主干的完整数据集。发行清单和实验记录对应原始基线，不代表后续代码也已通过相同验证。
+
+## 协作与数据
+
+用独立分支和 Pull Request 修改。优先欢迎：本地自由问法识别、跨措辞的经历迁移、可解释的长期学习、外部资料质量和桌面可用性。请使用合成案例，勿上传聊天、个人档案、备份、账号信息或模型密钥。
+
+[贡献指南](CONTRIBUTING.md) · [隐私与问题反馈](SECURITY.md) · [模型卡](MODEL_CARD.md) · [使用许可](NOTICE.md)

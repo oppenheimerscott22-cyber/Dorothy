@@ -1,0 +1,369 @@
+{
+  "all_calls": [
+    2622,
+    5235,
+    2602,
+    4582,
+    2191,
+    1627,
+    2853,
+    2877
+  ],
+  "bootstrap_pairs": 8000,
+  "by_domain": {
+    "desktop_test": {
+      "axes_mse": [
+        0.6047784686088562,
+        0.07947287708520889
+      ],
+      "calls": [
+        289,
+        3246,
+        540,
+        3029,
+        707,
+        667,
+        1198,
+        778
+      ],
+      "double_rate": 0.29637896825396826,
+      "last_half_mse": {
+        "base": 3.8045995235443115,
+        "linear": 17.739303588867188,
+        "model": 0.3881561756134033,
+        "original": 8.97647476196289,
+        "zero": 0.4598197937011719
+      },
+      "lives": 128,
+      "mse": {
+        "base": 4.137899587875963,
+        "linear": 22.36614340070196,
+        "model": 0.3421262653935486,
+        "original": 8.339325399412132,
+        "zero": 0.4092825910051985
+      },
+      "natural_mean_abs": [
+        0.01857529766857624,
+        0.03147724270820618
+      ],
+      "paired": {
+        "base": {
+          "gain": 3.795773322482414,
+          "high": 4.008262558226697,
+          "low": 3.5786677684141113
+        },
+        "linear": {
+          "gain": 22.024017135308412,
+          "high": 24.284520261145584,
+          "low": 19.89551473523424
+        },
+        "original": {
+          "gain": 7.997199134018585,
+          "high": 8.634411722588196,
+          "low": 7.384106416886499
+        },
+        "zero": {
+          "gain": 0.06715632561164984,
+          "high": 0.0746559224965182,
+          "low": 0.0600049372446988
+        }
+      },
+      "pairs": 64,
+      "physical_variance_ratio": [
+        0.6010165214538574,
+        0.3075307607650757
+      ],
+      "prequential_rmse": 0.5849156053599088,
+      "stream": {
+        "delivered": 64,
+        "equal_eight": {
+          "max_abs": 0.02000228757970035,
+          "mean_abs": 0.0023438980824865875,
+          "moved": 63,
+          "mse": 0.35139093035401187
+        },
+        "factual_mse": 0.3689403601084505,
+        "main_routes": [
+          1,
+          26,
+          4,
+          30,
+          6,
+          5,
+          11,
+          8
+        ],
+        "max_abs": 5.774199962615967e-08,
+        "passed": true,
+        "reset": {
+          "max_abs": 0.10155284404754639,
+          "mean_abs": 0.007672516105079315,
+          "moved": 62,
+          "mse": 0.3526295955036399
+        }
+      },
+      "targets": 8064,
+      "unit": [
+        0.05194016918540001,
+        0.23684290051460266
+      ]
+    },
+    "routine_test": {
+      "axes_mse": [
+        0.3081275522708893,
+        0.12750349938869476
+      ],
+      "calls": [
+        955,
+        1011,
+        964,
+        544,
+        656,
+        378,
+        478,
+        786
+      ],
+      "double_rate": 0.5351063829787234,
+      "last_half_mse": {
+        "base": 0.21664386987686157,
+        "linear": 0.3075954020023346,
+        "model": 0.20522931218147278,
+        "original": 0.2528247535228729,
+        "zero": 0.964978039264679
+      },
+      "lives": 80,
+      "mse": {
+        "base": 0.22606595783571862,
+        "linear": 0.30535110694854084,
+        "model": 0.2178157547234333,
+        "original": 0.2588150130242222,
+        "zero": 1.0026693581688415
+      },
+      "natural_mean_abs": [
+        0.017397388815879822,
+        0.05628874525427818
+      ],
+      "paired": {
+        "base": {
+          "gain": 0.008250203112285276,
+          "high": 0.021743475946343665,
+          "low": -0.005814136821080795
+        },
+        "linear": {
+          "gain": 0.08753535222510753,
+          "high": 0.11310594406172475,
+          "low": 0.06440578619993124
+        },
+        "original": {
+          "gain": 0.04099925830078888,
+          "high": 0.055692031286152716,
+          "low": 0.027200416978810007
+        },
+        "zero": {
+          "gain": 0.7848536034454081,
+          "high": 0.9111925699496788,
+          "low": 0.6605987325928061
+        }
+      },
+      "pairs": 40,
+      "physical_variance_ratio": [
+        1.0911678075790405,
+        1.1545990705490112
+      ],
+      "prequential_rmse": 0.4667073544775498,
+      "stream": {
+        "delivered": 48,
+        "equal_eight": {
+          "max_abs": 0.13369569182395935,
+          "mean_abs": 0.018715118768283145,
+          "moved": 47,
+          "mse": 0.3965273762451609
+        },
+        "factual_mse": 0.3767990850589427,
+        "main_routes": [
+          14,
+          12,
+          6,
+          8,
+          11,
+          2,
+          6,
+          11
+        ],
+        "max_abs": 8.940696716308594e-08,
+        "passed": true,
+        "reset": {
+          "max_abs": 0.16803030669689178,
+          "mean_abs": 0.020507724237835104,
+          "moved": 46,
+          "mse": 0.4560800806759495
+        }
+      },
+      "targets": 3760,
+      "unit": [
+        0.05194016918540001,
+        0.23684290051460266
+      ]
+    },
+    "variable_test": {
+      "axes_mse": [
+        0.474620521068573,
+        0.20062255859375
+      ],
+      "calls": [
+        1378,
+        978,
+        1098,
+        1009,
+        828,
+        582,
+        1177,
+        1313
+      ],
+      "double_rate": 0.5839015151515151,
+      "last_half_mse": {
+        "base": 0.36719945073127747,
+        "linear": 0.38025227189064026,
+        "model": 0.31707024574279785,
+        "original": 0.36880019307136536,
+        "zero": 0.8233206868171692
+      },
+      "lives": 96,
+      "mse": {
+        "base": 0.36924858853667303,
+        "linear": 0.3729977146951724,
+        "model": 0.33762183256476047,
+        "original": 0.3717822638912032,
+        "zero": 0.8509088137747849
+      },
+      "natural_mean_abs": [
+        0.024127252399921417,
+        0.07576198130846024
+      ],
+      "paired": {
+        "base": {
+          "gain": 0.03162675597191252,
+          "high": 0.042447215657881884,
+          "low": 0.020380613124168244
+        },
+        "linear": {
+          "gain": 0.0353758821304119,
+          "high": 0.04895138422806606,
+          "low": 0.021473168850751456
+        },
+        "original": {
+          "gain": 0.03416043132644275,
+          "high": 0.0483865113182404,
+          "low": 0.019832313136376217
+        },
+        "zero": {
+          "gain": 0.5132869812100244,
+          "high": 0.5576677641692243,
+          "low": 0.4696457401643419
+        }
+      },
+      "pairs": 48,
+      "physical_variance_ratio": [
+        1.3716130256652832,
+        1.5012311935424805
+      ],
+      "prequential_rmse": 0.5810523492464,
+      "stream": {
+        "delivered": 56,
+        "equal_eight": {
+          "max_abs": 0.16539263725280762,
+          "mean_abs": 0.01937760013547218,
+          "moved": 55,
+          "mse": 0.3066143871886768
+        },
+        "factual_mse": 0.2624782084921756,
+        "main_routes": [
+          19,
+          7,
+          11,
+          12,
+          3,
+          5,
+          17,
+          13
+        ],
+        "max_abs": 1.1920928955078125e-07,
+        "passed": true,
+        "reset": {
+          "max_abs": 0.2105385661125183,
+          "mean_abs": 0.020104299067117443,
+          "moved": 54,
+          "mse": 0.2839043623556992
+        }
+      },
+      "targets": 5280,
+      "unit": [
+        0.05194016918540001,
+        0.23684290051460266
+      ]
+    }
+  },
+  "cohorts": {
+    "align": 64,
+    "alt_fit": 64,
+    "alt_valid": 24,
+    "desktop_fit": 144,
+    "desktop_test": 128,
+    "desktop_valid": 32,
+    "fit": 144,
+    "routine_test": 80,
+    "valid": 32,
+    "variable_test": 96
+  },
+  "freeze": "9ab1f9608d238bf7b980920226a96c4dce2300709548c8ee29277f2e04097a96",
+  "gates": {
+    "desktop_test_base": true,
+    "desktop_test_linear": true,
+    "desktop_test_paths_and_parity": true,
+    "desktop_test_zero": true,
+    "eight_paths": true,
+    "pooled_base": true,
+    "routine_test_base": true,
+    "routine_test_linear": true,
+    "routine_test_paths_and_parity": true,
+    "routine_test_zero": true,
+    "variable_test_base": true,
+    "variable_test_linear": true,
+    "variable_test_paths_and_parity": true,
+    "variable_test_zero": true
+  },
+  "interpretation": "Synthetic code-generated trajectories. Repeated measures resampled as intact paired worlds. Component interventions show activity, not causal necessity. Tests do not establish human feelings or conversational quality.",
+  "passed": true,
+  "pooled_base": {
+    "gain": 1.2785500938555374,
+    "high": 1.349272592907829,
+    "low": 1.2057231386755467
+  },
+  "selected": {
+    "base": [
+      0.24781525135040283,
+      0.3793256878852844,
+      4.02920389175415
+    ],
+    "cal": [
+      0.7414641380310059,
+      0.6839220523834229
+    ],
+    "epoch": 26,
+    "parameters": 3100,
+    "seed": 3146293,
+    "validation": {
+      "blend": 1.0,
+      "epoch": 26,
+      "score": 0.2874934102098147,
+      "values": [
+        0.22240135073661804,
+        0.3381919488310814,
+        0.3400077819824219
+      ]
+    }
+  },
+  "validation_code": "c63ffb9dc5ae9921b89eec6b68d7035efefc25b74959626d865e43f93d425f9b",
+  "version": 1,
+  "weights": "8e468fc73307e84b7ae2c635d086c77d4df08d83fcaf4555cff98808ccb11f31"
+}

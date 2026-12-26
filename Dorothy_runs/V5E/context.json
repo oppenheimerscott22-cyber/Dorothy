@@ -1,0 +1,57 @@
+{
+  "ok": true,
+  "check": "V5E.context",
+  "cpu_threads": 1,
+  "cases": [
+    {
+      "domain": "moment",
+      "share": false,
+      "matching_events": 2,
+      "mock_requests": 2,
+      "review_fixed_local": true,
+      "old_reply_after_removal": true,
+      "marker_requests": 0,
+      "related_review_requests": 0,
+      "tagged_user_bookmark_requests": 0,
+      "caption_or_reply_leaks": 0
+    },
+    {
+      "domain": "moment",
+      "share": true,
+      "matching_events": 2,
+      "mock_requests": 2,
+      "review_fixed_local": true,
+      "old_reply_after_removal": true,
+      "marker_requests": 2,
+      "related_review_requests": 2,
+      "tagged_user_bookmark_requests": 2,
+      "caption_or_reply_leaks": 0
+    },
+    {
+      "domain": "bond",
+      "share": false,
+      "matching_events": 2,
+      "mock_requests": 2,
+      "review_fixed_local": true,
+      "old_reply_after_removal": true,
+      "marker_requests": 0,
+      "related_review_requests": 0,
+      "tagged_user_bookmark_requests": 0,
+      "caption_or_reply_leaks": 0
+    },
+    {
+      "domain": "bond",
+      "share": true,
+      "matching_events": 2,
+      "mock_requests": 2,
+      "review_fixed_local": true,
+      "old_reply_after_removal": true,
+      "marker_requests": 2,
+      "related_review_requests": 2,
+      "tagged_user_bookmark_requests": 2,
+      "caption_or_reply_leaks": 0
+    }
+  ],
+  "mock_requests": 8,
+  "caption_or_reply_leaks": 0
+}

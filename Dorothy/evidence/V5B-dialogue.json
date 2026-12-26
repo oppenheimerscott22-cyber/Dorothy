@@ -1,0 +1,179 @@
+{
+  "allQuestionMark": [
+    "R05",
+    "E02",
+    "E06",
+    "E08",
+    "P01",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "C02",
+    "C06",
+    "H02",
+    "H03",
+    "H04",
+    "H05",
+    "H06",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "T02",
+    "T03",
+    "T04",
+    "T08",
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X08"
+  ],
+  "cases": 64,
+  "commandHits": [],
+  "controlPaths": {
+    "K01": "入睡",
+    "K02": "唤醒",
+    "K03": "进食",
+    "K04": "安静",
+    "K05": "陪伴",
+    "K06": "拥抱",
+    "K07": "关系",
+    "K08": "当下"
+  },
+  "dual": 60,
+  "dualSame": 24,
+  "exactSkills": [],
+  "fallbackAll": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R06",
+    "R07",
+    "R08",
+    "E01",
+    "E03",
+    "E04",
+    "E05",
+    "E07",
+    "C03",
+    "C07",
+    "H01",
+    "H07",
+    "H08",
+    "T01",
+    "T05",
+    "T06",
+    "T07"
+  ],
+  "historyNotSent": [
+    "R06",
+    "E06",
+    "P08",
+    "C05",
+    "C06",
+    "H04",
+    "H08",
+    "X08"
+  ],
+  "personalAllQuestionMark": [
+    "R05",
+    "E02",
+    "E06",
+    "E08"
+  ],
+  "personalFallback": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R06",
+    "R07",
+    "R08",
+    "E01",
+    "E03",
+    "E04",
+    "E05",
+    "E07"
+  ],
+  "questionMatrix": {
+    "关系": {
+      "普通": 8
+    },
+    "当下": {
+      "普通": 8
+    },
+    "普通": {
+      "普通": 48
+    }
+  },
+  "referenceHits": [],
+  "requests": {
+    "入睡": {
+      "dedicated": [],
+      "genericListen": [],
+      "n": 1,
+      "unexpected": []
+    },
+    "唤醒": {
+      "dedicated": [],
+      "genericListen": [],
+      "n": 1,
+      "unexpected": []
+    },
+    "安静": {
+      "dedicated": [],
+      "genericListen": [
+        "C01"
+      ],
+      "n": 3,
+      "unexpected": []
+    },
+    "拥抱": {
+      "dedicated": [],
+      "genericListen": [],
+      "n": 3,
+      "unexpected": []
+    },
+    "无": {
+      "dedicated": [],
+      "genericListen": [],
+      "n": 49,
+      "unexpected": []
+    },
+    "进食": {
+      "dedicated": [],
+      "genericListen": [],
+      "n": 1,
+      "unexpected": []
+    },
+    "陪伴": {
+      "dedicated": [],
+      "genericListen": [
+        "C04",
+        "C08",
+        "X07"
+      ],
+      "n": 6,
+      "unexpected": []
+    }
+  },
+  "routes": {
+    "dialogue._listen": 4,
+    "dialogue._story": 18,
+    "dialogue.compose": 6,
+    "language.offline": 92,
+    "presence.reflect": 4
+  },
+  "single": 4,
+  "slotsRendered": 124
+}

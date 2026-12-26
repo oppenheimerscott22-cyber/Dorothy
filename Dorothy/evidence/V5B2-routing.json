@@ -1,0 +1,141 @@
+{
+  "conflicts": 0,
+  "extra": 1,
+  "lock": "46b9059ba7f096589aa55be9e223dfd0ce65fb7a611afab47ef793360aa5c275",
+  "n": 240,
+  "normalized_unique": 240,
+  "overlap": 0,
+  "panels": {
+    "a": {
+      "B1": {
+        "cross": 0,
+        "direct": 3,
+        "matrix": {
+          "bond": {
+            "bond": 3,
+            "moment": 0,
+            "none": 21
+          },
+          "moment": {
+            "bond": 0,
+            "moment": 0,
+            "none": 32
+          },
+          "none": {
+            "bond": 0,
+            "moment": 0,
+            "none": 64
+          }
+        },
+        "missed": 53,
+        "unrelated": 0
+      },
+      "B2": {
+        "cross": 0,
+        "direct": 3,
+        "matrix": {
+          "bond": {
+            "bond": 3,
+            "moment": 0,
+            "none": 21
+          },
+          "moment": {
+            "bond": 0,
+            "moment": 0,
+            "none": 32
+          },
+          "none": {
+            "bond": 0,
+            "moment": 0,
+            "none": 64
+          }
+        },
+        "missed": 53,
+        "unrelated": 0
+      },
+      "change_details": [],
+      "extra": 0,
+      "gates": {
+        "abstain": true,
+        "coverage": false,
+        "gain": false,
+        "no_new_error": true,
+        "no_override": true,
+        "scope": true
+      },
+      "new_mistakes": [],
+      "overwrite": [],
+      "passed": false
+    },
+    "b": {
+      "B1": {
+        "cross": 0,
+        "direct": 0,
+        "matrix": {
+          "bond": {
+            "bond": 0,
+            "moment": 0,
+            "none": 24
+          },
+          "moment": {
+            "bond": 0,
+            "moment": 0,
+            "none": 32
+          },
+          "none": {
+            "bond": 0,
+            "moment": 0,
+            "none": 64
+          }
+        },
+        "missed": 56,
+        "unrelated": 0
+      },
+      "B2": {
+        "cross": 0,
+        "direct": 1,
+        "matrix": {
+          "bond": {
+            "bond": 0,
+            "moment": 0,
+            "none": 24
+          },
+          "moment": {
+            "bond": 0,
+            "moment": 1,
+            "none": 31
+          },
+          "none": {
+            "bond": 0,
+            "moment": 0,
+            "none": 64
+          }
+        },
+        "missed": 55,
+        "unrelated": 0
+      },
+      "change_details": [
+        {
+          "index": 72,
+          "new": "moment",
+          "old": "none",
+          "target": "moment"
+        }
+      ],
+      "extra": 1,
+      "gates": {
+        "abstain": true,
+        "coverage": false,
+        "gain": false,
+        "no_new_error": true,
+        "no_override": true,
+        "scope": true
+      },
+      "new_mistakes": [],
+      "overwrite": [],
+      "passed": false
+    }
+  },
+  "passed": false,
+  "unique_extra": 1
+}

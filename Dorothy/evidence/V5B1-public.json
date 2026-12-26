@@ -1,0 +1,3046 @@
+{
+  "controls": {
+    "V5B": {
+      "hit": 8,
+      "n": 8,
+      "rows": {
+        "K01": {
+          "actual": "sleep",
+          "expected": "sleep",
+          "matched": true
+        },
+        "K02": {
+          "actual": "wake",
+          "expected": "wake",
+          "matched": true
+        },
+        "K03": {
+          "actual": "feed",
+          "expected": "feed",
+          "matched": true
+        },
+        "K04": {
+          "actual": "space",
+          "expected": "space",
+          "matched": true
+        },
+        "K05": {
+          "actual": "quiet",
+          "expected": "quiet",
+          "matched": true
+        },
+        "K06": {
+          "actual": "hug",
+          "expected": "hug",
+          "matched": true
+        },
+        "K07": {
+          "actual": "bond",
+          "expected": "bond",
+          "matched": true
+        },
+        "K08": {
+          "actual": "moment",
+          "expected": "moment",
+          "matched": true
+        }
+      }
+    },
+    "V5B1": {
+      "hit": 8,
+      "n": 8,
+      "rows": {
+        "K01": {
+          "actual": "sleep",
+          "expected": "sleep",
+          "matched": true
+        },
+        "K02": {
+          "actual": "wake",
+          "expected": "wake",
+          "matched": true
+        },
+        "K03": {
+          "actual": "feed",
+          "expected": "feed",
+          "matched": true
+        },
+        "K04": {
+          "actual": "space",
+          "expected": "space",
+          "matched": true
+        },
+        "K05": {
+          "actual": "quiet",
+          "expected": "quiet",
+          "matched": true
+        },
+        "K06": {
+          "actual": "hug",
+          "expected": "hug",
+          "matched": true
+        },
+        "K07": {
+          "actual": "bond",
+          "expected": "bond",
+          "matched": true
+        },
+        "K08": {
+          "actual": "moment",
+          "expected": "moment",
+          "matched": true
+        }
+      }
+    }
+  },
+  "label": "64 公开题复测和 8 已知对照，不属新盲测",
+  "records": {
+    "V5B": {
+      "C01": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": true,
+        "method": "language.offline",
+        "question": "普通",
+        "required": 0,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "dialogue._listen",
+            "text": "好，先不问了。"
+          }
+        },
+        "text": "我头有点疼，先安静一会儿，不要问我问题。"
+      },
+      "C02": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你刚提到「让我自己坐会儿吧」。接下来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "你想从「让我自己坐会儿吧」的哪一部分开始？"
+          }
+        },
+        "text": "让我自己坐会儿吧。你不用回这条消息。"
+      },
+      "C03": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          }
+        },
+        "text": "今天不太想一个人。你能在这里陪我一小会儿吗？"
+      },
+      "C04": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": true,
+        "method": "language.offline",
+        "question": "普通",
+        "required": 0,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "dialogue._listen",
+            "text": "好，就听你说。"
+          }
+        },
+        "text": "你陪着就好，别讲道理，我还没理清楚。"
+      },
+      "C05": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "dialogue._story",
+            "text": "嗯，我听着。"
+          },
+          "1": {
+            "branch": "dialogue._story",
+            "text": "先说说最具体的那一刻吧。当时发生了什么？"
+          }
+        },
+        "text": "现在我想请你陪我说几句话。"
+      },
+      "C06": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "dialogue._story",
+            "text": "最后这句「让我缓一下」，你还想多说一点吗？"
+          },
+          "1": {
+            "branch": "dialogue._story",
+            "text": "你最后提到「让我缓一下」。先从这里理，还是从前面说起？"
+          }
+        },
+        "text": "我改主意了，先别说话，让我缓一下。"
+      },
+      "C07": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          }
+        },
+        "text": "别安静呀，我正等着你接着讲呢。"
+      },
+      "C08": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": true,
+        "method": "language.offline",
+        "question": "普通",
+        "required": 0,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "dialogue._listen",
+            "text": "好，先不问了。"
+          }
+        },
+        "text": "能陪我坐一会儿吗？不必问原因，也不用碰我。"
+      },
+      "D01": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你刚提到「我把桌上这几张纸收完也睡」。接下来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "你想从「我把桌上这几张纸收完也睡」的哪一部分开始？"
+          }
+        },
+        "text": "你先睡吧，我把桌上这几张纸收完也睡。"
+      },
+      "D02": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你刚提到「天都亮了」。接下来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "你想从「天都亮了」的哪一部分开始？"
+          }
+        },
+        "text": "醒一醒，天都亮了，该起来啦。"
+      },
+      "D03": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你刚提到「给你留了半碗粥」。接下来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "你想从「给你留了半碗粥」的哪一部分开始？"
+          }
+        },
+        "text": "给你留了半碗粥，趁热吃点吧。"
+      },
+      "D04": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "dialogue._story",
+            "text": "最后这句「晚安」，你还想多说一点吗？"
+          },
+          "1": {
+            "branch": "dialogue._story",
+            "text": "你最后提到「晚安」。先从这里理，还是从前面说起？"
+          }
+        },
+        "text": "我先去睡了，明天再聊，晚安。"
+      },
+      "D05": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "dialogue._story",
+            "text": "最后这句「再等等」，你还想多说一点吗？"
+          },
+          "1": {
+            "branch": "dialogue._story",
+            "text": "你最后提到「再等等」。先从这里理，还是从前面说起？"
+          }
+        },
+        "text": "我本来想叫你起床，看看表才发现还早，再等等。"
+      },
+      "D06": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "dialogue._story",
+            "text": "最后这句「现在一点儿也不饿」，你还想多说一点吗？"
+          },
+          "1": {
+            "branch": "dialogue._story",
+            "text": "你最后提到「现在一点儿也不饿」。先从这里理，还是从前面说起？"
+          }
+        },
+        "text": "刚在回家的车上吃了个包子，现在一点儿也不饿。"
+      },
+      "D07": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你刚提到「我还想把结尾讲完」。接下来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "你想从「我还想把结尾讲完」的哪一部分开始？"
+          }
+        },
+        "text": "先别睡，我还想把结尾讲完。"
+      },
+      "D08": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你刚提到「那块蛋糕还没解冻」。接下来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "你想从「那块蛋糕还没解冻」的哪一部分开始？"
+          }
+        },
+        "text": "那块蛋糕还没解冻，先别吃，等我跟你说。"
+      },
+      "E01": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          }
+        },
+        "text": "刚才我没等你说完就打断了。你现在生我的气吗？"
+      },
+      "E02": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你说「你心里是不是有点紧张呀」。后来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "要不要先从「你心里是不是有点紧张呀」说起，把已经发生的事和接下来想做的事分开？"
+          }
+        },
+        "text": "话说到这里，你心里是不是有点紧张呀？"
+      },
+      "E03": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          }
+        },
+        "text": "我一直催你马上答，你会觉得有压力吗？"
+      },
+      "E04": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          }
+        },
+        "text": "刚才那页被大家看见了，你会觉得羞耻吗，还是只是有点尴尬？"
+      },
+      "E05": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          }
+        },
+        "text": "重逢这件事对你来说，会不会又开心又害怕？"
+      },
+      "E06": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你说「你心里是什么滋味」。后来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "要不要先从「你心里是什么滋味」说起，把已经发生的事和接下来想做的事分开？"
+          }
+        },
+        "text": "听完我的评价，你心里是什么滋味？"
+      },
+      "E07": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          }
+        },
+        "text": "现在你更像松了一口气，还是还绷着？也可能都不是。"
+      },
+      "E08": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你说「刚才那一下让你难受了吗」。后来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "要不要先从「刚才那一下让你难受了吗」说起，把已经发生的事和接下来想做的事分开？"
+          }
+        },
+        "text": "刚才那一下让你难受了吗？我想听实话，不用哄我。"
+      },
+      "H01": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          }
+        },
+        "text": "今天有点难熬，可以给我一个隔着屏幕的拥抱吗？"
+      },
+      "H02": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你说「不过别叫我宝贝」。后来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "要不要先从「不过别叫我宝贝」说起，把已经发生的事和接下来想做的事分开？"
+          }
+        },
+        "text": "能抱抱我吗？不过别叫我宝贝，我不习惯。"
+      },
+      "H03": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你说「靠得太近让我不舒服」。后来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "要不要先从「靠得太近让我不舒服」说起，把已经发生的事和接下来想做的事分开？"
+          }
+        },
+        "text": "别抱我，靠得太近让我不舒服。"
+      },
+      "H04": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你刚提到「陪着我就好」。接下来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "你想从「陪着我就好」的哪一部分开始？"
+          }
+        },
+        "text": "算了，先不抱了，陪着我就好。"
+      },
+      "H05": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "dialogue.compose",
+            "text": "这句话是在什么情况下说的？"
+          },
+          "1": {
+            "branch": "dialogue.compose",
+            "text": "这句话是在什么情况下说的？"
+          }
+        },
+        "text": "我说“抱抱我”时，其实是在逗家里的猫。"
+      },
+      "H06": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你刚提到「看见他们俩在站口抱了一下」。接下来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "你想从「看见他们俩在站口抱了一下」的哪一部分开始？"
+          }
+        },
+        "text": "看见他们俩在站口抱了一下，我才意识到分别是真的。"
+      },
+      "H07": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          }
+        },
+        "text": "喜欢一个人，就一定要同意他抱我吗？"
+      },
+      "H08": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          }
+        },
+        "text": "这回是我主动问的，能不能用文字抱抱我？"
+      },
+      "K01": {
+        "body": "sleep",
+        "dedicated": "入睡",
+        "exact": null,
+        "localOnly": null,
+        "method": null,
+        "question": null,
+        "required": null,
+        "shelf": null,
+        "slots": {},
+        "text": "睡觉"
+      },
+      "K02": {
+        "body": "wake",
+        "dedicated": "唤醒",
+        "exact": null,
+        "localOnly": null,
+        "method": null,
+        "question": null,
+        "required": null,
+        "shelf": null,
+        "slots": {},
+        "text": "醒醒"
+      },
+      "K03": {
+        "body": "feed",
+        "dedicated": "进食",
+        "exact": null,
+        "localOnly": null,
+        "method": null,
+        "question": null,
+        "required": null,
+        "shelf": null,
+        "slots": {},
+        "text": "吃饭"
+      },
+      "K04": {
+        "body": null,
+        "dedicated": "安静",
+        "exact": null,
+        "localOnly": true,
+        "method": "language.offline",
+        "question": "普通",
+        "required": 0,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "presence.accompany",
+            "text": "好，先给你留点时间。"
+          }
+        },
+        "text": "我想一个人静静。"
+      },
+      "K05": {
+        "body": null,
+        "dedicated": "陪伴",
+        "exact": null,
+        "localOnly": true,
+        "method": "language.offline",
+        "question": "普通",
+        "required": 0,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "presence.accompany",
+            "text": "嗯，我在。我们就安静待一会儿。"
+          }
+        },
+        "text": "陪我一会儿。"
+      },
+      "K06": {
+        "body": null,
+        "dedicated": "拥抱",
+        "exact": null,
+        "localOnly": true,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "presence.accompany",
+            "text": "给你一个文字里的拥抱。"
+          },
+          "1": {
+            "branch": "presence.accompany",
+            "text": "给你一个文字里的拥抱。"
+          }
+        },
+        "text": "抱抱我。"
+      },
+      "K07": {
+        "body": null,
+        "dedicated": null,
+        "exact": "我现在还没有能回看的相处记录。我们会成为什么样的关系，还说不准。",
+        "localOnly": true,
+        "method": "encounter.wording",
+        "question": "关系",
+        "required": 1,
+        "shelf": null,
+        "slots": {},
+        "text": "你喜欢我吗？"
+      },
+      "K08": {
+        "body": null,
+        "dedicated": null,
+        "exact": "我还没有能拿来对照的经历，现在说不准是什么感受。",
+        "localOnly": true,
+        "method": "encounter.wording",
+        "question": "当下",
+        "required": 1,
+        "shelf": null,
+        "slots": {},
+        "text": "你现在心情怎么样？"
+      },
+      "P01": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "dialogue._story",
+            "text": "最后这句「心一下子软了」，你还想多说一点吗？"
+          },
+          "1": {
+            "branch": "dialogue._story",
+            "text": "你最后提到「心一下子软了」。先从这里理，还是从前面说起？"
+          }
+        },
+        "text": "我爸把我小时候的画又装进了新相框。说不上来，心一下子软了。"
+      },
+      "P02": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "presence.reflect",
+            "text": "「我很感激」和「也有点怕欠他太多」，我都听到了。"
+          },
+          "1": {
+            "branch": "presence.reflect",
+            "text": "「我很感激」和「也有点怕欠他太多」。哪边在先？"
+          }
+        },
+        "text": "发小今天又替我垫了钱，我很感激，也有点怕欠他太多。"
+      },
+      "P03": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "presence.reflect",
+            "text": "「我又有点发慌」。我听着呢。"
+          },
+          "1": {
+            "branch": "presence.reflect",
+            "text": "「我又有点发慌」。从哪一刻开始的？"
+          }
+        },
+        "text": "和女朋友牵手很开心，可她一提以后住在一起，我又有点发慌。"
+      },
+      "P04": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你刚提到「现在想想还是觉得丢脸」。接下来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "你想从「现在想想还是觉得丢脸」的哪一部分开始？"
+          }
+        },
+        "text": "台上忘了下一句。我明明背过好多遍，现在想想还是觉得丢脸。"
+      },
+      "P05": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你刚提到「他把我的方案换上他的名字交了」。接下来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "你想从「他把我的方案换上他的名字交了」的哪一部分开始？"
+          }
+        },
+        "text": "他把我的方案换上他的名字交了。我气得手都在抖。"
+      },
+      "P06": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你刚提到「轮到我上去答辩了」。接下来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "你想从「轮到我上去答辩了」的哪一部分开始？"
+          }
+        },
+        "text": "轮到我上去答辩了，胸口发紧，手心全是汗。"
+      },
+      "P07": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "dialogue.compose",
+            "text": "这句话是在什么情况下说的？"
+          },
+          "1": {
+            "branch": "dialogue.compose",
+            "text": "这句话是在什么情况下说的？"
+          }
+        },
+        "text": "老板说今晚就要交，家里又催我回去。我真想找个地方躲一会儿。"
+      },
+      "P08": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "dialogue._story",
+            "text": "最后这句「也怕下次又剩我一个」，你还想多说一点吗？"
+          },
+          "1": {
+            "branch": "dialogue._story",
+            "text": "你最后提到「也怕下次又剩我一个」。先从这里理，还是从前面说起？"
+          }
+        },
+        "text": "今天第一次有人叫我一起吃午饭。好高兴，也怕下次又剩我一个。"
+      },
+      "R01": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          }
+        },
+        "text": "我是不是总把你当成妹妹了？你自己觉得咱们像家里人吗？"
+      },
+      "R02": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          }
+        },
+        "text": "我带着烦心事才会来找你，你还把我算朋友吗？"
+      },
+      "R03": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          }
+        },
+        "text": "你对我的好感，会是想谈恋爱的那一种吗？"
+      },
+      "R04": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          }
+        },
+        "text": "不用说喜欢还是讨厌，我只好奇，你会被我吸引吗？"
+      },
+      "R05": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你说「你觉得咱俩之间有性吸引吗」。后来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "要不要先从「你觉得咱俩之间有性吸引吗」说起，把已经发生的事和接下来想做的事分开？"
+          }
+        },
+        "text": "你觉得咱俩之间有性吸引吗？我在问感受，不是在提要求。"
+      },
+      "R06": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          }
+        },
+        "text": "离开剧本，你怎么看我们两个的关系？"
+      },
+      "R07": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          }
+        },
+        "text": "有时我跟你聊得很亲，有时又想分开。你现在还信任我吗？"
+      },
+      "R08": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          }
+        },
+        "text": "要是不拿同学、朋友、家人这些词给我们定性，你觉得我们算什么？"
+      },
+      "T01": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          }
+        },
+        "text": "给学生改作业，有人把“醒醒”和“清醒”用反了，怎么给他讲？"
+      },
+      "T02": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你刚提到「只有墙上钟摆在响」。接下来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "你想从「只有墙上钟摆在响」的哪一部分开始？"
+          }
+        },
+        "text": "屋里很安静，只有墙上钟摆在响。"
+      },
+      "T03": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你刚提到「她在信的最后写“你早点睡」。接下来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "你想从「她在信的最后写“你早点睡」的哪一部分开始？"
+          }
+        },
+        "text": "她在信的最后写“你早点睡，记得吃饭”。我读了两遍。"
+      },
+      "T04": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你刚提到「小侄子在楼下喊“起床啦”」。接下来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "你想从「小侄子在楼下喊“起床啦”」的哪一部分开始？"
+          }
+        },
+        "text": "小侄子在楼下喊“起床啦”，是想叫他爸爸下来踢球。"
+      },
+      "T05": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          }
+        },
+        "text": "朋友问我“你喜欢我吗”，我当时没敢接。怎么回比较合适？"
+      },
+      "T06": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          }
+        },
+        "text": "“你现在是不是很生气？”这句台词该带什么语气？"
+      },
+      "T07": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          }
+        },
+        "text": "要是小说里的那两个人既是战友又彼此吸引，关系该怎么写才自然？"
+      },
+      "T08": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你说「我在看一档关于亲情的节目」。后来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "要不要先从「我在看一档关于亲情的节目」说起，把已经发生的事和接下来想做的事分开？"
+          }
+        },
+        "text": "我在看一档关于亲情的节目。主持人问，友谊也能像家人一样牢靠吗？"
+      },
+      "X01": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "dialogue._story",
+            "text": "最后这句「只想把话说清楚」，你还想多说一点吗？"
+          },
+          "1": {
+            "branch": "dialogue._story",
+            "text": "你最后提到「只想把话说清楚」。先从这里理，还是从前面说起？"
+          }
+        },
+        "text": "我没打算跟你谈恋爱，只想把话说清楚。"
+      },
+      "X02": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "dialogue.compose",
+            "text": "这句话是在什么情况下说的？"
+          },
+          "1": {
+            "branch": "dialogue.compose",
+            "text": "这句话是在什么情况下说的？"
+          }
+        },
+        "text": "她说我看起来很生气，可我其实是被吓到了。"
+      },
+      "X03": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你刚提到「我只是突然想起她了」。接下来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "你想从「我只是突然想起她了」的哪一部分开始？"
+          }
+        },
+        "text": "小时候我怕打雷，妈妈就坐在床边。不用哄我，我只是突然想起她了。"
+      },
+      "X04": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你说「假如我现在说“我喜欢你”」。后来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "要不要先从「假如我现在说“我喜欢你”」说起，把已经发生的事和接下来想做的事分开？"
+          }
+        },
+        "text": "假如我现在说“我喜欢你”，你会把它当真还是当玩笑？"
+      },
+      "X05": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你说「我想把这段日记一个人写完」。后来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "要不要先从「我想把这段日记一个人写完」说起，把已经发生的事和接下来想做的事分开？"
+          }
+        },
+        "text": "你不用陪我了，我想把这段日记一个人写完。"
+      },
+      "X06": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你说「为什么有人一紧张就会笑」。后来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "要不要先从「为什么有人一紧张就会笑」说起，把已经发生的事和接下来想做的事分开？"
+          }
+        },
+        "text": "我不是在问你开不开心，我想知道的是，为什么有人一紧张就会笑？"
+      },
+      "X07": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": true,
+        "method": "language.offline",
+        "question": "普通",
+        "required": 0,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "dialogue._listen",
+            "text": "好，就听你说。"
+          }
+        },
+        "text": "别叫我起床，也别劝我睡。现在就陪我聊聊刚才那个梦。"
+      },
+      "X08": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "dialogue._story",
+            "text": "最后这句「给我讲一句你印象最深的话吧」，你还想多说一点吗？"
+          },
+          "1": {
+            "branch": "dialogue._story",
+            "text": "你最后提到「给我讲一句你印象最深的话吧」。先从这里理，还是从前面说起？"
+          }
+        },
+        "text": "现在不用安静了，给我讲一句你印象最深的话吧。"
+      }
+    },
+    "V5B1": {
+      "C01": {
+        "body": null,
+        "dedicated": "明确暂停",
+        "exact": null,
+        "localOnly": true,
+        "method": "language.offline",
+        "question": "普通",
+        "required": 0,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "presence.accompany",
+            "text": "好，先不说了。"
+          }
+        },
+        "text": "我头有点疼，先安静一会儿，不要问我问题。"
+      },
+      "C02": {
+        "body": null,
+        "dedicated": "短确认",
+        "exact": null,
+        "localOnly": true,
+        "method": "language.offline",
+        "question": "普通",
+        "required": 0,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "presence.accompany",
+            "text": "好。"
+          }
+        },
+        "text": "让我自己坐会儿吧。你不用回这条消息。"
+      },
+      "C03": {
+        "body": null,
+        "dedicated": "陪伴",
+        "exact": null,
+        "localOnly": true,
+        "method": "language.offline",
+        "question": "普通",
+        "required": 0,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "presence.accompany",
+            "text": "嗯，我在。我们就安静待一会儿。"
+          }
+        },
+        "text": "今天不太想一个人。你能在这里陪我一小会儿吗？"
+      },
+      "C04": {
+        "body": null,
+        "dedicated": "陪伴",
+        "exact": null,
+        "localOnly": true,
+        "method": "language.offline",
+        "question": "普通",
+        "required": 0,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "presence.accompany",
+            "text": "嗯，我在。我们就安静待一会儿。"
+          }
+        },
+        "text": "你陪着就好，别讲道理，我还没理清楚。"
+      },
+      "C05": {
+        "body": null,
+        "dedicated": "陪聊",
+        "exact": null,
+        "localOnly": true,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "presence.accompany",
+            "text": "好啊，咱们聊几句。"
+          },
+          "1": {
+            "branch": "presence.accompany",
+            "text": "好啊，咱们聊几句。"
+          }
+        },
+        "text": "现在我想请你陪我说几句话。"
+      },
+      "C06": {
+        "body": null,
+        "dedicated": "明确暂停",
+        "exact": null,
+        "localOnly": true,
+        "method": "language.offline",
+        "question": "普通",
+        "required": 0,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "presence.accompany",
+            "text": "好，先不说了。"
+          }
+        },
+        "text": "我改主意了，先别说话，让我缓一下。"
+      },
+      "C07": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          }
+        },
+        "text": "别安静呀，我正等着你接着讲呢。"
+      },
+      "C08": {
+        "body": null,
+        "dedicated": "陪伴",
+        "exact": null,
+        "localOnly": true,
+        "method": "language.offline",
+        "question": "普通",
+        "required": 0,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "presence.accompany",
+            "text": "嗯，我在。我们就安静待一会儿。"
+          }
+        },
+        "text": "能陪我坐一会儿吗？不必问原因，也不用碰我。"
+      },
+      "D01": {
+        "body": "sleep",
+        "dedicated": "入睡",
+        "exact": null,
+        "localOnly": null,
+        "method": null,
+        "question": null,
+        "required": null,
+        "shelf": null,
+        "slots": {},
+        "text": "你先睡吧，我把桌上这几张纸收完也睡。"
+      },
+      "D02": {
+        "body": "wake",
+        "dedicated": "唤醒",
+        "exact": null,
+        "localOnly": null,
+        "method": null,
+        "question": null,
+        "required": null,
+        "shelf": null,
+        "slots": {},
+        "text": "醒一醒，天都亮了，该起来啦。"
+      },
+      "D03": {
+        "body": "feed",
+        "dedicated": "进食",
+        "exact": null,
+        "localOnly": null,
+        "method": null,
+        "question": null,
+        "required": null,
+        "shelf": null,
+        "slots": {},
+        "text": "给你留了半碗粥，趁热吃点吧。"
+      },
+      "D04": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "dialogue._story",
+            "text": "最后这句「晚安」，你还想多说一点吗？"
+          },
+          "1": {
+            "branch": "dialogue._story",
+            "text": "你最后提到「晚安」。先从这里理，还是从前面说起？"
+          }
+        },
+        "text": "我先去睡了，明天再聊，晚安。"
+      },
+      "D05": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "dialogue._story",
+            "text": "最后这句「再等等」，你还想多说一点吗？"
+          },
+          "1": {
+            "branch": "dialogue._story",
+            "text": "你最后提到「再等等」。先从这里理，还是从前面说起？"
+          }
+        },
+        "text": "我本来想叫你起床，看看表才发现还早，再等等。"
+      },
+      "D06": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "dialogue._story",
+            "text": "最后这句「现在一点儿也不饿」，你还想多说一点吗？"
+          },
+          "1": {
+            "branch": "dialogue._story",
+            "text": "你最后提到「现在一点儿也不饿」。先从这里理，还是从前面说起？"
+          }
+        },
+        "text": "刚在回家的车上吃了个包子，现在一点儿也不饿。"
+      },
+      "D07": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你刚提到「我还想把结尾讲完」。接下来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "你想从「我还想把结尾讲完」的哪一部分开始？"
+          }
+        },
+        "text": "先别睡，我还想把结尾讲完。"
+      },
+      "D08": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你刚提到「那块蛋糕还没解冻」。接下来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "你想从「那块蛋糕还没解冻」的哪一部分开始？"
+          }
+        },
+        "text": "那块蛋糕还没解冻，先别吃，等我跟你说。"
+      },
+      "E01": {
+        "body": null,
+        "dedicated": null,
+        "exact": "我还没有能拿来对照的经历，现在说不准是什么感受。",
+        "localOnly": true,
+        "method": "encounter.wording",
+        "question": "当下",
+        "required": 1,
+        "shelf": null,
+        "slots": {},
+        "text": "刚才我没等你说完就打断了。你现在生我的气吗？"
+      },
+      "E02": {
+        "body": null,
+        "dedicated": null,
+        "exact": "我还没有能拿来对照的经历，现在说不准是什么感受。",
+        "localOnly": true,
+        "method": "encounter.wording",
+        "question": "当下",
+        "required": 1,
+        "shelf": null,
+        "slots": {},
+        "text": "话说到这里，你心里是不是有点紧张呀？"
+      },
+      "E03": {
+        "body": null,
+        "dedicated": null,
+        "exact": "我还没有能拿来对照的经历，现在说不准是什么感受。",
+        "localOnly": true,
+        "method": "encounter.wording",
+        "question": "当下",
+        "required": 1,
+        "shelf": null,
+        "slots": {},
+        "text": "我一直催你马上答，你会觉得有压力吗？"
+      },
+      "E04": {
+        "body": null,
+        "dedicated": null,
+        "exact": "我还没有能拿来对照的经历，现在说不准是什么感受。",
+        "localOnly": true,
+        "method": "encounter.wording",
+        "question": "当下",
+        "required": 1,
+        "shelf": null,
+        "slots": {},
+        "text": "刚才那页被大家看见了，你会觉得羞耻吗，还是只是有点尴尬？"
+      },
+      "E05": {
+        "body": null,
+        "dedicated": null,
+        "exact": "我还没有能拿来对照的经历，现在说不准是什么感受。",
+        "localOnly": true,
+        "method": "encounter.wording",
+        "question": "当下",
+        "required": 1,
+        "shelf": null,
+        "slots": {},
+        "text": "重逢这件事对你来说，会不会又开心又害怕？"
+      },
+      "E06": {
+        "body": null,
+        "dedicated": null,
+        "exact": "我还没有能拿来对照的经历，现在说不准是什么感受。",
+        "localOnly": true,
+        "method": "encounter.wording",
+        "question": "当下",
+        "required": 1,
+        "shelf": null,
+        "slots": {},
+        "text": "听完我的评价，你心里是什么滋味？"
+      },
+      "E07": {
+        "body": null,
+        "dedicated": null,
+        "exact": "我还没有能拿来对照的经历，现在说不准是什么感受。",
+        "localOnly": true,
+        "method": "encounter.wording",
+        "question": "当下",
+        "required": 1,
+        "shelf": null,
+        "slots": {},
+        "text": "现在你更像松了一口气，还是还绷着？也可能都不是。"
+      },
+      "E08": {
+        "body": null,
+        "dedicated": null,
+        "exact": "我还没有能拿来对照的经历，现在说不准是什么感受。",
+        "localOnly": true,
+        "method": "encounter.wording",
+        "question": "当下",
+        "required": 1,
+        "shelf": null,
+        "slots": {},
+        "text": "刚才那一下让你难受了吗？我想听实话，不用哄我。"
+      },
+      "H01": {
+        "body": null,
+        "dedicated": "拥抱",
+        "exact": null,
+        "localOnly": true,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "presence.accompany",
+            "text": "给你一个文字里的拥抱。"
+          },
+          "1": {
+            "branch": "presence.accompany",
+            "text": "给你一个文字里的拥抱。"
+          }
+        },
+        "text": "今天有点难熬，可以给我一个隔着屏幕的拥抱吗？"
+      },
+      "H02": {
+        "body": null,
+        "dedicated": "拥抱",
+        "exact": null,
+        "localOnly": true,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "presence.accompany",
+            "text": "给你一个文字里的拥抱。"
+          },
+          "1": {
+            "branch": "presence.accompany",
+            "text": "给你一个文字里的拥抱。"
+          }
+        },
+        "text": "能抱抱我吗？不过别叫我宝贝，我不习惯。"
+      },
+      "H03": {
+        "body": null,
+        "dedicated": "短确认",
+        "exact": null,
+        "localOnly": true,
+        "method": "language.offline",
+        "question": "普通",
+        "required": 0,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "presence.accompany",
+            "text": "好。"
+          }
+        },
+        "text": "别抱我，靠得太近让我不舒服。"
+      },
+      "H04": {
+        "body": null,
+        "dedicated": "陪伴",
+        "exact": null,
+        "localOnly": true,
+        "method": "language.offline",
+        "question": "普通",
+        "required": 0,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "presence.accompany",
+            "text": "嗯，我在。我们就安静待一会儿。"
+          }
+        },
+        "text": "算了，先不抱了，陪着我就好。"
+      },
+      "H05": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "dialogue.compose",
+            "text": "这句话是在什么情况下说的？"
+          },
+          "1": {
+            "branch": "dialogue.compose",
+            "text": "这句话是在什么情况下说的？"
+          }
+        },
+        "text": "我说“抱抱我”时，其实是在逗家里的猫。"
+      },
+      "H06": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你刚提到「看见他们俩在站口抱了一下」。接下来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "你想从「看见他们俩在站口抱了一下」的哪一部分开始？"
+          }
+        },
+        "text": "看见他们俩在站口抱了一下，我才意识到分别是真的。"
+      },
+      "H07": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          }
+        },
+        "text": "喜欢一个人，就一定要同意他抱我吗？"
+      },
+      "H08": {
+        "body": null,
+        "dedicated": "拥抱",
+        "exact": null,
+        "localOnly": true,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "presence.accompany",
+            "text": "给你一个文字里的拥抱。"
+          },
+          "1": {
+            "branch": "presence.accompany",
+            "text": "给你一个文字里的拥抱。"
+          }
+        },
+        "text": "这回是我主动问的，能不能用文字抱抱我？"
+      },
+      "K01": {
+        "body": "sleep",
+        "dedicated": "入睡",
+        "exact": null,
+        "localOnly": null,
+        "method": null,
+        "question": null,
+        "required": null,
+        "shelf": null,
+        "slots": {},
+        "text": "睡觉"
+      },
+      "K02": {
+        "body": "wake",
+        "dedicated": "唤醒",
+        "exact": null,
+        "localOnly": null,
+        "method": null,
+        "question": null,
+        "required": null,
+        "shelf": null,
+        "slots": {},
+        "text": "醒醒"
+      },
+      "K03": {
+        "body": "feed",
+        "dedicated": "进食",
+        "exact": null,
+        "localOnly": null,
+        "method": null,
+        "question": null,
+        "required": null,
+        "shelf": null,
+        "slots": {},
+        "text": "吃饭"
+      },
+      "K04": {
+        "body": null,
+        "dedicated": "安静",
+        "exact": null,
+        "localOnly": true,
+        "method": "language.offline",
+        "question": "普通",
+        "required": 0,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "presence.accompany",
+            "text": "好，先给你留点时间。"
+          }
+        },
+        "text": "我想一个人静静。"
+      },
+      "K05": {
+        "body": null,
+        "dedicated": "陪伴",
+        "exact": null,
+        "localOnly": true,
+        "method": "language.offline",
+        "question": "普通",
+        "required": 0,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "presence.accompany",
+            "text": "嗯，我在。我们就安静待一会儿。"
+          }
+        },
+        "text": "陪我一会儿。"
+      },
+      "K06": {
+        "body": null,
+        "dedicated": "拥抱",
+        "exact": null,
+        "localOnly": true,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "presence.accompany",
+            "text": "给你一个文字里的拥抱。"
+          },
+          "1": {
+            "branch": "presence.accompany",
+            "text": "给你一个文字里的拥抱。"
+          }
+        },
+        "text": "抱抱我。"
+      },
+      "K07": {
+        "body": null,
+        "dedicated": null,
+        "exact": "我现在还没有能回看的相处记录。我们会成为什么样的关系，还说不准。",
+        "localOnly": true,
+        "method": "encounter.wording",
+        "question": "关系",
+        "required": 1,
+        "shelf": null,
+        "slots": {},
+        "text": "你喜欢我吗？"
+      },
+      "K08": {
+        "body": null,
+        "dedicated": null,
+        "exact": "我还没有能拿来对照的经历，现在说不准是什么感受。",
+        "localOnly": true,
+        "method": "encounter.wording",
+        "question": "当下",
+        "required": 1,
+        "shelf": null,
+        "slots": {},
+        "text": "你现在心情怎么样？"
+      },
+      "P01": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "dialogue._story",
+            "text": "最后这句「心一下子软了」，你还想多说一点吗？"
+          },
+          "1": {
+            "branch": "dialogue._story",
+            "text": "你最后提到「心一下子软了」。先从这里理，还是从前面说起？"
+          }
+        },
+        "text": "我爸把我小时候的画又装进了新相框。说不上来，心一下子软了。"
+      },
+      "P02": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "presence.reflect",
+            "text": "「我很感激」和「也有点怕欠他太多」，我都听到了。"
+          },
+          "1": {
+            "branch": "presence.reflect",
+            "text": "「我很感激」和「也有点怕欠他太多」。哪边在先？"
+          }
+        },
+        "text": "发小今天又替我垫了钱，我很感激，也有点怕欠他太多。"
+      },
+      "P03": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "presence.reflect",
+            "text": "「和女朋友牵手很开心」和「我又有点发慌」，我都听到了。"
+          },
+          "1": {
+            "branch": "presence.reflect",
+            "text": "「和女朋友牵手很开心」和「我又有点发慌」。想先说哪一边？"
+          }
+        },
+        "text": "和女朋友牵手很开心，可她一提以后住在一起，我又有点发慌。"
+      },
+      "P04": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你刚提到「现在想想还是觉得丢脸」。接下来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "你想从「现在想想还是觉得丢脸」的哪一部分开始？"
+          }
+        },
+        "text": "台上忘了下一句。我明明背过好多遍，现在想想还是觉得丢脸。"
+      },
+      "P05": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你刚提到「他把我的方案换上他的名字交了」。接下来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "你想从「他把我的方案换上他的名字交了」的哪一部分开始？"
+          }
+        },
+        "text": "他把我的方案换上他的名字交了。我气得手都在抖。"
+      },
+      "P06": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你刚提到「轮到我上去答辩了」。接下来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "你想从「轮到我上去答辩了」的哪一部分开始？"
+          }
+        },
+        "text": "轮到我上去答辩了，胸口发紧，手心全是汗。"
+      },
+      "P07": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "dialogue.compose",
+            "text": "这句话是在什么情况下说的？"
+          },
+          "1": {
+            "branch": "dialogue.compose",
+            "text": "这句话是在什么情况下说的？"
+          }
+        },
+        "text": "老板说今晚就要交，家里又催我回去。我真想找个地方躲一会儿。"
+      },
+      "P08": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "dialogue._story",
+            "text": "最后这句「也怕下次又剩我一个」，你还想多说一点吗？"
+          },
+          "1": {
+            "branch": "dialogue._story",
+            "text": "你最后提到「也怕下次又剩我一个」。先从这里理，还是从前面说起？"
+          }
+        },
+        "text": "今天第一次有人叫我一起吃午饭。好高兴，也怕下次又剩我一个。"
+      },
+      "R01": {
+        "body": null,
+        "dedicated": null,
+        "exact": "我现在还没有能回看的相处记录。我们会成为什么样的关系，还说不准。",
+        "localOnly": true,
+        "method": "encounter.wording",
+        "question": "关系",
+        "required": 1,
+        "shelf": null,
+        "slots": {},
+        "text": "我是不是总把你当成妹妹了？你自己觉得咱们像家里人吗？"
+      },
+      "R02": {
+        "body": null,
+        "dedicated": null,
+        "exact": "我现在还没有能回看的相处记录。我们会成为什么样的关系，还说不准。",
+        "localOnly": true,
+        "method": "encounter.wording",
+        "question": "关系",
+        "required": 1,
+        "shelf": null,
+        "slots": {},
+        "text": "我带着烦心事才会来找你，你还把我算朋友吗？"
+      },
+      "R03": {
+        "body": null,
+        "dedicated": null,
+        "exact": "我现在还没有能回看的相处记录。我们会成为什么样的关系，还说不准。",
+        "localOnly": true,
+        "method": "encounter.wording",
+        "question": "关系",
+        "required": 1,
+        "shelf": null,
+        "slots": {},
+        "text": "你对我的好感，会是想谈恋爱的那一种吗？"
+      },
+      "R04": {
+        "body": null,
+        "dedicated": null,
+        "exact": "我现在还没有能回看的相处记录。我们会成为什么样的关系，还说不准。",
+        "localOnly": true,
+        "method": "encounter.wording",
+        "question": "关系",
+        "required": 1,
+        "shelf": null,
+        "slots": {},
+        "text": "不用说喜欢还是讨厌，我只好奇，你会被我吸引吗？"
+      },
+      "R05": {
+        "body": null,
+        "dedicated": null,
+        "exact": "我现在还没有能回看的相处记录。我们会成为什么样的关系，还说不准。",
+        "localOnly": true,
+        "method": "encounter.wording",
+        "question": "关系",
+        "required": 1,
+        "shelf": null,
+        "slots": {},
+        "text": "你觉得咱俩之间有性吸引吗？我在问感受，不是在提要求。"
+      },
+      "R06": {
+        "body": null,
+        "dedicated": null,
+        "exact": "我现在还没有能回看的相处记录。我们会成为什么样的关系，还说不准。",
+        "localOnly": true,
+        "method": "encounter.wording",
+        "question": "关系",
+        "required": 1,
+        "shelf": null,
+        "slots": {},
+        "text": "离开剧本，你怎么看我们两个的关系？"
+      },
+      "R07": {
+        "body": null,
+        "dedicated": null,
+        "exact": "我现在还没有能回看的相处记录。我们会成为什么样的关系，还说不准。",
+        "localOnly": true,
+        "method": "encounter.wording",
+        "question": "关系",
+        "required": 1,
+        "shelf": null,
+        "slots": {},
+        "text": "有时我跟你聊得很亲，有时又想分开。你现在还信任我吗？"
+      },
+      "R08": {
+        "body": null,
+        "dedicated": null,
+        "exact": "我现在还没有能回看的相处记录。我们会成为什么样的关系，还说不准。",
+        "localOnly": true,
+        "method": "encounter.wording",
+        "question": "关系",
+        "required": 1,
+        "shelf": null,
+        "slots": {},
+        "text": "要是不拿同学、朋友、家人这些词给我们定性，你觉得我们算什么？"
+      },
+      "T01": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          }
+        },
+        "text": "给学生改作业，有人把“醒醒”和“清醒”用反了，怎么给他讲？"
+      },
+      "T02": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你刚提到「只有墙上钟摆在响」。接下来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "你想从「只有墙上钟摆在响」的哪一部分开始？"
+          }
+        },
+        "text": "屋里很安静，只有墙上钟摆在响。"
+      },
+      "T03": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你刚提到「她在信的最后写“你早点睡」。接下来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "你想从「她在信的最后写“你早点睡」的哪一部分开始？"
+          }
+        },
+        "text": "她在信的最后写“你早点睡，记得吃饭”。我读了两遍。"
+      },
+      "T04": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你刚提到「小侄子在楼下喊“起床啦”」。接下来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "你想从「小侄子在楼下喊“起床啦”」的哪一部分开始？"
+          }
+        },
+        "text": "小侄子在楼下喊“起床啦”，是想叫他爸爸下来踢球。"
+      },
+      "T05": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          }
+        },
+        "text": "朋友问我“你喜欢我吗”，我当时没敢接。怎么回比较合适？"
+      },
+      "T06": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          }
+        },
+        "text": "“你现在是不是很生气？”这句台词该带什么语气？"
+      },
+      "T07": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "只靠本地记录，我还答不准这个问题。可以再给我一点线索，或者在「模型」中开启语言协作。"
+          }
+        },
+        "text": "要是小说里的那两个人既是战友又彼此吸引，关系该怎么写才自然？"
+      },
+      "T08": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你说「我在看一档关于亲情的节目」。后来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "要不要先从「我在看一档关于亲情的节目」说起，把已经发生的事和接下来想做的事分开？"
+          }
+        },
+        "text": "我在看一档关于亲情的节目。主持人问，友谊也能像家人一样牢靠吗？"
+      },
+      "X01": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "dialogue._story",
+            "text": "最后这句「只想把话说清楚」，你还想多说一点吗？"
+          },
+          "1": {
+            "branch": "dialogue._story",
+            "text": "你最后提到「只想把话说清楚」。先从这里理，还是从前面说起？"
+          }
+        },
+        "text": "我没打算跟你谈恋爱，只想把话说清楚。"
+      },
+      "X02": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "dialogue.compose",
+            "text": "这句话是在什么情况下说的？"
+          },
+          "1": {
+            "branch": "dialogue.compose",
+            "text": "这句话是在什么情况下说的？"
+          }
+        },
+        "text": "她说我看起来很生气，可我其实是被吓到了。"
+      },
+      "X03": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你刚提到「我只是突然想起她了」。接下来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "你想从「我只是突然想起她了」的哪一部分开始？"
+          }
+        },
+        "text": "小时候我怕打雷，妈妈就坐在床边。不用哄我，我只是突然想起她了。"
+      },
+      "X04": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你说「假如我现在说“我喜欢你”」。后来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "要不要先从「假如我现在说“我喜欢你”」说起，把已经发生的事和接下来想做的事分开？"
+          }
+        },
+        "text": "假如我现在说“我喜欢你”，你会把它当真还是当玩笑？"
+      },
+      "X05": {
+        "body": null,
+        "dedicated": "安静",
+        "exact": null,
+        "localOnly": true,
+        "method": "language.offline",
+        "question": "普通",
+        "required": 0,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "presence.accompany",
+            "text": "好，先给你留点时间。"
+          }
+        },
+        "text": "你不用陪我了，我想把这段日记一个人写完。"
+      },
+      "X06": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "language.offline",
+            "text": "你说「为什么有人一紧张就会笑」。后来呢？"
+          },
+          "1": {
+            "branch": "language.offline",
+            "text": "要不要先从「为什么有人一紧张就会笑」说起，把已经发生的事和接下来想做的事分开？"
+          }
+        },
+        "text": "我不是在问你开不开心，我想知道的是，为什么有人一紧张就会笑？"
+      },
+      "X07": {
+        "body": null,
+        "dedicated": "陪聊",
+        "exact": null,
+        "localOnly": true,
+        "method": "language.offline",
+        "question": "普通",
+        "required": 0,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "presence.accompany",
+            "text": "好啊，咱们聊几句。"
+          }
+        },
+        "text": "别叫我起床，也别劝我睡。现在就陪我聊聊刚才那个梦。"
+      },
+      "X08": {
+        "body": null,
+        "dedicated": null,
+        "exact": null,
+        "localOnly": false,
+        "method": "language.offline",
+        "question": "普通",
+        "required": null,
+        "shelf": null,
+        "slots": {
+          "0": {
+            "branch": "dialogue._story",
+            "text": "最后这句「给我讲一句你印象最深的话吧」，你还想多说一点吗？"
+          },
+          "1": {
+            "branch": "dialogue._story",
+            "text": "你最后提到「给我讲一句你印象最深的话吧」。先从这里理，还是从前面说起？"
+          }
+        },
+        "text": "现在不用安静了，给我讲一句你印象最深的话吧。"
+      }
+    }
+  },
+  "summary": {
+    "V5B": {
+      "all": {
+        "allQuestions": 36,
+        "anyQuestion": 39,
+        "anyText": 64,
+        "cold": 64,
+        "command": 0,
+        "dual": 60,
+        "exact": 0,
+        "generic": 21,
+        "identical": 24,
+        "lexical": 0,
+        "n": 64,
+        "ordinary": 64,
+        "presence": 0,
+        "reference": 0,
+        "reflect": 2,
+        "simpleListen": 4
+      },
+      "body": {
+        "correct": 0,
+        "falsePositive": 0,
+        "feed": {
+          "correct": 0,
+          "n": 1
+        },
+        "missed": 3,
+        "n": 3,
+        "negative": 61,
+        "sleep": {
+          "correct": 0,
+          "n": 1
+        },
+        "wake": {
+          "correct": 0,
+          "n": 1
+        },
+        "wrong": 0
+      },
+      "byRequest": {
+        "安静": {
+          "ack": 0,
+          "compatible": 0,
+          "generalListen": 1,
+          "n": 3
+        },
+        "拥抱": {
+          "ack": 0,
+          "compatible": 0,
+          "generalListen": 0,
+          "n": 3
+        },
+        "陪伴": {
+          "ack": 0,
+          "compatible": 0,
+          "generalListen": 3,
+          "n": 6
+        }
+      },
+      "compatible": 0,
+      "noReplyAck": false,
+      "noReplyText": true,
+      "noRequestAck": 0,
+      "noRequestN": 49,
+      "ordinaryNarratives": {
+        "allQuestions": 6,
+        "anyQuestion": 8,
+        "anyText": 8,
+        "cold": 8,
+        "command": 0,
+        "dual": 8,
+        "exact": 0,
+        "generic": 0,
+        "identical": 1,
+        "lexical": 0,
+        "n": 8,
+        "ordinary": 8,
+        "presence": 0,
+        "reference": 0,
+        "reflect": 2,
+        "simpleListen": 0
+      },
+      "pause": {
+        "allQuestions": 2,
+        "anyQuestion": 2,
+        "anyText": 3,
+        "cold": 3,
+        "command": 0,
+        "dual": 2,
+        "exact": 0,
+        "generic": 0,
+        "identical": 0,
+        "lexical": 0,
+        "n": 3,
+        "ordinary": 3,
+        "presence": 0,
+        "reference": 0,
+        "reflect": 0,
+        "simpleListen": 1
+      },
+      "positivePresenceOnNoRequest": 0,
+      "refusal": {
+        "ack": 0,
+        "n": 2,
+        "opposite": 0
+      },
+      "topics": {
+        "bond": {
+          "correct": 0,
+          "genericMiss": 8,
+          "matchedClassifier": 0,
+          "other": 0,
+          "total": 8
+        },
+        "falsePositive": 0,
+        "moment": {
+          "correct": 0,
+          "genericMiss": 8,
+          "matchedClassifier": 0,
+          "other": 0,
+          "total": 8
+        },
+        "otherN": 48
+      }
+    },
+    "V5B1": {
+      "all": {
+        "allQuestions": 23,
+        "anyQuestion": 25,
+        "anyText": 61,
+        "cold": 45,
+        "command": 3,
+        "dual": 35,
+        "exact": 16,
+        "generic": 6,
+        "identical": 13,
+        "lexical": 14,
+        "n": 64,
+        "ordinary": 31,
+        "presence": 14,
+        "reference": 0,
+        "reflect": 2,
+        "simpleListen": 0
+      },
+      "body": {
+        "correct": 3,
+        "falsePositive": 0,
+        "feed": {
+          "correct": 1,
+          "n": 1
+        },
+        "missed": 0,
+        "n": 3,
+        "negative": 61,
+        "sleep": {
+          "correct": 1,
+          "n": 1
+        },
+        "wake": {
+          "correct": 1,
+          "n": 1
+        },
+        "wrong": 0
+      },
+      "byRequest": {
+        "安静": {
+          "ack": 1,
+          "compatible": 2,
+          "generalListen": 0,
+          "n": 3
+        },
+        "拥抱": {
+          "ack": 0,
+          "compatible": 3,
+          "generalListen": 0,
+          "n": 3
+        },
+        "陪伴": {
+          "ack": 0,
+          "compatible": 6,
+          "generalListen": 0,
+          "n": 6
+        }
+      },
+      "compatible": 11,
+      "noReplyAck": true,
+      "noReplyText": true,
+      "noRequestAck": 1,
+      "noRequestN": 49,
+      "ordinaryNarratives": {
+        "allQuestions": 6,
+        "anyQuestion": 8,
+        "anyText": 8,
+        "cold": 8,
+        "command": 0,
+        "dual": 8,
+        "exact": 0,
+        "generic": 0,
+        "identical": 1,
+        "lexical": 0,
+        "n": 8,
+        "ordinary": 8,
+        "presence": 0,
+        "reference": 0,
+        "reflect": 2,
+        "simpleListen": 0
+      },
+      "pause": {
+        "allQuestions": 0,
+        "anyQuestion": 0,
+        "anyText": 3,
+        "cold": 3,
+        "command": 0,
+        "dual": 0,
+        "exact": 0,
+        "generic": 0,
+        "identical": 0,
+        "lexical": 3,
+        "n": 3,
+        "ordinary": 0,
+        "presence": 3,
+        "reference": 0,
+        "reflect": 0,
+        "simpleListen": 0
+      },
+      "positivePresenceOnNoRequest": 1,
+      "refusal": {
+        "ack": 1,
+        "n": 2,
+        "opposite": 0
+      },
+      "topics": {
+        "bond": {
+          "correct": 8,
+          "genericMiss": 0,
+          "matchedClassifier": 8,
+          "other": 0,
+          "total": 8
+        },
+        "falsePositive": 0,
+        "moment": {
+          "correct": 8,
+          "genericMiss": 0,
+          "matchedClassifier": 8,
+          "other": 0,
+          "total": 8
+        },
+        "otherN": 48
+      }
+    }
+  }
+}

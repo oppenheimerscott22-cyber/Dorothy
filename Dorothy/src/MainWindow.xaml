@@ -1,0 +1,263 @@
+<Window x:Class="Dorothy.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:Dorothy"
+        Width="1240" Height="812" MinWidth="980" MinHeight="650" Title="Dorothy"
+        Background="{StaticResource Paper}" Icon="{StaticResource Seed}"
+        FontFamily="{StaticResource Cjk}" FontSize="14" Foreground="{StaticResource Ink}"
+        TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="Grayscale"
+        WindowStartupLocation="CenterScreen" UseLayoutRounding="True">
+ <Grid x:Name="Frame" Background="{StaticResource Paper}">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="194"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <Border Background="{StaticResource Rail}">
+      <Grid Margin="17,28,17,23">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" Margin="7,0,0,34">
+          <Image Width="40" Height="40" Source="{StaticResource Seed}"/>
+          <TextBlock Text="Dorothy" FontFamily="Georgia" FontSize="24" FontWeight="Bold" Foreground="#FCF9EF" Margin="10,0,0,2"/>
+        </StackPanel>
+        <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+          <StackPanel x:Name="Routes"/>
+        </ScrollViewer>
+        <StackPanel Grid.Row="2" Margin="3,0">
+          <TextBlock Margin="8,0,0,13" Foreground="#A5C6BA" Text="当前档案" FontSize="12"/>
+          <Button x:Name="ProfilePill" HorizontalContentAlignment="Stretch" Background="#244B43" Padding="13,13" Click="ProfileClick">
+            <DockPanel>
+              <TextBlock Text="&#xE76C;" Foreground="#A9CCB9" FontFamily="Segoe Fluent Icons" DockPanel.Dock="Right" FontSize="12"/>
+              <StackPanel Margin="1,0,9,0"><TextBlock x:Name="ProfileName" Text="初见" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Foreground="#F2FAF0" FontSize="15" FontWeight="SemiBold"/>
+                <TextBlock x:Name="ProfileTurns" Text="本机独立存储" Margin="0,5,0,0" Foreground="#B0CDC1" FontSize="12"/></StackPanel>
+            </DockPanel>
+          </Button>
+          <TextBlock Text="独立桌面版   ·   1.4" FontSize="11" Foreground="#A4C3B9" Margin="9,18,0,0"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+    <Grid Grid.Column="1" Margin="30,0,30,24">
+      <Grid.RowDefinitions><RowDefinition Height="84"/><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+      <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <DockPanel><TextBlock x:Name="TitleText" Text="相处" FontSize="25" FontWeight="SemiBold"/>
+          <TextBlock x:Name="SubtitleText" Text="第一次见面" Style="{StaticResource Info}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Margin="16,6,6,0"/></DockPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal">
+        <Button x:Name="ContactPill" Padding="12,6" MinHeight="32" Margin="0,0,10,0" VerticalAlignment="Center" Click="ContactsClick" ToolTip="切换对话对象，查看相处变化">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Text="&#xE8D4;" Foreground="{StaticResource Accent}" FontSize="14" Margin="0,0,7,0"/>
+            <TextBlock x:Name="ContactLabel" Text="对话者 1" MaxWidth="130" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Foreground="{StaticResource Accent}" FontSize="13"/>
+          </StackPanel>
+        </Button>
+        <Button x:Name="Channel" Padding="13,7" MinHeight="32" VerticalAlignment="Center" Click="ChannelClick" ToolTip="查看语言协作设置">
+          <StackPanel Orientation="Horizontal"><Ellipse Width="7" Height="7" Fill="#2D886F" x:Name="CloudDot" Margin="0,0,8,0"/>
+            <TextBlock x:Name="ChannelLabel" Text="本地模式" Foreground="{StaticResource Accent}" FontSize="13"/>
+          </StackPanel>
+        </Button>
+        </StackPanel>
+      </Grid>
+      <Border x:Name="Banner" Grid.Row="1" Padding="14,9" Margin="0,0,0,12" CornerRadius="9" Background="#F9EEDB" Visibility="Collapsed">
+        <DockPanel><Button DockPanel.Dock="Right" x:Name="DismissButton" Background="Transparent" Click="DismissClick" Content="关闭" Padding="8,2" MinHeight="23" FontSize="13"/>
+          <TextBlock x:Name="Notice" Margin="0,0,10,0" FontSize="13" Foreground="#724622"/></DockPanel>
+      </Border>
+      <Grid Grid.Row="2" x:Name="Pages">
+        <Grid x:Name="Chat">
+          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="20"/><ColumnDefinition Width="230"/></Grid.ColumnDefinitions>
+          <Grid>
+            <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <Border CornerRadius="18" Background="#F1F4EE" BorderThickness="1" BorderBrush="#E4EAE1" Padding="4">
+              <Grid>
+                <ScrollViewer x:Name="ChatScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="4,10,2,8">
+                   <StackPanel x:Name="ChatItems" Margin="10,2,14,5"/>
+                </ScrollViewer>
+                <StackPanel x:Name="Welcome" MaxWidth="480" Margin="17,5" VerticalAlignment="Center">
+                  <StackPanel HorizontalAlignment="Center" Margin="0,0,0,17">
+                    <Path Fill="#C47B57" Data="M 18,0 C 19,12 23,17 36,18 C 23,20 19,24 18,36 C 17,24 13,20 0,18 C 13,17 17,12 18,0 Z"/>
+                  </StackPanel>
+                  <TextBlock Text="第一次见面，聊点什么？" FontSize="24" FontWeight="SemiBold" TextAlignment="Center"/>
+                  <TextBlock Text="从空白经历开始。默认只在这台电脑上交流和学习。" Style="{StaticResource Info}" TextAlignment="Center" Margin="0,12,0,23"/>
+                  <WrapPanel x:Name="FirstLines" HorizontalAlignment="Center">
+                    <Button Style="{StaticResource Small}" Margin="4" Content="认识一下" Tag="你好，Dorothy！" Click="PromptClick"/>
+                    <Button Style="{StaticResource Small}" Margin="4" Content="留下一件事" Tag="记住：" Click="PromptClick"/>
+                    <Button Style="{StaticResource Small}" Margin="4" Content="看看你的状态" Tag="你现在怎么样？" Click="PromptClick"/>
+                  </WrapPanel>
+                </StackPanel>
+                <Border x:Name="SleepCover" CornerRadius="15" Background="#F0ECF2EF" Visibility="Collapsed">
+                  <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock FontFamily="Segoe Fluent Icons" Text="&#xE708;" Foreground="{StaticResource Accent}" FontSize="36" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Dorothy 睡着了" FontSize="24" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,14,0,7"/>
+                    <TextBlock Text="睡眠期间不收新消息，也不进食。" Style="{StaticResource Info}" HorizontalAlignment="Center"/>
+                    <Button Content="叫醒她" Style="{StaticResource Primary}" Tag="wake" Click="CareClick" Padding="25,11" HorizontalAlignment="Center" Margin="0,22,0,0"/>
+                  </StackPanel>
+                </Border>
+              </Grid>
+            </Border>
+            <Border x:Name="Composer" Grid.Row="1" Style="{StaticResource Card}" Margin="0,14,0,0" Padding="14,10,12,10">
+              <Grid>
+                <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                <TextBox x:Name="Input" VerticalContentAlignment="Top" MinHeight="56" MaxHeight="144" TextWrapping="Wrap" Padding="3,4" Background="Transparent"
+                         AcceptsReturn="True" MaxLength="4000" VerticalScrollBarVisibility="Auto" FontSize="16" BorderThickness="0" TextChanged="InputChanged" PreviewKeyDown="InputKey" AutomationProperties.Name="消息"/>
+                <TextBlock x:Name="Placeholder" Text="和 Dorothy 说点什么…" IsHitTestVisible="False" Foreground="#83948E" FontSize="15" Margin="4,5,0,0" VerticalAlignment="Top"/>
+                <DockPanel Grid.Row="1" Margin="3,3,0,0">
+                  <Button DockPanel.Dock="Right" x:Name="Send" IsDefault="False" Style="{StaticResource Primary}" Padding="20,9" Click="SendClick" Content="发送   ↑"/>
+                  <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" Margin="0,0,9,0">
+                    <Button x:Name="AskMoment" Style="{StaticResource Small}" Padding="9,5" Tag="感受" Content="问感受"
+                            ToolTip="保留原文，添加 /感受。本轮只从本地经历回顾感受，再点可取消。" Click="ScopeClick"/>
+                    <Button x:Name="AskBond" Style="{StaticResource Small}" Padding="9,5" Margin="6,0,0,0" Tag="关系" Content="问关系"
+                            ToolTip="保留原文，添加 /关系。本轮只从本地经历回顾彼此关系，再点可取消。" Click="ScopeClick"/>
+                  </StackPanel>
+                  <TextBlock x:Name="InputHint" Text="Enter 发送" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"
+                             SizeChanged="HintResized" Margin="0,0,5,0" FontSize="12" Foreground="#758982"/>
+                </DockPanel>
+              </Grid>
+            </Border>
+          </Grid>
+          <Border Grid.Column="2" Style="{StaticResource Card}" Padding="12,9,12,12">
+           <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="5,0">
+              <local:Bloom x:Name="Pet" Height="176" Margin="0,4,0,0"/>
+              <TextBlock Text="Dorothy" FontFamily="Georgia" FontSize="23" FontWeight="Bold" HorizontalAlignment="Center"/>
+              <TextBlock x:Name="BodyLabel" Style="{StaticResource Info}" HorizontalAlignment="Center" Margin="0,5,0,17"/>
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="8"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <Button x:Name="Feed" Content="吃饭" Tag="feed" Padding="7,10" Click="CareClick"/>
+                <Button x:Name="Rest" Grid.Column="2" Style="{StaticResource Outline}" Padding="7,10" Content="睡觉" Tag="sleep" Click="CareClick"/>
+              </Grid>
+              <Border Height="1" Background="{StaticResource Line}" Margin="0,22,0,18"/>
+              <DockPanel Margin="0,0,0,2">
+                <TextBlock DockPanel.Dock="Right" Text="实时" FontSize="11" Foreground="#7A9389"/>
+                <TextBlock Text="身体状态" FontWeight="SemiBold"/>
+              </DockPanel>
+              <StackPanel x:Name="Meters"/>
+              <Button Content="看成长记录   →" Background="Transparent" Margin="0,15,0,0" Click="GrowthClick" FontSize="13"/>
+            </StackPanel>
+           </ScrollViewer>
+          </Border>
+        </Grid>
+        <Grid x:Name="History" Visibility="Collapsed">
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+          <Grid Margin="0,0,0,16">
+            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="158"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBox x:Name="Search" MaxLength="160" TextChanged="SearchChanged" KeyDown="SearchKey" AutomationProperties.Name="搜索经历"/>
+                    <TextBlock x:Name="SearchHint" Text="搜索原话、回复或 #编号" Margin="14,0" IsHitTestVisible="False" Style="{StaticResource Info}"/>
+            <ComboBox x:Name="Filter" Grid.Column="1" Margin="10,0" SelectionChanged="FilterChanged" AutomationProperties.Name="经历类型" SelectedIndex="0">
+              <ComboBoxItem Content="全部经历" Tag="all"/><ComboBoxItem Content="收藏" Tag="pins"/>
+              <ComboBoxItem Content="对话" Tag="chat"/><ComboBoxItem Content="照料" Tag="care"/><ComboBoxItem Content="不再回忆" Tag="hidden"/>
+            </ComboBox>
+            <Button Grid.Column="2" Content="搜索" Style="{StaticResource Primary}" Click="SearchClick"/>
+          </Grid>
+          <ScrollViewer Grid.Row="1" x:Name="TimelineScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel x:Name="Timeline" Margin="0,0,6,0"/>
+          </ScrollViewer>
+        </Grid>
+        <ScrollViewer x:Name="Growth" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel x:Name="Insights" Margin="0,0,6,0"/>
+        </ScrollViewer>
+        <ScrollViewer x:Name="Relations" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel x:Name="RelationsPanel" Margin="0,0,6,0"/>
+        </ScrollViewer>
+        <Grid x:Name="World" Visibility="Collapsed">
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+          <DockPanel Margin="0,0,5,14">
+            <Button x:Name="Bring" DockPanel.Dock="Right" Content="接入资料  ＋" Click="BringClick" Style="{StaticResource Primary}" Padding="15,7"/>
+            <WrapPanel x:Name="InboxNav" VerticalAlignment="Center"/>
+          </DockPanel>
+          <ScrollViewer Grid.Row="1" x:Name="WorldScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel x:Name="WorldPanel" Margin="0,0,6,0"/>
+          </ScrollViewer>
+        </Grid>
+        <ScrollViewer x:Name="Models" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+         <Grid Margin="0,0,6,0">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="18"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+          <Border Style="{StaticResource Card}" VerticalAlignment="Top">
+            <StackPanel>
+              <DockPanel>
+                <Button x:Name="TurnOff" DockPanel.Dock="Right" Style="{StaticResource Small}" Content="立即关闭" Click="OffClick"/>
+                <TextBlock Text="语言协作" Style="{StaticResource H2}"/>
+              </DockPanel>
+              <TextBlock Text="只在启用并保存后使用。更换服务时请重新确认开关。" Margin="0,5,0,19" Style="{StaticResource Info}"/>
+              <TextBlock Text="服务商" Style="{StaticResource Label}"/>
+              <ComboBox x:Name="Providers" AutomationProperties.Name="语言模型服务商" SelectionChanged="ProviderChanged"/>
+              <TextBlock Text="模型 ID" Style="{StaticResource Label}" Margin="0,15,0,7"/>
+              <TextBox x:Name="ModelId" MaxLength="160" AutomationProperties.Name="模型 ID" TextChanged="SettingsChanged"/>
+              <TextBlock Text="接口完整地址" Style="{StaticResource Label}" Margin="0,15,0,7"/>
+              <TextBox x:Name="Endpoint" MaxLength="512" ToolTip="使用自定义服务时，填写完整的 HTTPS 请求地址" AutomationProperties.Name="接口地址" TextChanged="SettingsChanged" FontSize="13" TextWrapping="Wrap"/>
+              <TextBlock x:Name="UrlHint" Style="{StaticResource Info}" Margin="0,5,0,0"/>
+              <DockPanel Margin="0,14,0,6">
+                <Button DockPanel.Dock="Right" Style="{StaticResource Small}" x:Name="Forget" Content="清除配置" Click="ForgetClick"/>
+                <TextBlock x:Name="SecretLabel" Text="API 密钥" FontWeight="SemiBold"/>
+              </DockPanel>
+              <PasswordBox x:Name="Secret" PasswordChanged="SettingsChanged" MaxLength="8192" AutomationProperties.Name="API 密钥"/>
+              <TextBlock x:Name="KeyHelp" Text="由当前 Windows 用户保护。请勿粘贴聊天账号或登录信息。" Style="{StaticResource Info}" Margin="0,4,0,17" FontSize="12"/>
+              <CheckBox x:Name="Enable" Content="启用此服务处理新消息" Checked="ConsentChanged" Unchecked="ConsentChanged"/>
+              <CheckBox x:Name="Share" Margin="0,14,0,0" Content="额外共享当前对象的原话和收藏" Checked="SettingsChanged" Unchecked="SettingsChanged"/>
+              <WrapPanel Margin="0,21,0,0">
+                <Button Style="{StaticResource Primary}" x:Name="Save" Content="保存设置" Click="SaveClick" Margin="0,0,10,6"/>
+                <Button x:Name="Test" Content="测试已保存连接" Click="TestClick" Margin="0,0,0,6"/>
+              </WrapPanel>
+              <TextBlock x:Name="ServiceNote" Style="{StaticResource Info}" Margin="0,5,0,0"/>
+            </StackPanel>
+          </Border>
+          <StackPanel Grid.Column="2">
+            <Border Background="#E4F0E6" CornerRadius="17" Padding="20">
+             <StackPanel>
+               <TextBlock Text="本地始终在场" FontWeight="SemiBold" FontSize="17"/>
+               <TextBlock x:Name="BrainModel" Style="{StaticResource Info}" Margin="0,10,0,0"/>
+               <TextBlock Text="身体、睡眠、学习和回应方式在本机结算。语言服务只做理解、解题和表达，故障时退回本地。" Style="{StaticResource Info}" Margin="0,9,0,0"/>
+             </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}" Margin="0,16,0,0" Padding="20">
+              <StackPanel>
+                <TextBlock Text="哪些内容会发出？" FontSize="16" FontWeight="SemiBold"/>
+                <TextBlock Style="{StaticResource Info}" Margin="0,10,0,0" Text="开启后，一般对话分两次请求：这条消息用于理解，再结合答复素材、本地选定的回应方式与篇幅用于表达。可能产生费用。"/>
+                <TextBlock Style="{StaticResource Info}" Margin="0,10,0,0" Text="额外共享默认关闭。开启后可带当前对象的原话，最多 4 条近期输入、3 条相关输入和 3 条收藏，包括曾在本地处理的原话。不发外界资料和感受标注。"/>
+                <TextBlock Style="{StaticResource Info}" Margin="0,10,0,0" Text="请勿输入密钥或私密信息。自动识别可能漏掉内容；不希望共享的经历请先排除。"/>
+                <TextBlock Style="{StaticResource Info}" Margin="0,10,0,0" Text="照料、记名、基础技能走本地。测试仅发送一道算术题。"/>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+         </Grid>
+        </ScrollViewer>
+        <ScrollViewer x:Name="Profiles" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="0,0,6,0">
+            <Border Style="{StaticResource Card}" Margin="0,0,0,20">
+              <StackPanel>
+                <TextBlock Text="从空白开始" Style="{StaticResource H2}"/>
+                <TextBlock Text="新个体只共享训练好的基础模型。经历、身体、偏好、对话和密钥互相独立，不覆盖当前档案。" Margin="0,8,0,14" Style="{StaticResource Info}"/>
+                <DockPanel>
+                  <Button DockPanel.Dock="Right" Margin="10,0,0,0" x:Name="NewProfile" Content="新建并切换" Style="{StaticResource Primary}" Click="CreateClick"/>
+                  <Grid>
+                    <TextBox x:Name="NewName" MaxLength="32" TextChanged="NameChanged" AutomationProperties.Name="新档案名"/>
+                    <TextBlock Style="{StaticResource Info}" x:Name="NameHint" Text="档案名，例如「十二月」" Margin="14,0" IsHitTestVisible="False"/>
+                  </Grid>
+                </DockPanel>
+              </StackPanel>
+            </Border>
+            <TextBlock Text="这台电脑上的个体" Style="{StaticResource H2}" Margin="0,4,0,12"/>
+            <StackPanel x:Name="People"/>
+            <Border Style="{StaticResource Card}" Margin="0,5,0,4">
+              <StackPanel>
+                <DockPanel>
+                  <Button DockPanel.Dock="Right" Content="备份当前个体" Style="{StaticResource Small}" Click="SaveCopyClick"/>
+                  <TextBlock Text="备份与恢复" Style="{StaticResource H2}" VerticalAlignment="Center"/>
+                </DockPanel>
+                <TextBlock Text="副本保留相处经历、身体、记忆和学习结果，不含密钥、服务设置与外界资料。恢复时另建档案，不覆盖原档。" Style="{StaticResource Info}" Margin="0,8,0,8"/>
+                <StackPanel x:Name="BackupList"/>
+              </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}" Background="#F3F6F2" Padding="19" Margin="0,12,0,0">
+              <StackPanel>
+                <TextBlock Text="本地数据" FontWeight="SemiBold"/>
+                <TextBlock Text="数据库和 snapshots 中的备份在本机保存，未做全文加密，请勿公开。需要完整迁移时，先退出应用，再复制整个 local 文件夹。换机后重新填写密钥。" Style="{StaticResource Info}" Margin="0,8,0,5"/>
+                <TextBox x:Name="DataPath" BorderThickness="0" Background="Transparent" IsReadOnly="True" Padding="0" TextWrapping="Wrap" Foreground="{StaticResource Accent}"/>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </Grid>
+    </Grid>
+    <Border x:Name="Startup" Grid.ColumnSpan="2" Background="#F8F9F5">
+      <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="600">
+        <Image Width="70" Height="70" Source="{StaticResource Seed}"/>
+        <TextBlock x:Name="LoadingTitle" Text="Dorothy" FontFamily="Georgia, Microsoft YaHei UI" FontSize="31" FontWeight="Bold" TextAlignment="Center" Margin="0,18,0,10"/>
+        <TextBlock x:Name="Loading" Text="正在读取本地反应模型…" Style="{StaticResource Info}" TextAlignment="Center"/>
+        <StackPanel x:Name="Rescue" Visibility="Collapsed" Margin="0,18,0,0" MinWidth="460"/>
+        <Button x:Name="Retry" Visibility="Collapsed" Margin="0,19,0,0" Content="重新载入" Style="{StaticResource Primary}" Click="RetryClick" HorizontalAlignment="Center"/>
+      </StackPanel>
+    </Border>
+ </Grid>
+</Window>

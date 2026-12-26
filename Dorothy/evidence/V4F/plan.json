@@ -1,0 +1,34 @@
+{
+  "name": "Dorothy V4F to V4G: final local offline chain",
+  "base_seeds":[7311,7321,7331],
+  "sensor_columns":12,
+  "retention_check":{
+    "seed":641287,"pairs":64,"events":800,
+    "history":"Each pair observes exactly the same 640 changes on one cue, in opposite orders of two 320-event runs, then the very same 160-event suffix. Held-out next return continues the second run.",
+    "comparators":"V4E before adaptation, V4G shared memory mode, separately refitted identical consolidation with raw observations, raw cumulative mean. This is a new secondary comparison, not part of V4E selection."
+  },
+  "train":{
+    "epochs":16, "batch":16, "positions_per_life":12, "lr_core":0.000065,
+    "lr_readout":0.0013, "weight_decay":0.001, "clip":1.0, "balance":0.025,
+    "specialists":0.22,"gate_distillation":0.035, "replay":0.6,
+    "rehearsal_lives":8, "rehearsal_length":64,
+    "objective":"Predict the *next measured outside change* (post receipt -> next pre-event); regularize the previous numerical mode on V4E's training split only.",
+    "selection":"lowest validation normalized MSE plus 0.1 times train-only rehearsal check MSE; ties select earlier epoch",
+    "baseline_lambda":[0.01,0.1,1,10,100],
+    "minimum_memory_mib":1800
+  },
+  "integration":{
+    "epochs":100, "lr":0.007, "l2":0.005,
+    "align_training_pairs":24,
+    "paths":["seven_recurrent","immediate","consolidated","linear","zero"],
+    "selection":"Fit mixtures and variances on first 24 independent alignment pairs, select on other 8 only. No test or action-choice labels."
+  },
+  "gates":{
+    "predictive":"Lower whole-pair bootstrap limit for V4G normalized MSE improvement over persistence and a training/validation selected linear predictor is positive on held and transfer.",
+    "recurrent":"Removing recurrent history worsens V4F loss on held and transfer with a positive lower limit.",
+    "routing":"All 8 selected on held and transfer, maximum first share under 0.65 and lower limit of gain over equal mixture positive. Report failures separately.",
+    "compatibility":"Relative V4E delayed MSE degradation under shared-weight replay less than 10 percent and mean action distribution drift < 0.05 on independent long numerical check. Original V4E never overwritten.",
+    "choice":"In actual isolated code, changing only consolidated state causes an action probability shift > 0.01 and > 0.01 coupled executed changes (lower paired limits). Blank or unavailable outcomes do not count as evidence. No required behavior or desired action.",
+    "release":"All gates required to recommend a numerical candidate. No autonomous account deployment, interpretation as emotion labels, or automatic activation."
+  }
+}

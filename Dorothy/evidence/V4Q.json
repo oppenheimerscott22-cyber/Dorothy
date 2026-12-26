@@ -1,0 +1,722 @@
+{
+  "auditedDetectorReadouts": 3888,
+  "auditedPairs": 36,
+  "auditedTransitions": 4536,
+  "auditsPassed": true,
+  "auxiliaryReceipts": 216,
+  "blindedReadTimes": 1728,
+  "cancelChecks": 72,
+  "duplicateChecks": 72,
+  "experiments": {
+    "coupled": {
+      "cells": {
+        "bond": {
+          "arranged": {
+            "counts": {
+              "any": 224,
+              "both": 10,
+              "correct": 202,
+              "firstByFeature": [
+                0,
+                0,
+                0,
+                224,
+                0,
+                0
+              ],
+              "high": 109,
+              "low": 93,
+              "missing": 64,
+              "oppositeLast": 129,
+              "other": 0,
+              "target": 224,
+              "ties": 0,
+              "windows": 288,
+              "wrongOrTied": 22
+            },
+            "rates": {
+              "any": {
+                "lower95": 0.5972222222222223,
+                "mean": 0.7777777777777778,
+                "upper95": 0.9270833333333334
+              },
+              "bothFraction": 0.8333333333333334,
+              "correct": {
+                "lower95": 0.53125,
+                "mean": 0.7013888888888888,
+                "upper95": 0.847222222222222
+              },
+              "correctWhenOnTarget": 0.9017857142857143,
+              "oppositeLast": {
+                "lower95": 0.4096354166666667,
+                "mean": 0.4479166666666666,
+                "upper95": 0.4861111111111111
+              },
+              "target": {
+                "lower95": 0.5972222222222223,
+                "mean": 0.7777777777777778,
+                "upper95": 0.9270833333333334
+              }
+            }
+          },
+          "gates": {
+            "bothSigns": true,
+            "orderedCorrect": true,
+            "pairedAdvantage": true,
+            "shuffledRestraint": true
+          },
+          "pairedCorrectDifference": {
+            "lower95": 0.53125,
+            "mean": 0.7013888888888888,
+            "upper95": 0.847222222222222
+          },
+          "passed": true,
+          "shuffled": {
+            "counts": {
+              "any": 2,
+              "both": 0,
+              "correct": 0,
+              "firstByFeature": [
+                0,
+                0,
+                2,
+                0,
+                0,
+                0
+              ],
+              "high": 0,
+              "low": 0,
+              "missing": 286,
+              "oppositeLast": 150,
+              "other": 2,
+              "target": 0,
+              "ties": 0,
+              "windows": 288,
+              "wrongOrTied": 0
+            },
+            "rates": {
+              "any": {
+                "lower95": 0.0,
+                "mean": 0.006944444444444444,
+                "upper95": 0.020833333333333332
+              },
+              "bothFraction": 0.0,
+              "correct": {
+                "lower95": 0.0,
+                "mean": 0.0,
+                "upper95": 0.0
+              },
+              "correctWhenOnTarget": null,
+              "oppositeLast": {
+                "lower95": 0.4756944444444445,
+                "mean": 0.5208333333333334,
+                "upper95": 0.5659722222222222
+              },
+              "target": {
+                "lower95": 0.0,
+                "mean": 0.0,
+                "upper95": 0.0
+              }
+            }
+          }
+        },
+        "moment": {
+          "arranged": {
+            "counts": {
+              "any": 192,
+              "both": 10,
+              "correct": 162,
+              "firstByFeature": [
+                0,
+                0,
+                2,
+                190,
+                0,
+                0
+              ],
+              "high": 84,
+              "low": 78,
+              "missing": 96,
+              "oppositeLast": 129,
+              "other": 2,
+              "target": 190,
+              "ties": 0,
+              "windows": 288,
+              "wrongOrTied": 28
+            },
+            "rates": {
+              "any": {
+                "lower95": 0.5034722222222222,
+                "mean": 0.6666666666666666,
+                "upper95": 0.8194444444444445
+              },
+              "bothFraction": 0.8333333333333334,
+              "correct": {
+                "lower95": 0.3923611111111111,
+                "mean": 0.5625,
+                "upper95": 0.7256944444444445
+              },
+              "correctWhenOnTarget": 0.8526315789473684,
+              "oppositeLast": {
+                "lower95": 0.4096354166666667,
+                "mean": 0.4479166666666666,
+                "upper95": 0.4861111111111111
+              },
+              "target": {
+                "lower95": 0.4930555555555556,
+                "mean": 0.6597222222222222,
+                "upper95": 0.8194444444444443
+              }
+            }
+          },
+          "gates": {
+            "bothSigns": true,
+            "orderedCorrect": false,
+            "pairedAdvantage": true,
+            "shuffledRestraint": true
+          },
+          "pairedCorrectDifference": {
+            "lower95": 0.3923611111111111,
+            "mean": 0.5625,
+            "upper95": 0.7256944444444445
+          },
+          "passed": false,
+          "shuffled": {
+            "counts": {
+              "any": 0,
+              "both": 0,
+              "correct": 0,
+              "firstByFeature": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "high": 0,
+              "low": 0,
+              "missing": 288,
+              "oppositeLast": 150,
+              "other": 0,
+              "target": 0,
+              "ties": 0,
+              "windows": 288,
+              "wrongOrTied": 0
+            },
+            "rates": {
+              "any": {
+                "lower95": 0.0,
+                "mean": 0.0,
+                "upper95": 0.0
+              },
+              "bothFraction": 0.0,
+              "correct": {
+                "lower95": 0.0,
+                "mean": 0.0,
+                "upper95": 0.0
+              },
+              "correctWhenOnTarget": null,
+              "oppositeLast": {
+                "lower95": 0.4756944444444445,
+                "mean": 0.5208333333333334,
+                "upper95": 0.5659722222222222
+              },
+              "target": {
+                "lower95": 0.0,
+                "mean": 0.0,
+                "upper95": 0.0
+              }
+            }
+          }
+        }
+      },
+      "meanAdjacentTextRepeatRates": [
+        0.4880952380952381,
+        0.4880952380952381
+      ],
+      "passed": false,
+      "primary": false,
+      "target": 3
+    },
+    "tempo": {
+      "cells": {
+        "bond": {
+          "arranged": {
+            "counts": {
+              "any": 284,
+              "both": 12,
+              "correct": 284,
+              "firstByFeature": [
+                0,
+                0,
+                0,
+                284,
+                0,
+                0
+              ],
+              "high": 144,
+              "low": 140,
+              "missing": 4,
+              "oppositeLast": 288,
+              "other": 0,
+              "target": 284,
+              "ties": 0,
+              "windows": 288,
+              "wrongOrTied": 0
+            },
+            "rates": {
+              "any": {
+                "lower95": 0.9652777777777777,
+                "mean": 0.986111111111111,
+                "upper95": 1.0
+              },
+              "bothFraction": 1.0,
+              "correct": {
+                "lower95": 0.9652777777777777,
+                "mean": 0.986111111111111,
+                "upper95": 1.0
+              },
+              "correctWhenOnTarget": 1.0,
+              "oppositeLast": {
+                "lower95": 1.0,
+                "mean": 1.0,
+                "upper95": 1.0
+              },
+              "target": {
+                "lower95": 0.9652777777777777,
+                "mean": 0.986111111111111,
+                "upper95": 1.0
+              }
+            }
+          },
+          "gates": {
+            "bothSigns": true,
+            "orderedCorrect": true,
+            "pairedAdvantage": true,
+            "shuffledRestraint": true
+          },
+          "pairedCorrectDifference": {
+            "lower95": 0.9652777777777777,
+            "mean": 0.986111111111111,
+            "upper95": 1.0
+          },
+          "passed": true,
+          "shuffled": {
+            "counts": {
+              "any": 1,
+              "both": 0,
+              "correct": 0,
+              "firstByFeature": [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              "high": 0,
+              "low": 0,
+              "missing": 287,
+              "oppositeLast": 143,
+              "other": 0,
+              "target": 1,
+              "ties": 0,
+              "windows": 288,
+              "wrongOrTied": 1
+            },
+            "rates": {
+              "any": {
+                "lower95": 0.0,
+                "mean": 0.003472222222222222,
+                "upper95": 0.010416666666666666
+              },
+              "bothFraction": 0.0,
+              "correct": {
+                "lower95": 0.0,
+                "mean": 0.0,
+                "upper95": 0.0
+              },
+              "correctWhenOnTarget": 0.0,
+              "oppositeLast": {
+                "lower95": 0.43402777777777773,
+                "mean": 0.49652777777777773,
+                "upper95": 0.5520833333333334
+              },
+              "target": {
+                "lower95": 0.0,
+                "mean": 0.003472222222222222,
+                "upper95": 0.010416666666666666
+              }
+            }
+          }
+        },
+        "moment": {
+          "arranged": {
+            "counts": {
+              "any": 251,
+              "both": 12,
+              "correct": 251,
+              "firstByFeature": [
+                0,
+                0,
+                0,
+                251,
+                0,
+                0
+              ],
+              "high": 117,
+              "low": 134,
+              "missing": 37,
+              "oppositeLast": 288,
+              "other": 0,
+              "target": 251,
+              "ties": 0,
+              "windows": 288,
+              "wrongOrTied": 0
+            },
+            "rates": {
+              "any": {
+                "lower95": 0.8125,
+                "mean": 0.871527777777778,
+                "upper95": 0.9305555555555555
+              },
+              "bothFraction": 1.0,
+              "correct": {
+                "lower95": 0.8125,
+                "mean": 0.871527777777778,
+                "upper95": 0.9305555555555555
+              },
+              "correctWhenOnTarget": 1.0,
+              "oppositeLast": {
+                "lower95": 1.0,
+                "mean": 1.0,
+                "upper95": 1.0
+              },
+              "target": {
+                "lower95": 0.8125,
+                "mean": 0.871527777777778,
+                "upper95": 0.9305555555555555
+              }
+            }
+          },
+          "gates": {
+            "bothSigns": true,
+            "orderedCorrect": true,
+            "pairedAdvantage": true,
+            "shuffledRestraint": true
+          },
+          "pairedCorrectDifference": {
+            "lower95": 0.8125,
+            "mean": 0.871527777777778,
+            "upper95": 0.9305555555555555
+          },
+          "passed": true,
+          "shuffled": {
+            "counts": {
+              "any": 0,
+              "both": 0,
+              "correct": 0,
+              "firstByFeature": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "high": 0,
+              "low": 0,
+              "missing": 288,
+              "oppositeLast": 143,
+              "other": 0,
+              "target": 0,
+              "ties": 0,
+              "windows": 288,
+              "wrongOrTied": 0
+            },
+            "rates": {
+              "any": {
+                "lower95": 0.0,
+                "mean": 0.0,
+                "upper95": 0.0
+              },
+              "bothFraction": 0.0,
+              "correct": {
+                "lower95": 0.0,
+                "mean": 0.0,
+                "upper95": 0.0
+              },
+              "correctWhenOnTarget": null,
+              "oppositeLast": {
+                "lower95": 0.43402777777777773,
+                "mean": 0.49652777777777773,
+                "upper95": 0.5520833333333334
+              },
+              "target": {
+                "lower95": 0.0,
+                "mean": 0.0,
+                "upper95": 0.0
+              }
+            }
+          }
+        }
+      },
+      "meanAdjacentTextRepeatRates": [
+        1.0,
+        1.0
+      ],
+      "passed": true,
+      "primary": true,
+      "target": 3
+    },
+    "topic": {
+      "cells": {
+        "bond": {
+          "arranged": {
+            "counts": {
+              "any": 288,
+              "both": 12,
+              "correct": 288,
+              "firstByFeature": [
+                0,
+                0,
+                288,
+                0,
+                0,
+                0
+              ],
+              "high": 144,
+              "low": 144,
+              "missing": 0,
+              "oppositeLast": 288,
+              "other": 0,
+              "target": 288,
+              "ties": 0,
+              "windows": 288,
+              "wrongOrTied": 0
+            },
+            "rates": {
+              "any": {
+                "lower95": 1.0,
+                "mean": 1.0,
+                "upper95": 1.0
+              },
+              "bothFraction": 1.0,
+              "correct": {
+                "lower95": 1.0,
+                "mean": 1.0,
+                "upper95": 1.0
+              },
+              "correctWhenOnTarget": 1.0,
+              "oppositeLast": {
+                "lower95": 1.0,
+                "mean": 1.0,
+                "upper95": 1.0
+              },
+              "target": {
+                "lower95": 1.0,
+                "mean": 1.0,
+                "upper95": 1.0
+              }
+            }
+          },
+          "gates": {
+            "bothSigns": true,
+            "orderedCorrect": true,
+            "pairedAdvantage": true,
+            "shuffledRestraint": true
+          },
+          "pairedCorrectDifference": {
+            "lower95": 1.0,
+            "mean": 1.0,
+            "upper95": 1.0
+          },
+          "passed": true,
+          "shuffled": {
+            "counts": {
+              "any": 0,
+              "both": 0,
+              "correct": 0,
+              "firstByFeature": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "high": 0,
+              "low": 0,
+              "missing": 288,
+              "oppositeLast": 152,
+              "other": 0,
+              "target": 0,
+              "ties": 0,
+              "windows": 288,
+              "wrongOrTied": 0
+            },
+            "rates": {
+              "any": {
+                "lower95": 0.0,
+                "mean": 0.0,
+                "upper95": 0.0
+              },
+              "bothFraction": 0.0,
+              "correct": {
+                "lower95": 0.0,
+                "mean": 0.0,
+                "upper95": 0.0
+              },
+              "correctWhenOnTarget": null,
+              "oppositeLast": {
+                "lower95": 0.49652777777777773,
+                "mean": 0.5277777777777778,
+                "upper95": 0.5625000000000001
+              },
+              "target": {
+                "lower95": 0.0,
+                "mean": 0.0,
+                "upper95": 0.0
+              }
+            }
+          }
+        },
+        "moment": {
+          "arranged": {
+            "counts": {
+              "any": 279,
+              "both": 12,
+              "correct": 279,
+              "firstByFeature": [
+                0,
+                0,
+                279,
+                0,
+                0,
+                0
+              ],
+              "high": 136,
+              "low": 143,
+              "missing": 9,
+              "oppositeLast": 288,
+              "other": 0,
+              "target": 279,
+              "ties": 0,
+              "windows": 288,
+              "wrongOrTied": 0
+            },
+            "rates": {
+              "any": {
+                "lower95": 0.934027777777778,
+                "mean": 0.96875,
+                "upper95": 0.9965277777777778
+              },
+              "bothFraction": 1.0,
+              "correct": {
+                "lower95": 0.934027777777778,
+                "mean": 0.96875,
+                "upper95": 0.9965277777777778
+              },
+              "correctWhenOnTarget": 1.0,
+              "oppositeLast": {
+                "lower95": 1.0,
+                "mean": 1.0,
+                "upper95": 1.0
+              },
+              "target": {
+                "lower95": 0.934027777777778,
+                "mean": 0.96875,
+                "upper95": 0.9965277777777778
+              }
+            }
+          },
+          "gates": {
+            "bothSigns": true,
+            "orderedCorrect": true,
+            "pairedAdvantage": true,
+            "shuffledRestraint": true
+          },
+          "pairedCorrectDifference": {
+            "lower95": 0.934027777777778,
+            "mean": 0.96875,
+            "upper95": 0.9965277777777778
+          },
+          "passed": true,
+          "shuffled": {
+            "counts": {
+              "any": 0,
+              "both": 0,
+              "correct": 0,
+              "firstByFeature": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "high": 0,
+              "low": 0,
+              "missing": 288,
+              "oppositeLast": 152,
+              "other": 0,
+              "target": 0,
+              "ties": 0,
+              "windows": 288,
+              "wrongOrTied": 0
+            },
+            "rates": {
+              "any": {
+                "lower95": 0.0,
+                "mean": 0.0,
+                "upper95": 0.0
+              },
+              "bothFraction": 0.0,
+              "correct": {
+                "lower95": 0.0,
+                "mean": 0.0,
+                "upper95": 0.0
+              },
+              "correctWhenOnTarget": null,
+              "oppositeLast": {
+                "lower95": 0.49652777777777773,
+                "mean": 0.5277777777777778,
+                "upper95": 0.5625000000000001
+              },
+              "target": {
+                "lower95": 0.0,
+                "mean": 0.0,
+                "upper95": 0.0
+              }
+            }
+          }
+        }
+      },
+      "meanAdjacentTextRepeatRates": [
+        0.5,
+        0.46428571428571425
+      ],
+      "passed": true,
+      "primary": true,
+      "target": 2
+    }
+  },
+  "focalReceipts": 4608,
+  "lanes": 72,
+  "ledger": "6f4e1490bc405b5be58e80bd2995493ab5bf7c7d575b7e8b64da24af29dd7a99",
+  "primaryPassed": true,
+  "reopens": 72,
+  "runtime": {
+    "device": "cpu",
+    "interop": 1,
+    "numpy": "2.5.2",
+    "parameters": 40202627,
+    "python": "3.14.7",
+    "threads": 1,
+    "torch": "2.15.0+cpu"
+  },
+  "seal": "f9df034e0c631281e574f44b19fb67db1a3c92755c9a49b1e2f1e0a9f5cba731",
+  "transferPassed": false,
+  "worlds": 12
+}

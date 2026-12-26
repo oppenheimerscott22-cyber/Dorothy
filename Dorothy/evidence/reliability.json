@@ -1,0 +1,940 @@
+{
+  "protocol": {
+    "name": "V4L conditional reliability. Independent paired synthetic holdout against unmodified V4J.",
+    "design": "One within-individual anonymous sum of six measurements plus count, never shared words, contexts, names, actions or sketches. Four scalar convex comparisons per channel, scored from the forecasts originally issued. Only after the next confirmed event from the same source. 48 bounded same-peer contexts; continuous 12-sensor kernel. Zero on first contact. The range center is a reference after evidence arrives, not an affect label.",
+    "seed": 984103,
+    "worlds": 24,
+    "bodySeed": 984149,
+    "bodyWorlds": 12,
+    "bodyVisits": 18,
+    "bootstrapSeed": 984137,
+    "bootstrap": 4000,
+    "development": "V4J legacy panel 860237 not reused. Pilot 951781: 8 global-in-context candidates failed the original screen, then 12 local candidates. Composite winner did not help null; retain this result. Separate 951899 development confirmation added explicit null and early reversal screens before selecting local_specialist. No development seed used for the held-out test.",
+    "condition": "Same generator as sealed V4J, 36 repeated visits per source, identical anchor wording and measurements, all cold starts included. Coupled stable / reversed after visit 18 / independent fresh signs per visit. Early reversal visits 19..22; late reversal visits 31..36. Independently generated return, not fabricated claims of actual human behavior.",
+    "primary": "Equal channel MSE over all six channels, lower better. Positive paired gain means V4J MSE minus V4L MSE. Require lower paired 95% bound >0 for null, early reversal and equal-arm overall gain, and upper stable loss <=0.005 absolute. Report stable loss regardless of this margin. Even an affirmative result is not permission to activate.",
+    "controls": "Reference V4J, no identity, zero, bounded midpoint, restricted same-peer mean with known anchor phase. Exact consistent identity permutation. No change to return measurements. JSON continuation. Same-prefix invariant at reversal. Strict gap control with all sensor readings, texts, replies and final three realized transitions identical.",
+    "physical": "Supplementary held-out timing and adjacency experiment with all sensor and post readings from Body.project/sense/sensors/after. Fixed wording and delivered reply. Sleep/wake/feeding every six paired visits, potentially confounded with later intervals. Source-specific or independently random timing and interruptions. No neural model or chosen response.",
+    "statistics": "Resample independent complete worlds, not people, turns, paired arms or branches. Paired percentile 95% intervals; exploratory and unadjusted for multiple contrasts. Report early and late change separately. Disagreement and forecast quality need not imply behavioral value.",
+    "limits": "This is conditional prediction on eventual return. Numerical stimuli and fixed measurements are not real people, affect labels, causal influence, proof of subjective experience, or a behavioral experiment. Sigma is a predictive scale proxy, not a calibrated probability."
+  },
+  "inputs": {
+    "inputs": {
+      "panel.py": "d1a4e661af27c1e9d60e27fba95d1a2f424e64658e27d73abb8aafe8850ee10a",
+      "protocol.json": "1a0436de63ba40cfe803069f9b27cad705d6ad86649e534055be8259a5169755",
+      "pilot.py": "fd12d33a6596a00ceaa2f61d89a3cf5593e1616a981f7e3674055743b98698c5",
+      "pilot_contexts.py": "e82509ce68bcef5fcf448e85d614bc6906f5e7a6414b4b1a90b7a3e117e592c2",
+      "compare_dev.py": "2ebe3215dfc4d494e07c6e049ad0ff26313c75650e5e6504ec3ed71829628196",
+      "compare_context.py": "fcb05bd9439c581979c27a3fad4ab9989bee1fe622dde209eca4dd2b0cd51c51",
+      "confirm_dev.py": "893e6316cb8fae23169d68c8cbeb902fcc0bb00d0a421b23728f1101f1411e81",
+      "crosscheck.py": "96359eb51df1f83ec9ae8f4db585c859e22e691bd8e6952aade2824931ab5130",
+      "crosscheck.json": "05d28361f280499425ab751ad5747ab73887b36275d68f1461e4cd80ca3eba3f",
+      "selection.json": "6e15aaffc037b8e7179a4e4a1e0ec1de895d8206f25ff95e6facd319641c1448",
+      "context_selection.json": "6341718cc21e0216fb9d248cc797d0c0c97c801c5b68fa4c98005a91e7e35ea4",
+      "confirmed.json": "3b099ece54a6a8ade2c1772b46b7c2080e113728ef771bd749c9689ef839e723",
+      "confirm.json.gz": "de3609a8f0b28e1d4832364c4bbf6029c4fe01fb15e07474b999e17f407c4549",
+      "contexts.json.gz": "b21df5db407f6bf5ce71be0fb7090e7fa943a28e6a7e56e924266ce1cf3ae58d",
+      "pilot.json.gz": "834a9bca3c00603f053837775bdd03c9bbed18581677d200c1a76571f7f4490e",
+      "sealed/Dorothy/engine/reliability.py": "e8afba446d44d3ba658b74aa039eed959d042fd7060aeb9ca39e5a036a53f4c3",
+      "sealed/Dorothy/tests/test_reliability.py": "8108861e0bc66a82571d291deb059de25abfbe2368af55c0edb9ba2e289611fe"
+    },
+    "generator": {
+      "study.py": "7168fe8046513f8daa55f244fae50529a14a66cf74a8b2e3960495aba7c66fb7",
+      "protocol.json": "f7628945538ff9a3256a440aa7cb9c64c0151421aca0cc1dea9875a28a71c528",
+      "resonance.py": "6c4a9dd8d7f77817f96163fe746a900078e25d5ad32589e3f2e4a9a4bc2c8a3b",
+      "body.py": "4d6f805c4107b6ee42bec3de1b6eefb393a3f1aa3a2123ad75636bca15b01a29",
+      "test_resonance.py": "b7f5279db1cd6005a8ae7e04067ed1c769ad60e12ff1954ef93a18bc91965f34"
+    }
+  },
+  "development": "local_specialist",
+  "referenceCheck": {
+    "config": "local_specialist",
+    "maxAbsError": 1.1102230246251565e-16,
+    "referenceRows": 864
+  },
+  "channels": [
+    "energy",
+    "load",
+    "overlap",
+    "gap",
+    "continuity",
+    "volume"
+  ],
+  "unitTests": {
+    "V4J": 17,
+    "V4L": 11
+  },
+  "exactRenameChecks": 26051,
+  "anchors": 10368,
+  "results": {
+    "stable": {
+      "anchors": 3456,
+      "metrics": {
+        "V4L": {
+          "mse": 0.0625364246327028,
+          "nonbodyMse": 0.08964215346675869,
+          "timingMse": 0.1116388410499291,
+          "perChannelMse": [
+            0.008757370955960646,
+            0.007892562973221339,
+            0.0978182808392505,
+            0.02505851890491362,
+            0.1982191631949446,
+            0.037472650927926066
+          ]
+        },
+        "V4J": {
+          "mse": 0.05915579979826943,
+          "nonbodyMse": 0.08553355197658603,
+          "timingMse": 0.10839050629890679,
+          "perChannelMse": [
+            0.006695769763241546,
+            0.006104821120030875,
+            0.09285598653165901,
+            0.030238656984546836,
+            0.18654235561326674,
+            0.03249720877687158
+          ]
+        },
+        "no_peer": {
+          "mse": 0.10378054906955014,
+          "nonbodyMse": 0.1483255727963407,
+          "timingMse": 0.20548375542889194,
+          "perChannelMse": [
+            0.015688149087648946,
+            0.013692854144289127,
+            0.1354475804641919,
+            0.1307233870757533,
+            0.28024412378203056,
+            0.04688719986338701
+          ]
+        },
+        "no_history": {
+          "mse": 0.23703288388739446,
+          "nonbodyMse": 0.3484761052776479,
+          "timingMse": 0.41837409926573105,
+          "perChannelMse": [
+            0.015106464015996681,
+            0.01318641819777873,
+            0.5108435442493933,
+            0.3538199577907215,
+            0.48292824074074076,
+            0.046312678329735964
+          ]
+        },
+        "midpoint": {
+          "mse": 0.09393387639989777,
+          "nonbodyMse": 0.1338275940464028,
+          "timingMse": 0.17726789508048932,
+          "perChannelMse": [
+            0.015106464015996681,
+            0.01318641819777873,
+            0.1344619076948966,
+            0.10453579016097868,
+            0.25,
+            0.046312678329735964
+          ]
+        },
+        "peer_anchor_mean": {
+          "mse": 0.05213584484904858,
+          "nonbodyMse": 0.07637462719428936,
+          "timingMse": 0.09263785612027942,
+          "perChannelMse": [
+            0.003753601820515652,
+            0.003562958496618451,
+            0.09000046533606167,
+            0.01651036787250786,
+            0.168765344368051,
+            0.030222331200536936
+          ]
+        }
+      },
+      "gain": {
+        "mean": -0.0033806248344333593,
+        "low": -0.004025192565781733,
+        "high": -0.0027003570070247285
+      },
+      "timingGain": {
+        "mean": -0.003248334751022318,
+        "low": -0.004904850731654366,
+        "high": -0.0015445950547249318
+      },
+      "nonbodyGain": {
+        "mean": -0.004108601490172648,
+        "low": -0.005074418427990397,
+        "high": -0.0030873816726232008
+      },
+      "improvedWorlds": 1,
+      "personal": {
+        "mean": 0.43770366960880586,
+        "low": 0.42849542570002264,
+        "high": 0.44727093042649735
+      },
+      "shared": {
+        "mean": 0.07105383357816979,
+        "low": 0.0689465490172866,
+        "high": 0.0732691385462709
+      },
+      "neutral": {
+        "mean": 0.3880793227769644,
+        "low": 0.3802938157024098,
+        "high": 0.39578139527143824
+      },
+      "cold": {
+        "mean": 0.10316317403606005,
+        "low": 0.10146355106552683,
+        "high": 0.10492783643561396
+      },
+      "specialist": {
+        "mean": 0.023302546692303833,
+        "low": 0.02112552909821282,
+        "high": 0.025587582166414307
+      },
+      "confidence": {
+        "mean": 0.2520927501001805,
+        "low": 0.24642144139585667,
+        "high": 0.257842743944641
+      },
+      "meanSigma": [
+        0.5597806290659295,
+        0.5591591694088045,
+        0.6118515903474888,
+        0.5670705412147309,
+        0.6684823108288583,
+        0.5788515463134718
+      ]
+    },
+    "reversed": {
+      "anchors": 3456,
+      "metrics": {
+        "V4L": {
+          "mse": 0.07714814244525854,
+          "nonbodyMse": 0.10975090071999488,
+          "timingMse": 0.14100090964890422,
+          "perChannelMse": [
+            0.012804815855630508,
+            0.011080435935941269,
+            0.11380888128950362,
+            0.05228757629952144,
+            0.229714242998287,
+            0.0431929022926675
+          ]
+        },
+        "V4J": {
+          "mse": 0.0822110611917935,
+          "nonbodyMse": 0.1174562422839505,
+          "timingMse": 0.15649343984868427,
+          "perChannelMse": [
+            0.012553350439273733,
+            0.01088804757568531,
+            0.11442612553666104,
+            0.07235047201542823,
+            0.24063640768194036,
+            0.0424119639017723
+          ]
+        },
+        "no_peer": {
+          "mse": 0.10323593659890731,
+          "nonbodyMse": 0.14746030761649565,
+          "timingMse": 0.20392307931452458,
+          "perChannelMse": [
+            0.015944238087631058,
+            0.01363015103983027,
+            0.1350547899325116,
+            0.12958380609211043,
+            0.2782623525369386,
+            0.04694028190442192
+          ]
+        },
+        "no_history": {
+          "mse": 0.23845795532578665,
+          "nonbodyMse": 0.3505578963169506,
+          "timingMse": 0.42085482512176586,
+          "perChannelMse": [
+            0.01538052042721372,
+            0.013135626259703674,
+            0.5142018887264206,
+            0.35241566876205016,
+            0.48929398148148145,
+            0.04632004629785009
+          ]
+        },
+        "midpoint": {
+          "mse": 0.09391225166939103,
+          "nonbodyMse": 0.13373934083235717,
+          "timingMse": 0.17672846835409337,
+          "perChannelMse": [
+            0.01538052042721372,
+            0.013135626259703674,
+            0.13518038032339202,
+            0.10345693670818668,
+            0.25,
+            0.04632004629785009
+          ]
+        },
+        "peer_anchor_mean": {
+          "mse": 0.10317398011373301,
+          "nonbodyMse": 0.14708530200667827,
+          "timingMse": 0.1984806415440794,
+          "perChannelMse": [
+            0.0165662763103315,
+            0.014136396345353353,
+            0.14151988050827566,
+            0.11804123309584823,
+            0.2789200499923106,
+            0.049860044430278645
+          ]
+        }
+      },
+      "gain": {
+        "mean": 0.005062918746534943,
+        "low": 0.004331911760392785,
+        "high": 0.005813483169557331
+      },
+      "timingGain": {
+        "mean": 0.015492530199780065,
+        "low": 0.013350988628118933,
+        "high": 0.017590692574973005
+      },
+      "nonbodyGain": {
+        "mean": 0.007705341563955596,
+        "low": 0.0066172388073154785,
+        "high": 0.008831159163976005
+      },
+      "improvedWorlds": 24,
+      "personal": {
+        "mean": 0.3289990961195695,
+        "low": 0.3193493006892943,
+        "high": 0.3384835269165123
+      },
+      "shared": {
+        "mean": 0.07704013079139067,
+        "low": 0.07457690403576088,
+        "high": 0.07940191444502331
+      },
+      "neutral": {
+        "mean": 0.5060822014383063,
+        "low": 0.49837252072872684,
+        "high": 0.5139968503080768
+      },
+      "cold": {
+        "mean": 0.0878785716507335,
+        "low": 0.08658913539132028,
+        "high": 0.08920473653434015
+      },
+      "specialist": {
+        "mean": 0.19385088207430087,
+        "low": 0.1900586272637325,
+        "high": 0.1979458193169473
+      },
+      "confidence": {
+        "mean": 0.17671011908573772,
+        "low": 0.17161035184658108,
+        "high": 0.18169791112924338
+      },
+      "meanSigma": [
+        0.5616447787724295,
+        0.5606123821398667,
+        0.6198160599594565,
+        0.5833416437753445,
+        0.6824262844025747,
+        0.5811604709430317
+      ]
+    },
+    "null": {
+      "anchors": 3456,
+      "metrics": {
+        "V4L": {
+          "mse": 0.10212350011985843,
+          "nonbodyMse": 0.1461023405235391,
+          "timingMse": 0.1969435498559732,
+          "perChannelMse": [
+            0.015379479116085283,
+            0.012952159508908859,
+            0.1443201188573012,
+            0.12067130621226468,
+            0.27321579349968167,
+            0.046202143524908874
+          ]
+        },
+        "V4J": {
+          "mse": 0.10648823926443647,
+          "nonbodyMse": 0.1525028919031356,
+          "timingMse": 0.20787341390847303,
+          "perChannelMse": [
+            0.015640406313176328,
+            0.01327746166090008,
+            0.14736749317686768,
+            0.12415226017939184,
+            0.29159456763755426,
+            0.04689724661872866
+          ]
+        },
+        "no_peer": {
+          "mse": 0.10126292846915327,
+          "nonbodyMse": 0.1447310820074978,
+          "timingMse": 0.2005433745962605,
+          "perChannelMse": [
+            0.015550605542439366,
+            0.013102637242489132,
+            0.1316396853721003,
+            0.1259251263564879,
+            0.27516162283603307,
+            0.04619789346536981
+          ]
+        },
+        "no_history": {
+          "mse": 0.23927514225111698,
+          "nonbodyMse": 0.35184120161612703,
+          "timingMse": 0.42225817638584834,
+          "perChannelMse": [
+            0.015354821524097902,
+            0.012931225518095932,
+            0.5165799831717605,
+            0.3546436675865114,
+            0.4898726851851852,
+            0.046268470521051173
+          ]
+        },
+        "midpoint": {
+          "mse": 0.09425129416185213,
+          "nonbodyMse": 0.13430542948222973,
+          "timingMse": 0.17750964989208964,
+          "perChannelMse": [
+            0.015354821524097902,
+            0.012931225518095932,
+            0.1359339476236884,
+            0.10501929978417934,
+            0.25,
+            0.046268470521051173
+          ]
+        },
+        "peer_anchor_mean": {
+          "mse": 0.1059317440843348,
+          "nonbodyMse": 0.15102458687414091,
+          "timingMse": 0.20438573748808161,
+          "perChannelMse": [
+            0.01694498780212201,
+            0.014547129207323163,
+            0.14464336530873967,
+            0.12402219421319131,
+            0.28474928076297196,
+            0.050683507211660705
+          ]
+        }
+      },
+      "gain": {
+        "mean": 0.0043647391445780495,
+        "low": 0.003731593852344941,
+        "high": 0.004943035415889876
+      },
+      "timingGain": {
+        "mean": 0.010929864052499863,
+        "low": 0.009174852739956052,
+        "high": 0.012514709529333435
+      },
+      "nonbodyGain": {
+        "mean": 0.006400551379596509,
+        "low": 0.00544782064860961,
+        "high": 0.007268261829931741
+      },
+      "improvedWorlds": 24,
+      "personal": {
+        "mean": 0.08898844391895493,
+        "low": 0.08367715423203108,
+        "high": 0.09443181363813682
+      },
+      "shared": {
+        "mean": 0.10502625865220583,
+        "low": 0.10186315813933693,
+        "high": 0.10820040032424365
+      },
+      "neutral": {
+        "mean": 0.7424826749708537,
+        "low": 0.7349496746590024,
+        "high": 0.7498545462312558
+      },
+      "cold": {
+        "mean": 0.06350262245798553,
+        "low": 0.06140258903270983,
+        "high": 0.06566640170764594
+      },
+      "specialist": {
+        "mean": 0.04055364828780935,
+        "low": 0.03725093070344894,
+        "high": 0.0437443170813754
+      },
+      "confidence": {
+        "mean": 0.0471011322812634,
+        "low": 0.04421858264603022,
+        "high": 0.05008734829858537
+      },
+      "meanSigma": [
+        0.5632236429023982,
+        0.5615829721622628,
+        0.6359643698860812,
+        0.6234730307972615,
+        0.7055546363318984,
+        0.5825958176649383
+      ]
+    },
+    "reverse_early": {
+      "anchors": 384,
+      "metrics": {
+        "V4L": {
+          "mse": 0.12582932668902108,
+          "nonbodyMse": 0.17921784192560178,
+          "timingMse": 0.25111595745374377,
+          "perChannelMse": [
+            0.020087539643815735,
+            0.01801705278790364,
+            0.16130472614782715,
+            0.17795391934094126,
+            0.3242779955665462,
+            0.05333472664709237
+          ]
+        },
+        "V4J": {
+          "mse": 0.1458088621388666,
+          "nonbodyMse": 0.20679224854109166,
+          "timingMse": 0.291003647531278,
+          "perChannelMse": [
+            0.025177550709488076,
+            0.022506627959344952,
+            0.18063819349180574,
+            0.197118729358061,
+            0.384888565704495,
+            0.06452350561000482
+          ]
+        },
+        "no_peer": {
+          "mse": 0.09937925282631749,
+          "nonbodyMse": 0.1415227263399541,
+          "timingMse": 0.19524081365278567,
+          "perChannelMse": [
+            0.01594015785643305,
+            0.014244453741655548,
+            0.12875200173904064,
+            0.12331261849791986,
+            0.2671690088076515,
+            0.04685727631520437
+          ]
+        },
+        "no_history": {
+          "mse": 0.2393272966349971,
+          "nonbodyMse": 0.35169132162369515,
+          "timingMse": 0.4354733069479438,
+          "perChannelMse": [
+            0.015364785368176584,
+            0.013833707947025799,
+            0.4892112755445915,
+            0.35792578056255425,
+            0.5130208333333334,
+            0.04660739705430125
+          ]
+        },
+        "midpoint": {
+          "mse": 0.0931220254602796,
+          "nonbodyMse": 0.13238341486161884,
+          "timingMse": 0.17666135146780618,
+          "perChannelMse": [
+            0.015364785368176584,
+            0.013833707947025799,
+            0.12960355945656163,
+            0.10332270293561235,
+            0.25,
+            0.04660739705430125
+          ]
+        },
+        "peer_anchor_mean": {
+          "mse": 0.2090904059995372,
+          "nonbodyMse": 0.29238748465160114,
+          "timingMse": 0.42121151476401114,
+          "perChannelMse": [
+            0.04536539491725044,
+            0.03962710247356823,
+            0.23449041271951646,
+            0.3430877131127818,
+            0.49933531641524037,
+            0.09263649635886599
+          ]
+        }
+      },
+      "gain": {
+        "mean": 0.019979535449845525,
+        "low": 0.018532873828760805,
+        "high": 0.02140232786168795
+      },
+      "timingGain": {
+        "mean": 0.03988769007753423,
+        "low": 0.03540257743687396,
+        "high": 0.0443461941889263
+      },
+      "nonbodyGain": {
+        "mean": 0.027574406615489877,
+        "low": 0.02543100190404678,
+        "high": 0.029757596695921935
+      },
+      "improvedWorlds": 24,
+      "personal": {
+        "mean": 0.31171336706452585,
+        "low": 0.30105307170614315,
+        "high": 0.3230647380577959
+      },
+      "shared": {
+        "mean": 0.11403302889052085,
+        "low": 0.1110901453336019,
+        "high": 0.11693711912702444
+      },
+      "neutral": {
+        "mean": 0.5238008138339755,
+        "low": 0.51315323263437,
+        "high": 0.5343966160936229
+      },
+      "cold": {
+        "mean": 0.05045279021097778,
+        "low": 0.048284760651792415,
+        "high": 0.05263229322715597
+      },
+      "specialist": {
+        "mean": 0.11413224642555453,
+        "low": 0.10720230098597548,
+        "high": 0.12118579060117841
+      },
+      "confidence": {
+        "mean": 0.179389433208443,
+        "low": 0.17331661048542016,
+        "high": 0.18591659011999537
+      },
+      "meanSigma": [
+        0.5158769813674796,
+        0.5151334771585169,
+        0.5875729566662213,
+        0.5601485458504561,
+        0.6570091159482014,
+        0.5378703723915975
+      ]
+    },
+    "reverse_late": {
+      "anchors": 576,
+      "metrics": {
+        "V4L": {
+          "mse": 0.06639609147082443,
+          "nonbodyMse": 0.09362877799527995,
+          "timingMse": 0.12050623876735099,
+          "perChannelMse": [
+            0.012865852664986771,
+            0.010995584178839871,
+            0.09001283105829994,
+            0.019237938940057556,
+            0.22177453859464438,
+            0.043489803388117865
+          ]
+        },
+        "V4J": {
+          "mse": 0.07719504197899107,
+          "nonbodyMse": 0.10967203683942824,
+          "timingMse": 0.15121980211007213,
+          "perChannelMse": [
+            0.013127400622098181,
+            0.011354703894135431,
+            0.09353704544153953,
+            0.05974986683208991,
+            0.2426897373880543,
+            0.04271149769602911
+          ]
+        },
+        "no_peer": {
+          "mse": 0.09817829120167004,
+          "nonbodyMse": 0.13993907385997925,
+          "timingMse": 0.19147608903088179,
+          "perChannelMse": [
+            0.015840023476138953,
+            0.013473428293964272,
+            0.1301984849508542,
+            0.11676326604758545,
+            0.26618891201417805,
+            0.046605632427299225
+          ]
+        },
+        "no_history": {
+          "mse": 0.2380205078788846,
+          "nonbodyMse": 0.3498775160219519,
+          "timingMse": 0.42006170569718654,
+          "perChannelMse": [
+            0.015490995407008115,
+            0.013121987778491469,
+            0.5124919048826824,
+            0.3470678558388176,
+            0.49305555555555564,
+            0.0468947478107524
+          ]
+        },
+        "midpoint": {
+          "mse": 0.09349570252272722,
+          "nonbodyMse": 0.13309030798771593,
+          "timingMse": 0.17522007292519862,
+          "perChannelMse": [
+            0.015490995407008115,
+            0.013121987778491469,
+            0.13502633828971403,
+            0.10044014585039729,
+            0.25,
+            0.0468947478107524
+          ]
+        },
+        "peer_anchor_mean": {
+          "mse": 0.10385428142841908,
+          "nonbodyMse": 0.14720846231574855,
+          "timingMse": 0.20368468540897544,
+          "perChannelMse": [
+            0.01839772661901468,
+            0.015894112688505716,
+            0.13208094253003103,
+            0.12415334884156631,
+            0.28321602197638457,
+            0.04938353591501227
+          ]
+        }
+      },
+      "gain": {
+        "mean": 0.010798950508166675,
+        "low": 0.009631039502370525,
+        "high": 0.011993052826585256
+      },
+      "timingGain": {
+        "mean": 0.030713563342721118,
+        "low": 0.027211158525700226,
+        "high": 0.03425655115149935
+      },
+      "nonbodyGain": {
+        "mean": 0.016043258844148266,
+        "low": 0.014299517319009622,
+        "high": 0.01784040332519821
+      },
+      "improvedWorlds": 24,
+      "personal": {
+        "mean": 0.3096914236049901,
+        "low": 0.298014434853807,
+        "high": 0.32132501022669413
+      },
+      "shared": {
+        "mean": 0.08424595910828205,
+        "low": 0.08124079005915198,
+        "high": 0.08713749032540251
+      },
+      "neutral": {
+        "mean": 0.5456695855234205,
+        "low": 0.5348411202396908,
+        "high": 0.5554960946736973
+      },
+      "cold": {
+        "mean": 0.060393031763307514,
+        "low": 0.058414384142750554,
+        "high": 0.06235101011190367
+      },
+      "specialist": {
+        "mean": 0.4717495577121958,
+        "low": 0.46454285131198736,
+        "high": 0.47927801480675125
+      },
+      "confidence": {
+        "mean": 0.16942763312506467,
+        "low": 0.16368005576779648,
+        "high": 0.17533154711774118
+      },
+      "meanSigma": [
+        0.5123688816534736,
+        0.5107866539127204,
+        0.5712771239713299,
+        0.5323624989067711,
+        0.6499901090834117,
+        0.5343970097200691
+      ]
+    }
+  },
+  "equalArmGain": {
+    "mean": 0.002015677685559878,
+    "low": 0.0014595249782058054,
+    "high": 0.0025843216389107304
+  },
+  "equalArmMse": {
+    "V4L": 0.08060268906593993,
+    "V4J": 0.0826183667514998,
+    "no_peer": 0.10275980471253691,
+    "no_history": 0.23825532715476605,
+    "midpoint": 0.09403247407704697,
+    "peer_anchor_mean": 0.08708052301570546
+  },
+  "supplementalBody": {
+    "regular": {
+      "anchors": 432,
+      "metrics": {
+        "V4L": {
+          "mse": 0.06905071494147622,
+          "nonbodyMse": 0.1034981973412547,
+          "timingMse": 0.17005792729140776,
+          "perChannelMse": [
+            5.7946277638596396e-05,
+            0.00025355400619989316,
+            0.07387693478220332,
+            0.08041971736794476,
+            0.25969613721487067,
+            0.0
+          ]
+        },
+        "V4J": {
+          "mse": 0.05882419200079203,
+          "nonbodyMse": 0.08808845971396506,
+          "timingMse": 0.14773870099829922,
+          "perChannelMse": [
+            0.00017779859728211597,
+            0.0004135145516098503,
+            0.056876436859261775,
+            0.05811374703234429,
+            0.23736365496425413,
+            0.0
+          ]
+        },
+        "no_peer": {
+          "mse": 0.07702185940697398,
+          "nonbodyMse": 0.11541355262722214,
+          "timingMse": 0.21659445596779622,
+          "perChannelMse": [
+            0.00013001639238249718,
+            0.0003469295405729124,
+            0.028465298573296147,
+            0.0837768339001268,
+            0.34941207803546565,
+            0.0
+          ]
+        }
+      },
+      "gain": {
+        "mean": -0.010226522940684189,
+        "low": -0.011321035906918102,
+        "high": -0.009017868633058451
+      },
+      "timingGain": {
+        "mean": -0.022319226293108535,
+        "low": -0.02555335815859842,
+        "high": -0.018705064807175386
+      },
+      "nonbodyGain": {
+        "mean": -0.01540973762728965,
+        "low": -0.017051148922313793,
+        "high": -0.013594941766779788
+      },
+      "improvedWorlds": 0,
+      "events": 1086,
+      "care": 72
+    },
+    "random": {
+      "anchors": 432,
+      "metrics": {
+        "V4L": {
+          "mse": 0.07496899752969922,
+          "nonbodyMse": 0.11238039911819016,
+          "timingMse": 0.18765135526782992,
+          "perChannelMse": [
+            5.5179729572549375e-05,
+            0.0002372089758621861,
+            0.07421888593710081,
+            0.07956765778646217,
+            0.2957350527491977,
+            0.0
+          ]
+        },
+        "V4J": {
+          "mse": 0.07294809751783395,
+          "nonbodyMse": 0.10927728758990514,
+          "timingMse": 0.1901185946493693,
+          "perChannelMse": [
+            0.00018001403076927506,
+            0.00039942071661384134,
+            0.05687196106088199,
+            0.07295260542490462,
+            0.307284583873834,
+            0.0
+          ]
+        },
+        "no_peer": {
+          "mse": 0.0720291380026689,
+          "nonbodyMse": 0.10792857383954695,
+          "timingMse": 0.20162526786533283,
+          "perChannelMse": [
+            0.00013083544151585105,
+            0.00032969721630976686,
+            0.028463759627522168,
+            0.07294428361738244,
+            0.3303062521132832,
+            0.0
+          ]
+        }
+      },
+      "gain": {
+        "mean": -0.0020209000118652782,
+        "low": -0.0033264194804720473,
+        "high": -0.0005966574957619105
+      },
+      "timingGain": {
+        "mean": 0.0024672393815393825,
+        "low": -0.001372878308875451,
+        "high": 0.006777481441209264
+      },
+      "nonbodyGain": {
+        "mean": -0.003103111528285012,
+        "low": -0.005059385730826021,
+        "high": -0.0009616987284069038
+      },
+      "improvedWorlds": 2,
+      "events": 1084,
+      "care": 72
+    }
+  },
+  "matchedGapDifference": {
+    "V4L": {
+      "mean": 0.2983114067016121,
+      "low": 0.29169349035943715,
+      "high": 0.3046175404599363
+    },
+    "V4J": {
+      "mean": 0.4246284776498415,
+      "low": 0.4152131370689353,
+      "high": 0.4336470885928221
+    }
+  },
+  "checks": {
+    "null": true,
+    "earlyReversal": true,
+    "overall": true,
+    "stableMargin": true
+  },
+  "passesForecastScreen": true,
+  "activeByThisStudy": false,
+  "data": {
+    "pair-000.json.gz": "bda5f4d8e32267a2d5e500d7f186f085e172565ce17fee9e56e4cf1c48eec772",
+    "pair-001.json.gz": "130809fbd7774f27a60c840c59e0afa2ccd00d83961652ea93cf2ec018f34076",
+    "pair-002.json.gz": "40ccbd0f58ee0aea31baa017b196b415d31f54a17b3e7f189e27a558a9955ae6",
+    "pair-003.json.gz": "e1f53a3631b566d75ad2c2b85f72203c3ea716baac03ee11eadd1fb8fecaa6f3",
+    "pair-004.json.gz": "2466d9bbe57c84772cdf8dc274e261d8b776c609c652083292ef3932fd322602",
+    "pair-005.json.gz": "54c7588324c40fea031cc72bca535bcae96b6453d003c041cfda5d0888b03b33",
+    "pair-006.json.gz": "8cd51d82db773c46eb1211cade9ca5f4d7aac97eae99bbf7f637bff8d07d847e",
+    "pair-007.json.gz": "1dcb07b794fe749c101b6c656689f4c1fa5dc58e63d13b4e535171f335119a4e",
+    "pair-008.json.gz": "00df242665bede205346b53831c665bf18a89c9659f60986671311c06bd9e93f",
+    "pair-009.json.gz": "515803261113992eb118dfdd070439553187a63572d8907d4e3df2af0c45a957",
+    "pair-010.json.gz": "705a48ba30088c63d695f43bea26699340bb4d4f77a1ff36e4ef0a95f671f3b9",
+    "pair-011.json.gz": "9025067bb810ae9c07e69a7e1935707fdd56d4fd0459cb6ffcd1e07996f5d9a8",
+    "pair-012.json.gz": "c3636e3c6455bf0c04cd27f3e813f57a86017ff0524674db1fa55e50c9be216d",
+    "pair-013.json.gz": "d2b94f48b125e0705db39984f9d8fc0ff6e2408ae4a75ec802834535f36aaae7",
+    "pair-014.json.gz": "aaaf1e58b170b4244bcee077ca9aad7a784fee909f86ae435726fbc4413c6050",
+    "pair-015.json.gz": "fc082313c9382f4fcf95d81b4f0e0014ef6cc46f0befa63c2fd0bff5465a62c5",
+    "pair-016.json.gz": "ac03411d9771e2d1b1004642c14a890a0fcec9a8cb5aaf5892276413aa1aeff2",
+    "pair-017.json.gz": "90f1a1db2b355894f523630a8042583df70f1329177a9f130405c71ed5d5ad22",
+    "pair-018.json.gz": "cb9b22c307c722610cee2cebf065bd2f170ff46dfe9e5528419229501e4db8cb",
+    "pair-019.json.gz": "5539248196fec719c6d7c3ec586e0b0c6f554ecf101eaee925c5c903ac816cd7",
+    "pair-020.json.gz": "298f73f09e61c7e1df4d2302fda18a6cddb938ad9566cd9fc464ea04f5a2267d",
+    "pair-021.json.gz": "92375bd57c53ab0c163016d8aa8f2f46f46ebb15c1643eed2f1b5be282efba19",
+    "pair-022.json.gz": "d7ed33d38cb13b09377e9ee07083b813f57eb13be27b5dd3f300a38fdc619340",
+    "pair-023.json.gz": "04f62520f7b9c452e8ecd081ecf1033edddaa51cff6b69df7f862bfcaf891cd1"
+  }
+}

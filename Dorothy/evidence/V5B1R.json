@@ -1,0 +1,72 @@
+{
+  "counts": {
+    "automatic_correct": 3,
+    "automatic_missed": 109,
+    "manual_navigation": 112,
+    "natural": 112,
+    "unchanged": 240,
+    "unrelated": 128,
+    "wrong_scope": 0
+  },
+  "engine": {
+    "action_evidence.py": "95cda2fa7be2af80de09c1ef3b843d39529d3ecb6a0d063ff347df9f47195c65",
+    "adaptive_reliability.py": "b1b57f31b0e1c0ff00a975835a09a331f66987af485b2826c3190c2a5545b5e4",
+    "affinity.py": "106db88ccd25142539da540cf593bdfe7cf78f5fd0c57f218efc33bb57197da2",
+    "binding.py": "a5bfeaeacfc5aa5ceff4de6c0898a30cb21ed0bd2b1da0851dca4c05aa617d18",
+    "binding_read.py": "b2a67e6f6e6c83a403226a88612d2c3b93f5eea545766e012810aec7b7bab800",
+    "body.py": "5c3d863bc1c478ea18576fbda9ba5fb29fe648c03d28aafc446bb319a0e12cfc",
+    "checkpoint.py": "43451679b4dff4c7770df217dc3a1d80571b9da4eeeee926f0afa21c3b8922d5",
+    "core.py": "3a9105fedd020b3739cf54052fdfabf2299daa083da7d6d9ffcfbffcbdc6872c",
+    "dialogue.py": "2b04002084c35bb6aa47d17db06ca11a9c96bf853b08aa54b415d39bfa438ec3",
+    "domain_head.py": "d982821daac0f5280041a2d6f519b1e849c6df3f315db38052e2177eb7241f8c",
+    "encounter.py": "94feed5db3849f37a2b4d93021863bdb0d19c4b67907870b78d72c4f01369e01",
+    "episodes.py": "f9efde234602d8a7ea58f6c35fd8e0262de01addbb1f1ab2ac198511441cabbe",
+    "horizon.py": "28679cd9dd4d8338b36517c9d7b82be2d878b0778cc6e224ef838961cb0c26f2",
+    "inbox.py": "ae028416216cf14d76a17dd553933593de9c075e8632c66e694de812f9181c10",
+    "ipc.py": "7bf2ef499d9c15a6549e0864979b2ad487022316e4444516b48395b3f60ce385",
+    "language.py": "0d9cda8915c45d5bfe0e5c00dcd2b5e317d2fedaf9dfe3839e89d85951f1f29f",
+    "measurements.py": "545ef2c453ec27597395f3115c765c4cf1e2e94ff9f173b1c7c49d35136e2ddd",
+    "motif.py": "031ea4985cf17cc7f79a58675c1adcaf34ff92965b3a5c829c5af14c514be393",
+    "personal_questions.py": "deedee299829d14219b401e97d38d7a06852ceffb0127400c64aa30ade4b52e8",
+    "plastic.py": "d381418418b42fac73f51628db34b3ff05b434c9f557af41ce2c11fa58d0c7a9",
+    "presence.py": "11a579409bf01ad7a0d1c5f2cd298ecd954f0f59f345ee85040be12c43f1de82",
+    "profile_archive.py": "69d27100dc05c0c7d8f3a0861ab8816b5018d95a1b630b3ee2c8f1933e499e8f",
+    "providers.py": "957538cfd868e54237e5acb159c8ab91e89b020bfcf8e537090712e79176b0c6",
+    "reading.py": "a176bd14d2fd1268f3e963ecba394f1cfe1f5adf44ae50b6cb0fcab170c22691",
+    "reference_scope.py": "6ff31c960f6eb6f471d5d2522136d308c73f16268d0ff6b61f5c1104473893e6",
+    "reliability.py": "b0ce97b1d1e3d998d6f33ba4d16e1f4150b7ed71e38c9091097d3ade32031ef5",
+    "residual.npz": "8e468fc73307e84b7ae2c635d086c77d4df08d83fcaf4555cff98808ccb11f31",
+    "resonance.py": "0a744488b5120ae348c9e3aaaa2b541fbdc46f48026e81b053f0c3fbc214f662",
+    "reverberation.py": "188359667dadf58d824fd87d168d55b64a427004d0cbf15aa0cb679c66542196",
+    "skills.py": "70ae9ddd9953f54861cb6cfb41c20d07f3e3e24541dc4f3d5174904f7004d62a",
+    "sources.py": "87fce2aa0a4a1cc35c19b5489c418f6d3b3c6b833dcd06e3b53ac9a6cc7f938e",
+    "storage.py": "aa26d0a2e2e5975aacb8ad7c8052775a5d45201deec74d1922c5b492dec25b47",
+    "transcripts.py": "83f3255632ecdf08c72d9c2aea1f8d3379f87aa1a1af4e2b8accf7b6c14067b2",
+    "turn_shape.py": "72d39ac0ae458d095ce7564c78719ecd9a47d55d4fac9a0674cdaaa0b67cfcf7",
+    "voice_contract.py": "224a08b99637d0a151f31646f39a953aa2ee83d4764a8bfe11cf0796be0830ec"
+  },
+  "explicit": [
+    "/感受",
+    "/关系",
+    "／感受",
+    "／关系"
+  ],
+  "inserted": [
+    "    # Visible one-turn commands select a local read, not the state to report.",
+    "    # The caller strips the editor's outer whitespace and enforces the 4k limit.",
+    "    if isinstance(text, str) and 3 <= len(text) <= 4000 and text[0] in '/／':",
+    "        if text[1:3] == '感受':",
+    "            return 'moment'",
+    "        if text[1:3] == '关系':",
+    "            return 'bond'"
+  ],
+  "model": "bcedf6f1394d8379a0e606c379f31053b93922346bf0619dadd684995e5841b4",
+  "old": "947c6af34b5f683d7059f1540cfdc7ec1441e13da6899d25701492307b0c2102",
+  "panels": [
+    "9fb88b29cff1b4499b3b7d23dc91402cbcb3f08cb75f3a30da4ea685e724c313",
+    "d45832d57518c9721c1e453da0323f6a72617a242693e8ea2442ca626154e22b"
+  ],
+  "program": "89629db0b255371e27d5909adf1c5823895472cb2cb73647f86a4c652293259e",
+  "reference": "388b547682743fca06f2f4ca9b6af6b14a3db309834cf7f64ff59f23cfa4d42f",
+  "replacement": "deedee299829d14219b401e97d38d7a06852ceffb0127400c64aa30ade4b52e8"
+}

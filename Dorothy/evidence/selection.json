@@ -1,0 +1,66 @@
+{
+  "adaptation_validation": {
+    "action_probability_movement": {
+      "interval": [
+        0.007235503103498608,
+        0.02026680612609176
+      ],
+      "mean": 0.013655114363609134,
+      "pairs": 8
+    },
+    "after": 0.27977055311203003,
+    "after_warmup": {
+      "interval": [
+        -0.0017835908459043492,
+        0.08948765091610347
+      ],
+      "mean": 0.039399314055070786,
+      "pairs": 8
+    },
+    "before": 0.32382652163505554,
+    "final_mix": [
+      0.16827536477051375,
+      0.20847496599096865,
+      0.21685326005973038,
+      0.20542880324130092,
+      0.20096760593748628
+    ],
+    "improvement": {
+      "interval": [
+        0.009187082277500678,
+        0.08631145073290525
+      ],
+      "mean": 0.04405600358547823,
+      "pairs": 8
+    },
+    "reset_error": 0.0,
+    "transitions": 752
+  },
+  "parity": 1.2391371484454794e-08,
+  "personal": true,
+  "rule": "min valid_F + align_validation_G, then seed ascending; enable H only if paired lower > 0 on alignment validation",
+  "scores": {
+    "7311": {
+      "align": 0.33554887771606445,
+      "criterion": 0.6577327251434326,
+      "valid": 0.32218384742736816
+    },
+    "7321": {
+      "align": 0.32382655143737793,
+      "criterion": 0.6220340430736542,
+      "valid": 0.29820749163627625
+    },
+    "7331": {
+      "align": 0.3280273675918579,
+      "criterion": 0.6440461575984955,
+      "valid": 0.3160187900066376
+    }
+  },
+  "seal": "caa8465382d6f391c0c58d6d937d1bd0620ef3f23719b4e06dadbe6f197acf7a",
+  "seed": 7321,
+  "source": {
+    "local_cpu.py": "ec00a7602b57651c606ba93634e3ba7bb91640b9f3c4a694617c588a9fbbbfec",
+    "plastic.py": "d381418418b42fac73f51628db34b3ff05b434c9f557af41ce2c11fa58d0c7a9",
+    "select_model.py": "ea20ad0c593c4ee52c8216c95d55c5acb9ad3617acc757b157f001ff61c1d34c"
+  }
+}

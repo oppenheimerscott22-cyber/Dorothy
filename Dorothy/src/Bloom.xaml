@@ -1,0 +1,48 @@
+<UserControl x:Class="Dorothy.Bloom" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Focusable="False" IsHitTestVisible="False">
+  <Viewbox Stretch="Uniform">
+    <Grid Width="210" Height="192">
+      <Ellipse Width="172" Height="172" Stroke="#34156852" StrokeThickness="1"/>
+      <Ellipse Width="189" Height="128" Stroke="#2B1B7F66" StrokeThickness="1" RenderTransformOrigin=".5,.5">
+        <Ellipse.RenderTransform><RotateTransform Angle="-34"/></Ellipse.RenderTransform>
+      </Ellipse>
+      <Ellipse Width="148" Height="148">
+        <Ellipse.Fill>
+          <RadialGradientBrush Center=".5,.5" GradientOrigin=".45,.38" RadiusX=".52" RadiusY=".52">
+            <GradientStop Color="#FFFFEDBA" Offset=".10"/><GradientStop Color="#FFDFEED0" Offset=".60"/>
+            <GradientStop Color="#2FB0DAB5" Offset="1"/>
+          </RadialGradientBrush>
+        </Ellipse.Fill>
+      </Ellipse>
+      <Canvas>
+        <Path Fill="#E9A876" Data="M 168,24 Q 169,34 179,35 Q 169,36 168,46 Q 167,36 157,35 Q 167,34 168,24Z"/>
+        <Path Fill="#649A78" Data="M 35,116 Q 36,122 42,123 Q 36,124 35,130 Q 34,124 28,123 Q 34,122 35,116Z"/>
+        <Ellipse Width="7" Height="7" Fill="#F0A276" Canvas.Left="40" Canvas.Top="37"/>
+        <Ellipse Width="4" Height="4" Fill="#FFFFFA" Canvas.Left="65" Canvas.Top="55"/>
+        <Ellipse Width="5" Height="5" Fill="#659377" Canvas.Left="171" Canvas.Top="137"/>
+        <Ellipse Width="75" Height="10" Fill="#173A7959" Canvas.Left="68" Canvas.Top="151"/>
+        <Canvas x:Name="Plant" RenderTransformOrigin=".5,1" Width="210" Height="158">
+          <Canvas.RenderTransform><TranslateTransform x:Name="Float"/></Canvas.RenderTransform>
+          <Path Fill="#43886B" Data="M 103,92 C 103,59 80,41 65,39 C 63,61 77,82 103,92 Z"/>
+          <Path Fill="#85B671" Data="M 104,88 C 101,58 119,37 140,40 C 141,66 124,81 104,88 Z"/>
+          <Path Stroke="#33765D" StrokeThickness="3" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M 103,97 Q 104,72 122,58"/>
+          <Path Stroke="#ABD69C" StrokeThickness="2" StrokeStartLineCap="Round" Data="M 82,56 Q 94,65 101,84"/>
+          <Path Data="M 103,76 C 137,75 155,98 151,121 C 148,139 130,148 104,148 C 75,148 55,138 56,116 C 56,95 75,77 103,76 Z" Stroke="#E3EAD9" StrokeThickness="1">
+            <Path.Fill><LinearGradientBrush StartPoint=".45,.1" EndPoint=".6,1"><GradientStop Color="#FFFFFF" Offset="0"/><GradientStop Color="#F7FBF3" Offset=".7"/><GradientStop Color="#E7EFDE" Offset="1"/></LinearGradientBrush></Path.Fill>
+          </Path>
+          <Ellipse Fill="#7BF9B396" Width="13" Height="6" Canvas.Left="70" Canvas.Top="119"/>
+          <Ellipse Fill="#7BF9B396" Width="13" Height="6" Canvas.Left="125" Canvas.Top="119"/>
+          <Canvas x:Name="OpenEyes">
+            <Ellipse Width="5.6" Height="8" Fill="#2A5950" Canvas.Left="83" Canvas.Top="107"/>
+            <Ellipse Width="5.6" Height="8" Fill="#2A5950" Canvas.Left="119" Canvas.Top="107"/>
+            <Path Stroke="#2A5950" StrokeThickness="2.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M 99,119 Q 104,124 109,119"/>
+          </Canvas>
+          <Canvas x:Name="ClosedEyes" Visibility="Collapsed">
+            <Path Stroke="#2A5950" StrokeThickness="2.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M 80,113 Q 85,118 91,113 M 116,113 Q 122,118 127,113 M 101,123 H 106"/>
+            <Path Stroke="#578E77" StrokeThickness="2.8" Data="M 137,76 h 8 l -8,8 h 8 M 151,58 h 12 l -12,12 h 12"/>
+          </Canvas>
+        </Canvas>
+      </Canvas>
+    </Grid>
+  </Viewbox>
+</UserControl>

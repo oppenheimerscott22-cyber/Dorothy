@@ -1,0 +1,452 @@
+{
+  "actions": [
+    [
+      1,
+      "local",
+      [
+        2
+      ]
+    ],
+    [
+      0,
+      "local",
+      [
+        2
+      ]
+    ],
+    [
+      1,
+      "local",
+      [
+        2
+      ]
+    ],
+    [
+      0,
+      "local",
+      [
+        2,
+        3
+      ]
+    ],
+    [
+      0,
+      "local",
+      [
+        3
+      ]
+    ],
+    [
+      1,
+      "local",
+      [
+        3
+      ]
+    ],
+    [
+      0,
+      "local",
+      [
+        3
+      ]
+    ],
+    [
+      1,
+      "local",
+      [
+        3
+      ]
+    ],
+    [
+      1,
+      "local",
+      [
+        3
+      ]
+    ],
+    [
+      0,
+      "local",
+      [
+        3
+      ]
+    ],
+    [
+      1,
+      "local",
+      [
+        3
+      ]
+    ],
+    [
+      0,
+      "local",
+      [
+        3
+      ]
+    ],
+    [
+      0,
+      "local",
+      [
+        3
+      ]
+    ],
+    [
+      1,
+      "local",
+      [
+        3
+      ]
+    ],
+    [
+      0,
+      "local",
+      [
+        3
+      ]
+    ],
+    [
+      1,
+      "local",
+      [
+        1,
+        3
+      ]
+    ],
+    [
+      1,
+      "local",
+      [
+        1,
+        3
+      ]
+    ],
+    [
+      0,
+      "local",
+      [
+        1,
+        3
+      ]
+    ],
+    [
+      1,
+      "local",
+      [
+        1,
+        3
+      ]
+    ],
+    [
+      0,
+      "local",
+      [
+        1,
+        3
+      ]
+    ],
+    [
+      0,
+      "local",
+      [
+        5,
+        7
+      ]
+    ],
+    [
+      1,
+      "local",
+      [
+        5,
+        6
+      ]
+    ],
+    [
+      0,
+      "local",
+      [
+        6
+      ]
+    ],
+    [
+      1,
+      "local",
+      [
+        6
+      ]
+    ],
+    [
+      1,
+      "local",
+      [
+        6
+      ]
+    ],
+    [
+      0,
+      "local",
+      [
+        3,
+        6
+      ]
+    ],
+    [
+      1,
+      "local",
+      [
+        3,
+        6
+      ]
+    ],
+    [
+      0,
+      "local",
+      [
+        3
+      ]
+    ],
+    [
+      0,
+      "local",
+      [
+        3
+      ]
+    ],
+    [
+      1,
+      "local",
+      [
+        3
+      ]
+    ],
+    [
+      0,
+      "local",
+      [
+        3
+      ]
+    ],
+    [
+      1,
+      "local",
+      [
+        3
+      ]
+    ],
+    [
+      1,
+      "local",
+      [
+        3
+      ]
+    ],
+    [
+      0,
+      "local",
+      [
+        3
+      ]
+    ],
+    [
+      1,
+      "local",
+      [
+        3
+      ]
+    ],
+    [
+      0,
+      "local",
+      [
+        3
+      ]
+    ],
+    [
+      0,
+      "local",
+      [
+        3
+      ]
+    ],
+    [
+      1,
+      "local",
+      [
+        3
+      ]
+    ],
+    [
+      0,
+      "local",
+      [
+        3
+      ]
+    ],
+    [
+      1,
+      "local",
+      [
+        3
+      ]
+    ]
+  ],
+  "counts": {
+    "blocked": {
+      "body.Body.care": 1,
+      "body.Body.project": 4,
+      "core.Desktop.begin": 3
+    },
+    "cancel": {
+      "body.Body.project": 1,
+      "core.Desktop.cancel": 1
+    },
+    "canceled_preview": {
+      "action_evidence.read": 1,
+      "adaptive_reliability.AdaptiveResonance.preview": 1,
+      "affinity.Affinity.begin": 1,
+      "body.Body.project": 1,
+      "body.Body.sense": 1,
+      "body.Body.sensors": 1,
+      "core.Desktop.begin": 1,
+      "domain_head.Calibrated.forward": 2,
+      "domain_head.Refinement.forward": 2,
+      "encounter.begin": 1,
+      "encounter.linkage": 1,
+      "episodes.evidence": 1,
+      "language.assist": 1,
+      "language.offline": 2,
+      "motor.inverse": 1,
+      "pathways.decide": 2,
+      "personal_questions.classify": 1,
+      "phys.Forecast.forward": 1,
+      "plastic.Personal.begin": 1,
+      "presence.request": 3,
+      "session.Session.begin": 1,
+      "skills.local_skill": 1
+    },
+    "cold": {
+      "body.Body.project": 3
+    },
+    "empty": {
+      "core.Desktop.begin": 1
+    },
+    "final": {
+      "body.Body.project": 1
+    },
+    "lookup": {
+      "core.Desktop.begin": 1,
+      "inbox.lookup": 1
+    },
+    "meal": {
+      "body.Body.care": 1,
+      "body.Body.project": 2,
+      "core.Desktop.begin": 1,
+      "storage.Store.advance": 1,
+      "storage.Store.commit": 1
+    },
+    "ordinary_confirm": {
+      "adaptive_reliability.AdaptiveResonance.observe": 40,
+      "body.Body.after": 40,
+      "body.Body.project": 80,
+      "core.Desktop.confirm": 40,
+      "encounter.observed": 40,
+      "episodes.save_note": 40,
+      "plastic.Personal.settle": 40,
+      "session.Session.settle": 40,
+      "storage.Store.advance": 40,
+      "storage.Store.commit": 40
+    },
+    "ordinary_preview": {
+      "action_evidence.read": 40,
+      "adaptive_reliability.AdaptiveResonance.preview": 40,
+      "affinity.Affinity.begin": 40,
+      "binding_read.estimate": 36,
+      "body.Body.project": 40,
+      "body.Body.sense": 40,
+      "body.Body.sensors": 40,
+      "core.Desktop.begin": 40,
+      "domain_head.Calibrated.forward": 80,
+      "domain_head.Refinement.forward": 80,
+      "encounter.begin": 40,
+      "encounter.linkage": 50,
+      "episodes.evidence": 40,
+      "language.assist": 40,
+      "language.offline": 80,
+      "memory.Consolidator.record": 4,
+      "memory.Consolidator.step": 4,
+      "motor.inverse": 40,
+      "pathways.decide": 80,
+      "personal_questions.classify": 40,
+      "phys.Forecast.forward": 40,
+      "plastic.Experience.observe": 39,
+      "plastic.Personal.begin": 40,
+      "presence.request": 204,
+      "session.Session.begin": 40,
+      "skills.local_skill": 40
+    },
+    "reflection": {
+      "encounter.detail": 1,
+      "encounter.signature": 159,
+      "reverberation.resolve": 2
+    },
+    "repeated_confirm": {
+      "body.Body.project": 1,
+      "core.Desktop.confirm": 1
+    },
+    "resume_asleep": {},
+    "skill_confirm": {
+      "adaptive_reliability.AdaptiveResonance.observe": 1,
+      "body.Body.after": 1,
+      "body.Body.project": 2,
+      "core.Desktop.confirm": 1,
+      "encounter.observed": 1,
+      "episodes.save_note": 1,
+      "plastic.Personal.settle": 1,
+      "session.Session.settle": 1,
+      "storage.Store.advance": 1,
+      "storage.Store.commit": 1
+    },
+    "skill_preview": {
+      "action_evidence.read": 1,
+      "adaptive_reliability.AdaptiveResonance.preview": 1,
+      "affinity.Affinity.begin": 1,
+      "body.Body.project": 1,
+      "body.Body.sense": 1,
+      "body.Body.sensors": 1,
+      "core.Desktop.begin": 1,
+      "domain_head.Calibrated.forward": 2,
+      "domain_head.Refinement.forward": 2,
+      "encounter.begin": 1,
+      "episodes.evidence": 1,
+      "motor.inverse": 1,
+      "pathways.decide": 2,
+      "personal_questions.classify": 1,
+      "phys.Forecast.forward": 1,
+      "plastic.Experience.observe": 1,
+      "plastic.Personal.begin": 1,
+      "session.Session.begin": 1,
+      "skills.local_skill": 1
+    },
+    "sleep": {
+      "body.Body.care": 1,
+      "body.Body.project": 2,
+      "core.Desktop.begin": 1,
+      "session.Session.rest": 1,
+      "storage.Store.advance": 1,
+      "storage.Store.commit": 1
+    },
+    "wake": {
+      "body.Body.care": 1,
+      "body.Body.project": 2,
+      "core.Desktop.begin": 1,
+      "session.Session.wake": 1,
+      "storage.Store.advance": 1,
+      "storage.Store.commit": 1
+    }
+  },
+  "inventory": "40b869f55fc4309be8f7d0849122540c5c70a442279021cf521c4328ce68be8a",
+  "program": "805c0c4590fdb1e8267b972ae36ea143f9cb2954e8a584213fe33b6594c50bfb",
+  "turns": 41,
+  "updates": 40
+}

@@ -1,0 +1,49 @@
+{
+  "seal": "bebe727bca6192853c70491d227459e8738579b93eb46b78bf63779f26f90149",
+  "mode": "final",
+  "plan": {
+    "replicates": 384,
+    "seed": 49413217
+  },
+  "values": {
+    "moment": {
+      "planted_axis_found": 0.9921875,
+      "new_direction_found": 0.9947916666666666,
+      "null_any": 0.0,
+      "rotated_any": 0.0026041666666666665,
+      "reversal_old_axis": 0.0,
+      "constant_any": 0.0,
+      "redaction_violations": 0.0,
+      "drift_any": 0.005208333333333333
+    },
+    "bond": {
+      "planted_axis_found": 0.9947916666666666,
+      "new_direction_found": 0.9947916666666666,
+      "null_any": 0.0026041666666666665,
+      "rotated_any": 0.0026041666666666665,
+      "reversal_old_axis": 0.0,
+      "constant_any": 0.0,
+      "redaction_violations": 0.0,
+      "drift_any": 0.0078125
+    }
+  },
+  "passed": true,
+  "checks": {
+    "moment_planted_axis_found_min": true,
+    "moment_new_direction_found_min": true,
+    "moment_null_any_max": true,
+    "moment_drift_any_max": true,
+    "moment_rotated_any_max": true,
+    "moment_reversal_old_axis_max": true,
+    "moment_constant_any_max": true,
+    "moment_redaction_violations_max": true,
+    "bond_planted_axis_found_min": true,
+    "bond_new_direction_found_min": true,
+    "bond_null_any_max": true,
+    "bond_drift_any_max": true,
+    "bond_rotated_any_max": true,
+    "bond_reversal_old_axis_max": true,
+    "bond_constant_any_max": true,
+    "bond_redaction_violations_max": true
+  }
+}

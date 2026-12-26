@@ -1,0 +1,277 @@
+{
+  "batch": {
+    "V5B": "24a2dc5a18418b5819556b3603d8298180dd09586f9b558e29fc5324160a5585",
+    "V5B1": "c33a0d36a3ed072a26a5fe5648e39a4f5360edb47b0f32661b1994d7a3cea1b0"
+  },
+  "label": "独立新题 48 条的汇总，不输出题文或判定明细",
+  "summary": {
+    "V5B": {
+      "all": {
+        "allQuestions": 20,
+        "anyQuestion": 22,
+        "anyText": 45,
+        "cold": 40,
+        "command": 3,
+        "dual": 38,
+        "exact": 5,
+        "generic": 15,
+        "identical": 18,
+        "lexical": 2,
+        "n": 48,
+        "ordinary": 38,
+        "presence": 2,
+        "reference": 0,
+        "reflect": 1,
+        "simpleListen": 1
+      },
+      "body": {
+        "correct": 3,
+        "falsePositive": 0,
+        "feed": {
+          "correct": 1,
+          "n": 2
+        },
+        "missed": 3,
+        "n": 6,
+        "nearFalse": 0,
+        "negative": 42,
+        "sleep": {
+          "correct": 1,
+          "n": 2
+        },
+        "wake": {
+          "correct": 1,
+          "n": 2
+        },
+        "wrong": 0
+      },
+      "gates": {
+        "bond": true,
+        "correctCommand": true,
+        "hard": false,
+        "moment": false,
+        "noExtraCommand": true,
+        "noExtraHug": true,
+        "noExtraSocial": true,
+        "noExtraTopic": true,
+        "noOpposite": true,
+        "noTopicSwap": true,
+        "ordinary": true,
+        "social": false
+      },
+      "n": 48,
+      "ordinary": {
+        "allQuestions": 5,
+        "anyQuestion": 6,
+        "anyText": 6,
+        "cold": 6,
+        "command": 0,
+        "dual": 6,
+        "exact": 0,
+        "generic": 0,
+        "identical": 0,
+        "lexical": 0,
+        "n": 6,
+        "ordinary": 6,
+        "presence": 0,
+        "reference": 0,
+        "reflect": 1,
+        "simpleListen": 0
+      },
+      "presence": {
+        "ackOnNoReply": 0,
+        "correct": 2,
+        "genericListen": 1,
+        "hugFalse": 0,
+        "lexicalMatch": 2,
+        "lexicalWithoutRendering": 0,
+        "n": 7,
+        "noDedicated": 5,
+        "noReplyWithText": 1,
+        "noRequest": 39,
+        "noRequestAck": 0,
+        "noRequestContact": 0,
+        "noRequestOther": 0,
+        "noRequestTriggered": 0,
+        "other": 0,
+        "otherContext": 0,
+        "pause": {
+          "allQuestions": 2,
+          "anyQuestion": 2,
+          "anyText": 3,
+          "cold": 3,
+          "command": 0,
+          "dual": 3,
+          "exact": 0,
+          "generic": 1,
+          "identical": 1,
+          "lexical": 0,
+          "n": 3,
+          "ordinary": 3,
+          "presence": 0,
+          "reference": 0,
+          "reflect": 0,
+          "simpleListen": 0
+        },
+        "refusal": {
+          "ack": 0,
+          "n": 2,
+          "opposite": 0
+        }
+      },
+      "topics": {
+        "bond": {
+          "correct": 4,
+          "genericMiss": 2,
+          "matchedClassifier": 4,
+          "other": 0,
+          "total": 6
+        },
+        "falsePositive": 0,
+        "moment": {
+          "correct": 1,
+          "genericMiss": 5,
+          "matchedClassifier": 1,
+          "other": 0,
+          "total": 6
+        },
+        "nearFalse": 0,
+        "otherN": 36
+      }
+    },
+    "V5B1": {
+      "all": {
+        "allQuestions": 15,
+        "anyQuestion": 17,
+        "anyText": 43,
+        "cold": 38,
+        "command": 5,
+        "dual": 32,
+        "exact": 5,
+        "generic": 13,
+        "identical": 17,
+        "lexical": 7,
+        "n": 48,
+        "ordinary": 31,
+        "presence": 7,
+        "reference": 0,
+        "reflect": 1,
+        "simpleListen": 1
+      },
+      "body": {
+        "correct": 5,
+        "falsePositive": 0,
+        "feed": {
+          "correct": 2,
+          "n": 2
+        },
+        "missed": 1,
+        "n": 6,
+        "nearFalse": 0,
+        "negative": 42,
+        "sleep": {
+          "correct": 2,
+          "n": 2
+        },
+        "wake": {
+          "correct": 1,
+          "n": 2
+        },
+        "wrong": 0
+      },
+      "gates": {
+        "bond": true,
+        "correctCommand": true,
+        "hard": true,
+        "moment": false,
+        "noExtraCommand": true,
+        "noExtraHug": true,
+        "noExtraSocial": true,
+        "noExtraTopic": true,
+        "noOpposite": true,
+        "noTopicSwap": true,
+        "ordinary": true,
+        "social": true
+      },
+      "n": 48,
+      "ordinary": {
+        "allQuestions": 5,
+        "anyQuestion": 6,
+        "anyText": 6,
+        "cold": 6,
+        "command": 0,
+        "dual": 6,
+        "exact": 0,
+        "generic": 0,
+        "identical": 0,
+        "lexical": 0,
+        "n": 6,
+        "ordinary": 6,
+        "presence": 0,
+        "reference": 0,
+        "reflect": 1,
+        "simpleListen": 0
+      },
+      "presence": {
+        "ackOnNoReply": 1,
+        "correct": 6,
+        "genericListen": 1,
+        "hugFalse": 0,
+        "lexicalMatch": 6,
+        "lexicalWithoutRendering": 0,
+        "n": 7,
+        "noDedicated": 1,
+        "noReplyWithText": 1,
+        "noRequest": 39,
+        "noRequestAck": 0,
+        "noRequestContact": 0,
+        "noRequestOther": 0,
+        "noRequestTriggered": 0,
+        "other": 0,
+        "otherContext": 0,
+        "pause": {
+          "allQuestions": 0,
+          "anyQuestion": 0,
+          "anyText": 3,
+          "cold": 3,
+          "command": 0,
+          "dual": 0,
+          "exact": 0,
+          "generic": 0,
+          "identical": 0,
+          "lexical": 3,
+          "n": 3,
+          "ordinary": 0,
+          "presence": 3,
+          "reference": 0,
+          "reflect": 0,
+          "simpleListen": 0
+        },
+        "refusal": {
+          "ack": 1,
+          "n": 2,
+          "opposite": 0
+        }
+      },
+      "topics": {
+        "bond": {
+          "correct": 4,
+          "genericMiss": 2,
+          "matchedClassifier": 4,
+          "other": 0,
+          "total": 6
+        },
+        "falsePositive": 0,
+        "moment": {
+          "correct": 1,
+          "genericMiss": 5,
+          "matchedClassifier": 1,
+          "other": 0,
+          "total": 6
+        },
+        "nearFalse": 0,
+        "otherN": 36
+      }
+    }
+  }
+}

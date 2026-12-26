@@ -1,0 +1,91 @@
+{
+  "audit": {
+    "main": {
+      "calls": [
+        191113,
+        212683,
+        214547,
+        2410,
+        2576,
+        179919,
+        146351,
+        55843
+      ],
+      "changed_primary": 7197,
+      "digest": "5d3128f43a691938ff2b3f992021bffb21be76473953aa2ef044feb41931332c",
+      "first": [
+        156724,
+        170235,
+        184206,
+        2162,
+        2545,
+        143267,
+        120647,
+        39414
+      ],
+      "rows": 819200,
+      "shadow_only_per_credit": 8
+    },
+    "short": {
+      "calls": [
+        35847,
+        30444,
+        31569,
+        2359,
+        2579,
+        31746,
+        17773,
+        23022
+      ],
+      "changed_primary": 2706,
+      "digest": "b57ee7716807c977a37516aeeb23e0c965540a137073460130dd653cce0e4bbc",
+      "first": [
+        24064,
+        17564,
+        21908,
+        2146,
+        2538,
+        21213,
+        10383,
+        14872
+      ],
+      "rows": 114688,
+      "shadow_only_per_credit": 8
+    },
+    "steady": {
+      "calls": [
+        190527,
+        212893,
+        215162,
+        2413,
+        2576,
+        179705,
+        145981,
+        55669
+      ],
+      "changed_primary": 7217,
+      "digest": "665b17da041d5d09f6f5f8e27787456dcb84c6f740cb16909ce51bb3f4e3acdb",
+      "first": [
+        156217,
+        170512,
+        185042,
+        2164,
+        2545,
+        143105,
+        120287,
+        39328
+      ],
+      "rows": 819200,
+      "shadow_only_per_credit": 8
+    }
+  },
+  "data": "969e6bc1b0d52cbb7a4e3880800d7c0b7f318506f17ca8abfecbdc15fa09cf94",
+  "device": "cpu",
+  "frozen": "82b5a1df47b3408e4971312b9c392ca28c49a62a9b2bc2bc2294586251662464",
+  "numpy": "2.5.2",
+  "output": "0a4989fa35bfc3c6df6178ed9ac39cf9252f23328d5546f50acac51c48c4019c",
+  "peak_bytes": 0,
+  "seconds": 2019.7999899000279,
+  "seed": 7331,
+  "torch": "2.15.0+cpu"
+}
