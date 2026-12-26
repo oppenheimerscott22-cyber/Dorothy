@@ -1,4 +1,10 @@
-# Windows x64 便携发行
+# Windows 便携版构建与更新
+
+旧版首次升级：先备份并退出，将新版解压到全新目录。首次运行前，把旧版完整的 local 文件夹复制到新版 Dorothy.exe 旁边（不是 local/local），保留原目录。请使用同一 Windows 账户。以后始终启动最外层 Dorothy.exe。
+
+便携版默认每天向 GitHub 检查一次正式版，后台下载并核对 SHA-256，正常退出、下次启动时备份并试读档案，成功后切换。点击「版本 · 更新」可关闭自动检查。更新请求不发送聊天或记忆。启动器从 .dorothy-updates/active 选择程序，数据始终在最外层 local。备份在 .dorothy-updates/backups，未加密。不要共享整个安装目录。手动回退时先退出、另存整个目录，再在新目录解压旧版并复制兼容的备份为 local；旧备份不含之后的对话。
+
+运行 `python -I -B -X utf8 packaging/test_updates.py` 测试更新保护。构建还用新包生成双档案并模拟版本切换；跨版复测用 `python -I -B -X utf8 packaging/check_migration.py OLD_FOLDER NEW_ZIP v1.4.1`，OLD_FOLDER 是已解压的旧版目录。
 
 桌面用户应直接下载 [GitHub Releases](https://github.com/oppenheimerscott22-cyber/Dorothy/releases) 的 **windows-x64.zip**。以下只用于维护者复现构建。
 

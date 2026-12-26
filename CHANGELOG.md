@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.4.2](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v1.4.2) · 自动更新与档案保护
+
+- 便携版默认每天向 GitHub 检查一次正式版，后台下载并核对 SHA-256，正常退出、下次启动时备份并试读档案，成功后切换。点击「版本 · 更新」可关闭自动检查。更新请求不发送聊天或记忆。
+- 更新只切换程序目录，共用原 local；新增多档案、聊天、标注、睡眠和学习状态迁移测试。模型未更换。
+
 ## [1.4.1](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v1.4.1) · Windows x64 免安装版
 
 - 直接解压运行：自包含 WPF 桌面程序、内置 Python 3.14.7、PyTorch CPU、NumPy 与 VC++ 依赖。

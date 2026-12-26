@@ -1,8 +1,8 @@
 # Dorothy
 
-**[Download Windows x64 portable ZIP · v1.4.1](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v1.4.1/Dorothy-1.4.1-windows-x64.zip)** · [Release notes and SHA-256](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v1.4.1)
+**[Download Windows x64 portable ZIP · v1.4.2](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v1.4.2/Dorothy-1.4.2-windows-x64.zip)** · [Release notes and SHA-256](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v1.4.2)
 
-Extract the entire ZIP to a writable folder and double-click **Dorothy.exe**. Python, PyTorch, .NET and model weights are bundled. No installation or cloud account needed. Keep all folders next to the EXE. Back up your profile before upgrading.
+Extract the entire ZIP to a writable folder and double-click **Dorothy.exe**. Python, PyTorch, .NET and model weights are bundled. No installation or cloud account needed. Keep all folders next to the EXE. The portable app checks GitHub daily by default (opt out in the version menu). Verified downloads are applied on next launch after backing up and testing a copy of your profiles. Never share local or .dorothy-updates. For the first upgrade from older builds, exit, extract to a fresh directory and copy the entire old local folder next to Dorothy.exe before launching.
 
 [简体中文](README.md) · [MIT license](LICENSE) · [Model card](MODEL_CARD.md) · [Contributing](CONTRIBUTING.md)
 

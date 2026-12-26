@@ -24,4 +24,5 @@ build-local/
 TestResults/
 *.tmp
 .portable-cache/
+.dorothy-updates/
 dist/

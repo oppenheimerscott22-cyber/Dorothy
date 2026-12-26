@@ -6,7 +6,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 APP = ROOT/'Dorothy'
 CACHE = ROOT/'.portable-cache'
-VERSION = '1.4.1'
+VERSION = '1.4.2'
 DOTNET = '10.0.11'
 NAME = f'Dorothy-{VERSION}-windows-x64'
 OUT = ROOT/'dist'
@@ -38,6 +38,9 @@ def build_shell():
         bool direct=true;
 '''+code[end:]
         cs.write_text(code,'utf8')
+        sys.path.insert(0,str(HERE))
+        from shell import wire
+        wire(src)
         run('dotnet','publish',src/'Dorothy.csproj','-r','win-x64','-c','Release','--self-contained','true',
             '-p:RuntimeFrameworkVersion='+DOTNET,'-p:Version='+VERSION,'-p:PublishSingleFile=true',
             '-p:IncludeNativeLibrariesForSelfExtract=true','-p:EnableCompressionInSingleFile=true',
@@ -55,6 +58,8 @@ def assemble(folder):
             (folder/rel).parent.mkdir(exist_ok=True,parents=True)
             shutil.copyfile(p,folder/rel)
     shutil.copyfile(CACHE/'dotnet/Dorothy.exe',folder/'Dorothy.exe')
+    shutil.copyfile(HERE/'updater.py',folder/'updater.py')
+    (folder/'version.txt').write_text('v'+VERSION,'ascii')
     for p in [ROOT/'LICENSE',ROOT/'NOTICE.md',HERE/'使用说明.txt']:
         shutil.copyfile(p,folder/p.name)
     nuget=Path(os.environ.get('NUGET_PACKAGES',Path.home()/'.nuget/packages'))
@@ -112,7 +117,12 @@ def test(folder,ui):
         print('Offline IPC OK',s['parameters'],flush=True)
         if ui:
             path=Path(tmp)/'qa'
-            run(folder/'Dorothy.exe','--verify-ui',path,env=env,cwd=folder,creationflags=subprocess.CREATE_NO_WINDOW)
+            try:
+                run(folder/'Dorothy.exe','--verify-ui',path,env=env,cwd=folder,creationflags=subprocess.CREATE_NO_WINDOW)
+            except subprocess.CalledProcessError:
+                if (path/'ui.error').exists():
+                    print((path/'ui.error').read_text('utf8')[-1400:])
+                raise
             report=json.loads((path/'ui.json').read_text('utf-8-sig'))
             require(report['ok'] and report['passed']>=149,'UI test')
             print('Desktop checks',report['passed'],flush=True)
@@ -136,6 +146,7 @@ def package():
         with zipfile.ZipFile(archive) as z:
             z.extractall(tmp)
         test(Path(tmp)/'Dorothy',True)
+        run(sys.executable,'-I','-B','-X','utf8',HERE/'check_migration.py',Path(tmp)/'Dorothy',archive,'v1.4.1')
     checksum=sha(archive)+'  '+archive.name
     archive.with_suffix('.zip.sha256').write_text(checksum+'\n','ascii')
     print('Verified',checksum,archive.stat().st_size,flush=True)
