@@ -4,6 +4,10 @@
 
 **从经历中学习的本地桌面伙伴 · A local-first desktop companion that learns from experience**
 
+### [下载 Windows x64 免安装版 · v1.4.1](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v1.4.1/Dorothy-1.4.1-windows-x64.zip)
+
+[发布说明与 SHA-256](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v1.4.1) · [便携版构建与验收](packaging/README.md)
+
 ![Windows](https://img.shields.io/badge/Windows-x64-0078D4)
 ![Python](https://img.shields.io/badge/Python-3.14-3776AB)
 ![WPF](https://img.shields.io/badge/WPF-.NET%2010-512BD4)
@@ -14,6 +18,8 @@
 简体中文 · [English](README.en.md) · [更新记录](CHANGELOG.md) · [报告问题](../../issues/new/choose)
 
 </div>
+
+> **只想直接使用？** 下载上面的 ZIP，右键“全部提取”，打开解压后的 Dorothy 文件夹，双击 **Dorothy.exe**。无需安装 Python、.NET 或 PyTorch。请勿只复制 EXE，也不要下载 Source code 代替。初次启动默认离线。升级前请备份档案，在新目录中解压。
 
 Windows 桌面应用，C# / WPF 界面 + Python / PyTorch 本地引擎。这个项目研究一个问题：**同样的基础模型，如果积累了不同的经历，下次会做出不同选择吗？**
 
@@ -45,7 +51,7 @@ flowchart LR
 |---|---|
 | ![关系回顾](Dorothy/evidence/10-relations.png) | ![资料筛选](Dorothy/evidence/27-review.png) |
 
-## 运行 1.4.0
+## 开发者：从源码仓库运行 1.4.0 基线
 
 源码和自有模型权重均以 [MIT 许可](NOTICE.md) 开放。在 Windows x64 安装 Git、[Git LFS](https://git-lfs.com/)、[.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)、Python 3.14 x64 和 PowerShell 7。在可写的工作目录执行以下命令；已克隆的开发者从仓库根目录的 `git lfs pull` 开始。
 

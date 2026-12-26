@@ -1,12 +1,16 @@
 # Dorothy
 
+**[Download Windows x64 portable ZIP · v1.4.1](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v1.4.1/Dorothy-1.4.1-windows-x64.zip)** · [Release notes and SHA-256](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v1.4.1)
+
+Extract the entire ZIP to a writable folder and double-click **Dorothy.exe**. Python, PyTorch, .NET and model weights are bundled. No installation or cloud account needed. Keep all folders next to the EXE. Back up your profile before upgrading.
+
 [简体中文](README.md) · [MIT license](LICENSE) · [Model card](MODEL_CARD.md) · [Contributing](CONTRIBUTING.md)
 
 A local-first Windows desktop companion for studying how different histories change the behavior of a shared model. C# and WPF handle the interface. Python and PyTorch handle prediction, memory and learning from confirmed interactions. Original code and weights are available under MIT.
 
 ![Welcome screen](Dorothy/evidence/01-welcome.png)
 
-## Quick start
+## Developer quick start (1.4.0 baseline)
 
 Windows x64, PowerShell 7, Python 3.14, .NET 10 Desktop Runtime, Git and Git LFS. The interface and most research notes are in Chinese.
 
