@@ -1,6 +1,8 @@
 # Dorothy
 
-**[Download Windows x64 portable ZIP · v2.0.0](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v2.0.0/Dorothy-2.0.0-windows-x64.zip)** · [Release notes and SHA-256](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v2.0.0)
+**[Download Windows x64 portable ZIP · v2.0.1](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v2.0.1/Dorothy-2.0.1-windows-x64.zip)** · [Release notes and SHA-256](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v2.0.1)
+
+**2.0.1** fixes older usable pins being hidden by newer private entries. Only the local recall skill changes. The language service's history window does not grow.
 
 **New in 2.0 · Continual learning** (Ctrl+3). The shared model stays frozen. Each individual/contact pair starts with 444 zeroed prediction coefficients inside the model's readout. Confirmed returns provide measured energy and load changes. When the evidence supports it, learned predictions and action associations change the probability of listening vs. offering ideas. There are no preset personas, value rankings or preferred actions. Inspect the sources, pause adaptation or restart without erasing chat.
 
@@ -23,6 +25,10 @@ Extract the entire ZIP to a writable folder and double-click **Dorothy.exe**. Py
 A local-first Windows desktop companion for studying how different histories change the behavior of a shared model. C# and WPF handle the interface. Python and PyTorch handle prediction, memory and learning from confirmed interactions. Original code and weights are available under MIT.
 
 ![Welcome screen](Dorothy/evidence/01-welcome.png)
+
+## Building the current desktop (2.0)
+
+The portable entry point is [continuity/build_v5f.py](continuity/build_v5f.py). It integrates features into a clean copy without overwriting the baseline. Follow the [Windows build instructions](packaging/README.md) and [release workflow](.github/workflows/portable.yml) for pinned prerequisites and offline verification. [Desktop follow-up experiments](continuity/GROWTH_FOLLOWUP.md) distinguish changes in the strength of a learned association from actual reversals. The numerical holdout does not measure human conversations.
 
 ## Developer quick start (1.4.0 baseline)
 

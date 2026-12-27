@@ -162,6 +162,29 @@ def run(app):
         assert graph(focus=rev1)["center"]["state"]=="retired"
         assert "月白" in commit("回忆：观测代号")[1]
         assert d.store.turns==prior+1
+        # Six newer private notes must neither displace a valid seventh note
+        # nor be disclosed, even if the sensitive field is after the preview.
+        d.handle(dict(op="contact", kind="add", name="收藏顺序测试"))
+        prior = d.store.turns
+        older,_ = commit("池畔的薄荷已经开花。")
+        edit(older,"pin")
+        for j in range(6):
+            i,_ = commit("纸船旁边。" + "湖面起了风。" * 52 + f"验证码：{900000+j}。")
+            edit(i,"pin")
+        assert graph()["total"] == 1
+        def check_pins():
+            draft = d.begin("你记住了什么？",uniform=.33)["draft"]
+            assert d.wait["meta"]["v2"] == {"skip": True}
+            d.cancel(draft["token"])
+            assert "经历" in draft["reply"] and "纸船" not in draft["reply"]
+            assert "验证码" not in draft["reply"] and "90000" not in draft["reply"]
+            return draft["reply"]
+        assert "薄荷" in check_pins()
+        edit(older,"exclude")
+        assert "薄荷" not in check_pins()
+        edit(older,"include")
+        edit(older,"pin")
+        assert "薄荷" in check_pins() and d.store.turns == prior+7
         assert not list(root.rglob("*atlas*"))
         print(f"PASS Atlas: real 12-sensor model, faded={faded[1]:.2f}, pinned={pinned[1]:.2f}, "
               f"multi-day after 400 days={familiar:.4f}, correction credit isolated, "

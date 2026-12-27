@@ -4,15 +4,15 @@
 
 **从经历中学习的本地桌面伙伴 · A local-first desktop companion that learns from experience**
 
-### [下载 Windows x64 免安装版 · v2.0.0](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v2.0.0/Dorothy-2.0.0-windows-x64.zip)
+### [下载 Windows x64 免安装版 · v2.0.1](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v2.0.1/Dorothy-2.0.1-windows-x64.zip)
 
-[发布说明与 SHA-256](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v2.0.0) · [专号值守与记忆](continuity/README.md) · [便携版构建与验收](packaging/README.md)
+[发布说明与 SHA-256](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v2.0.1) · [专号值守与记忆](continuity/README.md) · [便携版构建与验收](packaging/README.md)
 
 ![Windows](https://img.shields.io/badge/Windows-x64-0078D4)
 ![Python](https://img.shields.io/badge/Python-3.14-3776AB)
 ![WPF](https://img.shields.io/badge/WPF-.NET%2010-512BD4)
 ![CPU](https://img.shields.io/badge/inference-CPU-13795b)
-![Version](https://img.shields.io/badge/desktop-2.0.0-173b37)
+![Version](https://img.shields.io/badge/desktop-2.0.1-173b37)
 [![MIT](https://img.shields.io/badge/license-MIT-13795b)](LICENSE)
 
 简体中文 · [English](README.en.md) · [更新记录](CHANGELOG.md) · [报告问题](../../issues/new/choose)
@@ -23,9 +23,13 @@
 
 便携版默认每天向 GitHub 检查一次正式版，后台下载并核对 SHA-256，正常退出、下次启动时备份并试读档案，成功后切换。点击「版本与更新」可关闭自动检查。更新请求不发送聊天或记忆。
 
+**2.0.1 修复**：较新的私密收藏不会再挡住更早的有效收藏。只调整本地回忆，不扩大云端历史。
+
 **2.0 · [持续学习与个体成长](continuity/README.md#个人适配)**：按 **Ctrl+3** 打开「生长」。个人权重从零开始，先预测下次回访时的精力和负荷变化，再用实测误差修正。积累足够证据后，经历能改变她下次先倾听还是给出思路的概率。每位对话对象单独积累，可查看来源、暂停或重新开始。没有预设人格、价值排序或偏好的动作。
 
 **这和多给语言模型一段历史有什么区别？** 关掉云端，保持同一个身体状态、输入和随机数，只切换个人适配，桌面模型也能改选。120 轮合成相处中有 12 次这样的差异。它说明机制有作用，不代表回应更好。[内部结构、对照实验和失败案例](continuity/GROWTH.md)
+
+**[完整模拟年复核](continuity/GROWTH_FOLLOWUP.md)**：同一份第 180 天的档案走两种后续规律，到第 365 天，两个个体各自的倾听概率平均相差 10.87 和 12.33 个百分点。稳定条件下 23/24 个探针保持相对方向，变化条件下 18/24 个反向。短期对照没有出现反转。这是两份合成档案，不是 24 位用户。
 
 ![个人适配 · 使用合成档案的桌面实测](continuity/growth-preview.png)
 
@@ -91,6 +95,9 @@ $env:DOROTHY_PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
 
 | 路径 | 职责 |
 |---|---|
+| [2.0 集成入口](continuity/build_v5f.py) | 在干净副本里接入个人适配、记忆星图、环境管理和渠道，构建免安装 ZIP |
+| [本地学习](continuity/personal_growth.py) | 证据配对、[个人预测层](continuity/plasticity.py)、[快照与重建](continuity/growth_state.py)、[生长页](continuity/PersonalGrowth.cs) |
+| [验证数据](continuity/GROWTH_FOLLOWUP.md) | 真实引擎的合成对照，区分偏好强弱变化、方向反转与测量局限 |
 | [src](Dorothy/src) | WPF、进程通信、显示确认、档案与七个页面 |
 | [engine](Dorothy/engine) | 从 [core.py](Dorothy/engine/core.py) 进入感知、决策、表达和确认事务 |
 | [model](Dorothy/model) | 冻结推理权重、专家路由、CPU 加载与状态恢复 |

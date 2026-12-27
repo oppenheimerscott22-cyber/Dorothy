@@ -57,7 +57,7 @@ def measure(folder):
     import ipc, core, atlas, episodes
     from local_cpu import open_model
     assert Path(core.__file__).parent == folder/"engine" and ipc.model_assets()["personal"]
-    assert (folder/"version.txt").read_text("ascii").strip() == "v2.0.0"
+    assert (folder/"version.txt").read_text("ascii").strip() in ("v2.0.0","v2.0.1")
     assert len({sentence(i, i % 2) for i in range(2*FINAL+PROBES)}) == 2*FINAL+PROBES
     rng = random.Random(2003)
     # Identical words, two draws and first appointment per day in every branch.
@@ -194,7 +194,7 @@ def measure(folder):
 
 if __name__ == "__main__":
     if not __debug__ or len(sys.argv)!=2:
-        raise SystemExit("Pass a v2.0.0 desktop directory; never a user profile.")
+        raise SystemExit("Pass a 2.0.0 / 2.0.1 desktop directory; never a user profile.")
     with ExitStack() as stack:
         stack.enter_context(patch("socket.socket.connect",side_effect=fail))
         sys.path.insert(0, str(Path(sys.argv[1]).resolve(strict=True)/"engine"))

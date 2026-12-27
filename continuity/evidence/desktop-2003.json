@@ -1,0 +1,126 @@
+{
+  "protocol_commit": "4430864cd8224215c41a03024a42c941be92641d",
+  "version": "v2.0.0",
+  "release_sha256": "d94a771ac0e46092958be12faf180e9251c468c1ff769c7a3c3963637acff4ea",
+  "fixture": "Local desktop engine, simulated clock and generated inputs, no user data or LLM calls. Two starting histories plus two continuations for each.",
+  "experiment": 2003,
+  "seed": 2003,
+  "days": 365,
+  "fork": 180,
+  "probes": 24,
+  "actual_turns": 2200,
+  "segments": [
+    {
+      "arm": 0,
+      "branch": "before",
+      "start": 0,
+      "end": 180,
+      "turns": 360,
+      "cumulative_pairs": 180,
+      "days": 180,
+      "gain": 0.994475,
+      "used": 336,
+      "flips": 23,
+      "lag_only_flips": 23
+    },
+    {
+      "arm": 0,
+      "branch": "stable",
+      "start": 180,
+      "end": 365,
+      "turns": 370,
+      "cumulative_pairs": 365,
+      "days": 365,
+      "gain": 0.997268,
+      "used": 370,
+      "flips": 22,
+      "lag_only_flips": 20
+    },
+    {
+      "arm": 0,
+      "branch": "changed",
+      "start": 180,
+      "end": 365,
+      "turns": 370,
+      "cumulative_pairs": 365,
+      "days": 365,
+      "gain": 0.997268,
+      "used": 370,
+      "flips": 5,
+      "lag_only_flips": 4
+    },
+    {
+      "arm": 1,
+      "branch": "before",
+      "start": 0,
+      "end": 180,
+      "turns": 360,
+      "cumulative_pairs": 180,
+      "days": 180,
+      "gain": 0.994475,
+      "used": 336,
+      "flips": 17,
+      "lag_only_flips": 18
+    },
+    {
+      "arm": 1,
+      "branch": "stable",
+      "start": 180,
+      "end": 365,
+      "turns": 370,
+      "cumulative_pairs": 365,
+      "days": 365,
+      "gain": 0.997268,
+      "used": 370,
+      "flips": 32,
+      "lag_only_flips": 34
+    },
+    {
+      "arm": 1,
+      "branch": "changed",
+      "start": 180,
+      "end": 365,
+      "turns": 370,
+      "cumulative_pairs": 365,
+      "days": 365,
+      "gain": 0.997268,
+      "used": 370,
+      "flips": 8,
+      "lag_only_flips": 6
+    }
+  ],
+  "absolute_p0_energy_load_before_stable_changed": [
+    [
+      0.1659124,
+      0.0056112,
+      0.013129
+    ],
+    [
+      0.1548369,
+      0.0097531,
+      0.024979
+    ],
+    [
+      0.063946,
+      0.0136661,
+      0.0360506
+    ]
+  ],
+  "absolute_p0_energy_load_stable_vs_changed_by_arm": [
+    [
+      0.1086754,
+      0.0075459,
+      0.0175963
+    ],
+    [
+      0.1233361,
+      0.0065653,
+      0.0109135
+    ]
+  ],
+  "eligible": 24,
+  "kept": 23,
+  "opposite": 18,
+  "shared_model_unchanged": true,
+  "restart_equal": true
+}

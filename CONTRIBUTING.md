@@ -6,7 +6,16 @@
 git switch -c feat/short-description
 ~~~
 
-## 从源码构建
+## 开发 2.0 桌面版
+
+当前版本以 [continuity/build_v5f.py](continuity/build_v5f.py) 为打包入口，在副本上接入环境管理、星图和个人层。单独构建 `Dorothy/src` 只会得到历史基线。不要到已安装的 `engine` 目录里改代码。
+
+1. 备好 Git LFS、Windows x64、CPython 3.14.7（含 Tk 9）、.NET 10 SDK 和 Node。运行 `git lfs pull`，核对 [模型卡](MODEL_CARD.md) 中的共享权重摘要。构建和回归使用独立环境，不复制用户的 `local`。
+2. 按[构建说明](packaging/README.md)安装固定数值测试依赖，执行 `py -3.14 -I -B -X utf8 -m unittest discover -s continuity` 和 `py -3.14 -I -B -X utf8 packaging/test_updates.py`。发行前执行 `py -3.14 -I -B -X utf8 continuity/build_v5f.py release`。验证的是打包后再解压的程序，不是把源码目录当作发行包。
+3. 个人层改动应检查动作编号镜像、不奖励某种身体变化、过往错误先评分后学习、对话对象隔离、撤回与更正、快照失效、休眠锁、备份及冷启动。参考 [接线位置](continuity/wire_growth.py) 与 [测试](continuity/test_growth.py)。
+4. [实验 2001](continuity/V2_PROTOCOL.md) 已经开封。`verify_growth.py` 用于重现封存结果，不再作为选参盲测。后续比较请新建独立协议、种子和留出环境，保留历史结果及其失败项。[完整引擎补测](continuity/GROWTH_FOLLOWUP.md) 和数值实验分开报告。
+
+## 仅重现 1.4.0 基线
 
 另装 .NET 10 SDK，安装 WindowsDesktop 定向包。NuGet.Config 默认关闭外部包源。根目录执行，保留原始 release 和实验清单：
 

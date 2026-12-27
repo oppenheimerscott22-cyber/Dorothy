@@ -24,7 +24,7 @@ from maintenance_view import Maintenance,scroll_page
 
 G=tools.GIB
 TITLE="Dorothy  /  环境管理中心"
-HELP="https://github.com/oppenheimerscott22-cyber/Dorothy/blob/v2.0.0/continuity/README.md"
+HELP="https://github.com/oppenheimerscott22-cyber/Dorothy/blob/v2.0.1/continuity/README.md"
 
 
 def processor():

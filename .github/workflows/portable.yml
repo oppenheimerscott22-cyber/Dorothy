@@ -1,7 +1,7 @@
 name: Windows portable release
 on:
   push:
-    tags: ['v2.0.0']
+    tags: ['v2.0.1']
   workflow_dispatch:
 
 permissions:
@@ -47,7 +47,7 @@ jobs:
       - name: Verify exact package and checksum
         shell: pwsh
         run: |
-          $name = 'Dorothy-2.0.0-windows-x64.zip'
+          $name = 'Dorothy-2.0.1-windows-x64.zip'
           $sha = (Get-FileHash -LiteralPath "dist/$name" -Algorithm SHA256).Hash.ToLowerInvariant()
           if ((Get-Content -Raw -LiteralPath "dist/$name.sha256").TrimEnd() -cne "$sha  $name") {
             throw 'Release digest or filename mismatch'
@@ -56,14 +56,14 @@ jobs:
         with:
           name: portable
           path: |
-            dist/Dorothy-2.0.0-windows-x64.zip
-            dist/Dorothy-2.0.0-windows-x64.zip.sha256
+            dist/Dorothy-2.0.1-windows-x64.zip
+            dist/Dorothy-2.0.1-windows-x64.zip.sha256
           if-no-files-found: error
           retention-days: 3
           compression-level: 0
   publish:
     needs: build
-    if: github.event_name == 'push' && github.event.created == true && github.ref == 'refs/tags/v2.0.0' && github.repository == 'oppenheimerscott22-cyber/Dorothy'
+    if: github.event_name == 'push' && github.event.created == true && github.ref == 'refs/tags/v2.0.1' && github.repository == 'oppenheimerscott22-cyber/Dorothy'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -82,8 +82,8 @@ jobs:
         run: |
           set -euo pipefail
           cd dist
-          zip=Dorothy-2.0.0-windows-x64.zip
+          zip=Dorothy-2.0.1-windows-x64.zip
           sha256sum --check --strict "$zip.sha256"
-          gh release create v2.0.0 --verify-tag --repo "$GITHUB_REPOSITORY" --latest \
-            --title "Dorothy 2.0.0 · 持续学习与个体成长" \
-            --notes-file ../packaging/release-2.0.md "$zip" "$zip.sha256"
+          gh release create v2.0.1 --verify-tag --repo "$GITHUB_REPOSITORY" --latest \
+            --title "Dorothy 2.0.1 · 个体成长与收藏回忆修复" \
+            --notes-file ../packaging/release-2.0.1.md "$zip" "$zip.sha256"

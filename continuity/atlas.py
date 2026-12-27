@@ -42,6 +42,32 @@ def unsafe(text):
     return private_value(text) or bool(SECRET.search(ep.norm(text)))
 
 
+def saved_recall(db):
+    """Read five usable pins, not five rows before filtering (desktop skill only).
+
+    Never extend the bounded language-service history window. The original
+    utterance and the full saved value both need clearance before truncating.
+    Missing/filtered notes have a common, non-confirming fallback.
+    """
+    results=[]
+    rows=db.execute("""select e.id,n.k,n.v from current_notes n
+                       join current_events e on e.id=n.src
+                       where e.kind='turn' and e.excluded=0 and atlas_ok(e.id)
+                       order by e.id desc,n.k""")
+    for i,k,value in rows:
+        quote=ep.note_text(k,value)
+        if unsafe(quote):
+            continue
+        record=checked_excerpt(db,dict(id=i,quote=quote),saved=True)
+        if record:
+            results.append(ep.cut(record[1],90))
+            if len(results)==5:
+                break
+    if not results:
+        return '暂时没有可以复述的收藏。可在「经历」核对原话，或说“记住：……”添加一条。'
+    return '你让我记下的有：\n'+'\n'.join('· '+v for v in results)+'\n完整记录可到「经历」核对。'
+
+
 def fact(text):
     value=ep.norm(text).strip().rstrip("。.!！")
     match=FACT.fullmatch(value)

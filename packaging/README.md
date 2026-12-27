@@ -1,8 +1,8 @@
 # Windows 便携版构建与更新
 
-**2.0.0 主入口**：Windows x64 + CPython 3.14.7（含 Tk 9）+ .NET 10 SDK + Git LFS。在根目录运行 `py -3.14 -I -B -X utf8 continuity/build_v5f.py release`。脚本在干净副本上集成个人预测层、星图、环境维护、面板、渠道、运行时与原引擎，校验 ZIP 解压、UI、IPC、隔离演练和模拟升级。参阅[专号使用说明](../continuity/README.md)与[发行工作流](../.github/workflows/portable.yml)。下面直接运行 portable.py 的说明仅用于重现 1.4.2 基线。
+**2.0.1 主入口**：Windows x64 + CPython 3.14.7（含 Tk 9）+ .NET 10 SDK + Git LFS。在根目录运行 `py -3.14 -I -B -X utf8 continuity/build_v5f.py release`。脚本在干净副本上集成个人预测层、星图、环境维护、面板、渠道、运行时与原引擎，校验 ZIP 解压、UI、IPC、隔离演练和模拟升级。参阅[专号使用说明](../continuity/README.md)与[发行工作流](../.github/workflows/portable.yml)。下面直接运行 portable.py 的说明仅用于重现 1.4.2 基线。
 
-维护者执行仓库测试时，先在构建用 Python 中运行 `py -3.14 -I -B -m pip --isolated install --require-hashes --only-binary=:all: --no-deps -r packaging/test-numeric.txt`。发行包的运行环境独立携带 NumPy。详见[个人权重复验](../continuity/GROWTH.md#复验)。本版解压后实测包含 175 项界面检查、两段合成经历、权重恢复与 1.9 升级演练。
+维护者执行仓库测试时，先在构建用 Python 中运行 `py -3.14 -I -B -m pip --isolated install --require-hashes --only-binary=:all: --no-deps -r packaging/test-numeric.txt`。发行包的运行环境独立携带 NumPy。详见[个人权重复验](../continuity/GROWTH.md#复验)。本版解压后实测包含 175 项界面检查、两段合成经历、权重恢复、五组兼容性检查与 2.0.0 升级演练。
 
 旧版首次升级：先备份并退出，将新版解压到全新目录。首次运行前，把旧版完整的 local 文件夹复制到新版 Dorothy.exe 旁边（不是 local/local），保留原目录。请使用同一 Windows 账户。以后始终启动最外层 Dorothy.exe。
 

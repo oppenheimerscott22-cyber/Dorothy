@@ -48,6 +48,56 @@ class AtlasTests(TestCase):
     def idx(self):
         return self.engine.sync(self.db,"a",self.peer,self.store.version)
 
+    def add_note(self,raw,value=None,peer=1):
+        self.db.execute("create table if not exists current_notes(src integer primary key,k text,v text)")
+        i=self.add(raw,peer=peer,pin=1)
+        self.db.execute("insert into current_notes values(?,?,?)",(i,"note:test",value or raw))
+        return i
+
+    def saved(self):
+        idx=self.idx
+        self.db.create_function("atlas_ok",1,lambda i:int(idx.strength(i,self.now)>0.))
+        changes=self.db.total_changes
+        report=a.saved_recall(self.db)
+        self.assertEqual(self.db.total_changes,changes)
+        return report
+
+    def test_saved_filters_before_five_and_preserves_order(self):
+        for word in "甲乙丙丁戊己":
+            self.add_note("石桥边的第"+word+"棵树还在。")
+        for n in range(8):
+            self.add_note("折纸船。"+"很长的无关内容。"*45+f"验证码：{500000+n}。","折纸船。")
+        report=self.saved()
+        self.assertNotIn("折纸船",report)
+        self.assertNotIn("第甲",report)
+        self.assertEqual(report.count("· "),5)
+        self.assertLess(report.index("第己"),report.index("第乙"))
+
+    def test_saved_checks_value_as_well_as_actual_source(self):
+        self.add_note("旁边有几片芦苇。","黄昏。"+"草木摇摆。"*30+"邮箱 demo@example.invalid")
+        self.add_note("窗边开了一朵花。","画册上的验证码：009911")
+        self.add_note("湖面有风帆。")
+        reply=self.saved()
+        self.assertIn("风帆",reply)
+        self.assertNotRegex(reply,"黄昏|邮箱|画册|009911|验证码")
+
+    def test_hidden_and_empty_saved_replies_do_not_confirm_private_items(self):
+        i=self.add_note("地图背面有验证码：101011。")
+        self.add_note("另一对象收藏的荷塘。",peer=2)
+        filtered=self.saved()
+        self.db.execute("delete from current_notes where src=?",(i,))
+        self.assertEqual(self.saved(),filtered)
+        self.assertIn("经历",filtered)
+        self.assertNotRegex(filtered,"地图|荷塘|101011")
+
+    def test_saved_retraction_and_conflict_do_not_reveal_older_notes(self):
+        i=self.add_note("沿途看见一只夜鹭。")
+        self.add_note("我的观测代号是琥珀。")
+        self.add_note("我的观测代号是青瓷。")
+        self.assertIn("夜鹭",self.saved())
+        self.db.execute("update events set excluded=1 where id=?",(i,))
+        self.assertNotRegex(self.saved(),"夜鹭|琥珀|青瓷")
+
     def test_empty_and_no_side_effect(self):
         before=self.db.total_changes
         self.assertFalse(self.graph()["items"])

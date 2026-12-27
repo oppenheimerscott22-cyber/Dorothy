@@ -96,6 +96,15 @@ def engine(root):
     patch(root/"dialogue.py","WHERE id=? AND kind='turn' AND excluded=0",
           "WHERE id=? AND kind='turn' AND excluded=0 AND atlas_ok(id)")
     skills=root/"skills.py"
-    patch(skills,"        q=pinned(db,5)",'''        q=[r for r in pinned(db,5) if db.execute("select atlas_ok(?)",(r['id'],)).fetchone()[0]]''')
+    patch(skills,r"""        q=pinned(db,5)
+        if not q:return '还没有明确记下的事。说“记住：……”就可以留一条。'
+        entries=[cut(r[1],90) for x in q if (r:=checked_excerpt(db,x,saved=True))]
+        if not entries:return PRIVATE_HISTORY
+        return ('你让我记下的有：\n'+'\n'.join('· '+v for v in entries)
+                + ('\n还有原话可能含私人信息，请到「经历」核对。' if len(entries)<len(q) else ''))""",
+          """        from atlas import saved_recall
+        return saved_recall(db)""")
+    patch(skills,"还没找到能对上的原话。你能给我一个当时说过的词吗？",
+          "还没找到能对上的原话。可以到「经历」核对，或者给我一个当时说过的词。")
     patch(skills,"and instr(lower(utterance),lower(?))>0 order by id desc limit 1",
                  "and atlas_ok(id) and instr(lower(utterance),lower(?))>0 order by id desc limit 1")

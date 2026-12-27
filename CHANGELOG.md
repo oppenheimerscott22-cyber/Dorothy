@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.0.1](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v2.0.1) · 收藏回忆修复
+
+- 修复本地「你记住了什么」先截断后过滤导致的漏读。按当前联系人核对星图资格、原话和收藏全文，再取最近五条可复述内容。不改变语言服务的访问范围。
+- 未找到可用原话时，给出「经历」核对入口，不确认某条私密记录是否存在。新增隐私、顺序、排除、冲突、跨对象和真实桌面控制器回归。
+- [真实引擎模拟年和短期对照](continuity/GROWTH_FOLLOWUP.md) · [更新说明](packaging/release-2.0.1.md)。保留 2.0.0 的共享模型和个人学习逻辑。
+
 ## [2.0.0](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v2.0.0) · 持续学习与个体成长
 
 - 同一份冻结的共享模型，在原七层内按个体与对象分别拟合 444 个本地预测系数。真实回访提供误差，近期和长期预测共同参与选择；证据不足时沿用原路径。
