@@ -65,7 +65,9 @@ class StudioTests(unittest.TestCase):
 
     def test_changed_or_disabled_service_revocation_and_invalid_json(self):
         with tempfile.TemporaryDirectory() as directory:
-            active = SimpleNamespace(root=Path(directory),binding=("a"*32,1))
+            # Windows runners may expose TEMP as an 8.3 path. Use the same
+            # canonical root as the desktop without relaxing the reader guard.
+            active = SimpleNamespace(root=Path(directory).resolve(),binding=("a"*32,1))
             path=active.root/(active.binding[0]+".db")
             with sqlite3.connect(path) as db:
                 db.executescript("""create table preferences(provider,enabled);
