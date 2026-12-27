@@ -125,6 +125,8 @@ class Recall:
 
 class Index:
     def __init__(self):
+        # An otherwise ordinary append may retract an older learning pair.
+        self.revision=0
         self.nodes={}
         self.postings={}
         self.lexicon={}
@@ -172,6 +174,7 @@ class Index:
                    datetime.fromtimestamp(t).date().toordinal())
             if n.form and n.signature not in self.first:
                 self.forms[n.form]+=1
+                if self.forms[n.form]==3:self.revision+=1
             self.nodes[i]=n
             if edit:
                 if edit[1]:
@@ -187,6 +190,7 @@ class Index:
                 variants=self.variants[key]
                 variants[value]+=1
                 if len(variants)==2 and variants[value]==1:
+                    self.revision+=1
                     self.conflicts.update(self.heads[key])
                 elif len(variants)>1:
                     self.conflicts.add(i)
@@ -198,6 +202,7 @@ class Index:
                 self.postings[term].append(i)
 
     def retire(self,i,successor):
+        self.revision+=1
         self.retired[i]=successor
         self.replaces[successor].append(i)
         self.conflicts.discard(i)

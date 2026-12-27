@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.0](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v2.0.0) · 持续学习与个体成长
+
+- 同一份冻结的共享模型，在原七层内按个体与对象分别拟合 444 个本地预测系数。真实回访提供误差，近期和长期预测共同参与选择；证据不足时沿用原路径。
+- 只记实际做出的自由回应。排除、冲突、更正、重复模板、暂停和跨对象间隔不能拼成训练对。新增可校验的本地快照，失效则按当前有效原始记录重建。
+- 「生长」新增配对来源、预测误差、同一次抽样的改选对照、暂停与重新积累。保留旧档案、睡眠锁、记忆星图和现有权限。
+- [发行说明](packaging/release-2.0.md) · [完整验证与局限](continuity/GROWTH.md) · [冻结方案](continuity/V2_PROTOCOL.md) · [合成数据结果](continuity/evidence/growth-2001.json)
+
 ## [1.9.0](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v1.9.0) · 记忆星图与环境管理中心
 
 - **1.9**：本机按个体、联系人投影已确认的桌面与绑定私信。检索、来源追溯、跨日巩固、可恢复的淡出、冲突并列与更正链。沿用七层感知、动作、回执与学习，不增加预设人格和行为偏好。

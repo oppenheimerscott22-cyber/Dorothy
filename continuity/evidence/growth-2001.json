@@ -1,0 +1,661 @@
+{
+  "protocol_commit": "36a3acb25421a746e572272fb28a6f9e8ca7a4c9",
+  "data": "Generated paired numeric worlds only, no user events. Not the end-to-end app.",
+  "development": {
+    "format": 1,
+    "experiment": 2001,
+    "split": "development",
+    "seeds": [
+      17,
+      43,
+      89
+    ],
+    "mirror_pp_ci95": [
+      [
+        16.7339,
+        17.4882
+      ],
+      [
+        17.2868,
+        18.1098
+      ]
+    ],
+    "families": [
+      0,
+      71
+    ],
+    "baseline": "sensor_ridge",
+    "best_observed_control": "sensor_ridge",
+    "stable_ci95": [
+      62.735,
+      79.2863
+    ],
+    "total": {
+      "trajectories": 216,
+      "stable": {
+        "unchanged": 0.8487651,
+        "all_mean": 0.8548081,
+        "recent_mean": 0.9189843,
+        "sensor_ridge": 0.3463008,
+        "personal": 0.095835,
+        "improvement_pct": 72.326
+      },
+      "switch30": {
+        "unchanged": 0.8516015,
+        "all_mean": 0.8583394,
+        "recent_mean": 0.9188476,
+        "sensor_ridge": 2.0322453,
+        "personal": 0.4846969,
+        "improvement_pct": 76.15
+      },
+      "switch_end": {
+        "unchanged": 0.8501074,
+        "all_mean": 0.8520813,
+        "recent_mean": 0.9171588,
+        "sensor_ridge": 1.1731888,
+        "personal": 0.1021999,
+        "improvement_pct": 91.289
+      },
+      "mirror_pp": [
+        17.127,
+        17.7045
+      ],
+      "probes": 6336,
+      "flips": 6109,
+      "holds": 6201,
+      "noise_use_pct": 0.21,
+      "unrecovered": 16,
+      "median_return": 48
+    },
+    "strata": {
+      "hidden": {
+        "trajectories": 54,
+        "stable": {
+          "unchanged": 0.8191964,
+          "all_mean": 0.823493,
+          "recent_mean": 0.8849964,
+          "sensor_ridge": 0.8720384,
+          "personal": 0.0359976,
+          "improvement_pct": 95.872
+        },
+        "switch30": {
+          "unchanged": 0.8302074,
+          "all_mean": 0.8396785,
+          "recent_mean": 0.8971092,
+          "sensor_ridge": 0.9507564,
+          "personal": 0.4283906,
+          "improvement_pct": 54.942
+        },
+        "switch_end": {
+          "unchanged": 0.8308101,
+          "all_mean": 0.8307478,
+          "recent_mean": 0.8998577,
+          "sensor_ridge": 0.9096076,
+          "personal": 0.038852,
+          "improvement_pct": 95.729
+        },
+        "mirror_pp": [
+          17.2064,
+          17.9682
+        ],
+        "probes": 1585,
+        "flips": 1543,
+        "holds": 1560,
+        "noise_use_pct": 0.159,
+        "unrecovered": 4,
+        "median_return": 48.5
+      },
+      "context": {
+        "trajectories": 54,
+        "stable": {
+          "unchanged": 0.8178742,
+          "all_mean": 0.8234544,
+          "recent_mean": 0.886843,
+          "sensor_ridge": 0.0931105,
+          "personal": 0.0933765,
+          "improvement_pct": -0.286
+        },
+        "switch30": {
+          "unchanged": 0.8253539,
+          "all_mean": 0.8324236,
+          "recent_mean": 0.8910053,
+          "sensor_ridge": 2.4600886,
+          "personal": 0.4241436,
+          "improvement_pct": 82.759
+        },
+        "switch_end": {
+          "unchanged": 0.8051499,
+          "all_mean": 0.807168,
+          "recent_mean": 0.861451,
+          "sensor_ridge": 1.217202,
+          "personal": 0.0969162,
+          "improvement_pct": 92.038
+        },
+        "mirror_pp": [
+          18.683,
+          19.4249
+        ],
+        "probes": 1591,
+        "flips": 1523,
+        "holds": 1555,
+        "noise_use_pct": 0.434,
+        "unrecovered": 2,
+        "median_return": 36
+      },
+      "mixed": {
+        "trajectories": 54,
+        "stable": {
+          "unchanged": 0.8571631,
+          "all_mean": 0.864619,
+          "recent_mean": 0.93012,
+          "sensor_ridge": 0.1529092,
+          "personal": 0.0871604,
+          "improvement_pct": 42.999
+        },
+        "switch30": {
+          "unchanged": 0.8640678,
+          "all_mean": 0.869066,
+          "recent_mean": 0.9359802,
+          "sensor_ridge": 2.4211085,
+          "personal": 0.4687767,
+          "improvement_pct": 80.638
+        },
+        "switch_end": {
+          "unchanged": 0.8370071,
+          "all_mean": 0.8404518,
+          "recent_mean": 0.9033364,
+          "sensor_ridge": 1.2404141,
+          "personal": 0.0899234,
+          "improvement_pct": 92.751
+        },
+        "mirror_pp": [
+          16.6928,
+          17.5581
+        ],
+        "probes": 1587,
+        "flips": 1539,
+        "holds": 1557,
+        "noise_use_pct": 0.087,
+        "unrecovered": 2,
+        "median_return": 55
+      },
+      "variable": {
+        "trajectories": 54,
+        "stable": {
+          "unchanged": 0.9008268,
+          "all_mean": 0.9076663,
+          "recent_mean": 0.9739779,
+          "sensor_ridge": 0.267145,
+          "personal": 0.1668055,
+          "improvement_pct": 37.56
+        },
+        "switch30": {
+          "unchanged": 0.886777,
+          "all_mean": 0.8921894,
+          "recent_mean": 0.9512958,
+          "sensor_ridge": 2.2970275,
+          "personal": 0.6174767,
+          "improvement_pct": 73.118
+        },
+        "switch_end": {
+          "unchanged": 0.9274623,
+          "all_mean": 0.9299575,
+          "recent_mean": 1.0039901,
+          "sensor_ridge": 1.3255314,
+          "personal": 0.1831079,
+          "improvement_pct": 86.186
+        },
+        "mirror_pp": [
+          15.9256,
+          15.867
+        ],
+        "probes": 1573,
+        "flips": 1504,
+        "holds": 1529,
+        "noise_use_pct": 0.159,
+        "unrecovered": 8,
+        "median_return": 51
+      }
+    },
+    "plasticity_sha256": "0086af8fa60a9bc928e60f6ebfbf13f71643740dd636e06d16a79c70cee79940",
+    "benchmark_growth_sha256": "e82cfe10fa633407c9de2331a028af38a33a0e7eed53f4d47a56af74c443892e"
+  },
+  "validation": {
+    "format": 1,
+    "experiment": 2001,
+    "split": "validation",
+    "seeds": [
+      17,
+      43,
+      89
+    ],
+    "mirror_pp_ci95": [
+      [
+        17.1646,
+        18.0138
+      ],
+      [
+        17.0694,
+        18.6146
+      ]
+    ],
+    "families": [
+      72,
+      95
+    ],
+    "baseline": "sensor_ridge",
+    "best_observed_control": "sensor_ridge",
+    "stable_ci95": [
+      52.786,
+      82.8932
+    ],
+    "total": {
+      "trajectories": 72,
+      "stable": {
+        "unchanged": 0.8520452,
+        "all_mean": 0.8588133,
+        "recent_mean": 0.9248313,
+        "sensor_ridge": 0.3438742,
+        "personal": 0.0954355,
+        "improvement_pct": 72.247
+      },
+      "switch30": {
+        "unchanged": 0.8526235,
+        "all_mean": 0.8587913,
+        "recent_mean": 0.9237404,
+        "sensor_ridge": 2.0757603,
+        "personal": 0.4967447,
+        "improvement_pct": 76.069
+      },
+      "switch_end": {
+        "unchanged": 0.8588605,
+        "all_mean": 0.8613246,
+        "recent_mean": 0.9395437,
+        "sensor_ridge": 1.2028644,
+        "personal": 0.103388,
+        "improvement_pct": 91.405
+      },
+      "mirror_pp": [
+        17.5973,
+        17.9039
+      ],
+      "probes": 2124,
+      "flips": 2045,
+      "holds": 2084,
+      "noise_use_pct": 0.076,
+      "unrecovered": 4,
+      "median_return": 49
+    },
+    "strata": {
+      "hidden": {
+        "trajectories": 18,
+        "stable": {
+          "unchanged": 0.8066715,
+          "all_mean": 0.8105159,
+          "recent_mean": 0.8762397,
+          "sensor_ridge": 0.8604633,
+          "personal": 0.0359836,
+          "improvement_pct": 95.818
+        },
+        "switch30": {
+          "unchanged": 0.7846438,
+          "all_mean": 0.7884773,
+          "recent_mean": 0.8372193,
+          "sensor_ridge": 0.9521668,
+          "personal": 0.423092,
+          "improvement_pct": 55.565
+        },
+        "switch_end": {
+          "unchanged": 0.8340154,
+          "all_mean": 0.8346863,
+          "recent_mean": 0.9112838,
+          "sensor_ridge": 0.9117426,
+          "personal": 0.0413604,
+          "improvement_pct": 95.464
+        },
+        "mirror_pp": [
+          17.6029,
+          18.3392
+        ],
+        "probes": 530,
+        "flips": 516,
+        "holds": 525,
+        "noise_use_pct": 0.043,
+        "unrecovered": 1,
+        "median_return": 52
+      },
+      "context": {
+        "trajectories": 18,
+        "stable": {
+          "unchanged": 0.8222423,
+          "all_mean": 0.829055,
+          "recent_mean": 0.8922892,
+          "sensor_ridge": 0.0932024,
+          "personal": 0.0930346,
+          "improvement_pct": 0.18
+        },
+        "switch30": {
+          "unchanged": 0.8111023,
+          "all_mean": 0.8207483,
+          "recent_mean": 0.8957174,
+          "sensor_ridge": 2.4368467,
+          "personal": 0.424979,
+          "improvement_pct": 82.56
+        },
+        "switch_end": {
+          "unchanged": 0.8341673,
+          "all_mean": 0.8416477,
+          "recent_mean": 0.9134363,
+          "sensor_ridge": 1.3126751,
+          "personal": 0.0998545,
+          "improvement_pct": 92.393
+        },
+        "mirror_pp": [
+          18.5536,
+          19.4035
+        ],
+        "probes": 537,
+        "flips": 510,
+        "holds": 524,
+        "noise_use_pct": 0,
+        "unrecovered": 1,
+        "median_return": 34
+      },
+      "mixed": {
+        "trajectories": 18,
+        "stable": {
+          "unchanged": 0.8618604,
+          "all_mean": 0.8705143,
+          "recent_mean": 0.9377129,
+          "sensor_ridge": 0.1505795,
+          "personal": 0.0852522,
+          "improvement_pct": 43.384
+        },
+        "switch30": {
+          "unchanged": 0.8637413,
+          "all_mean": 0.8682841,
+          "recent_mean": 0.9217607,
+          "sensor_ridge": 2.4638303,
+          "personal": 0.5016733,
+          "improvement_pct": 79.638
+        },
+        "switch_end": {
+          "unchanged": 0.8579131,
+          "all_mean": 0.857466,
+          "recent_mean": 0.9412239,
+          "sensor_ridge": 1.2590234,
+          "personal": 0.0973839,
+          "improvement_pct": 92.265
+        },
+        "mirror_pp": [
+          17.4002,
+          17.2518
+        ],
+        "probes": 532,
+        "flips": 512,
+        "holds": 522,
+        "noise_use_pct": 0.043,
+        "unrecovered": 1,
+        "median_return": 52
+      },
+      "variable": {
+        "trajectories": 18,
+        "stable": {
+          "unchanged": 0.9174064,
+          "all_mean": 0.9251682,
+          "recent_mean": 0.9930836,
+          "sensor_ridge": 0.2712517,
+          "personal": 0.1674716,
+          "improvement_pct": 38.26
+        },
+        "switch30": {
+          "unchanged": 0.9510065,
+          "all_mean": 0.9576554,
+          "recent_mean": 1.0402641,
+          "sensor_ridge": 2.4501974,
+          "personal": 0.6372345,
+          "improvement_pct": 73.993
+        },
+        "switch_end": {
+          "unchanged": 0.9093463,
+          "all_mean": 0.9114985,
+          "recent_mean": 0.9922308,
+          "sensor_ridge": 1.3280163,
+          "personal": 0.1749533,
+          "improvement_pct": 86.826
+        },
+        "mirror_pp": [
+          16.8325,
+          16.6212
+        ],
+        "probes": 525,
+        "flips": 507,
+        "holds": 513,
+        "noise_use_pct": 0.217,
+        "unrecovered": 1,
+        "median_return": 49
+      }
+    },
+    "plasticity_sha256": "0086af8fa60a9bc928e60f6ebfbf13f71643740dd636e06d16a79c70cee79940",
+    "benchmark_growth_sha256": "e82cfe10fa633407c9de2331a028af38a33a0e7eed53f4d47a56af74c443892e"
+  },
+  "holdout": {
+    "format": 1,
+    "experiment": 2001,
+    "split": "holdout",
+    "seeds": [
+      17,
+      43,
+      89
+    ],
+    "mirror_pp_ci95": [
+      [
+        16.9532,
+        17.9386
+      ],
+      [
+        17.6629,
+        18.6123
+      ]
+    ],
+    "families": [
+      96,
+      119
+    ],
+    "baseline": "sensor_ridge",
+    "best_observed_control": "sensor_ridge",
+    "stable_ci95": [
+      53.4251,
+      83.333
+    ],
+    "total": {
+      "trajectories": 72,
+      "stable": {
+        "unchanged": 0.8478016,
+        "all_mean": 0.8539881,
+        "recent_mean": 0.9193331,
+        "sensor_ridge": 0.349407,
+        "personal": 0.0946681,
+        "improvement_pct": 72.906
+      },
+      "switch30": {
+        "unchanged": 0.8432456,
+        "all_mean": 0.8482702,
+        "recent_mean": 0.9123398,
+        "sensor_ridge": 2.0333935,
+        "personal": 0.4984866,
+        "improvement_pct": 75.485
+      },
+      "switch_end": {
+        "unchanged": 0.8547458,
+        "all_mean": 0.8610177,
+        "recent_mean": 0.9253165,
+        "sensor_ridge": 1.1894667,
+        "personal": 0.1060925,
+        "improvement_pct": 91.081
+      },
+      "mirror_pp": [
+        17.4402,
+        18.1349
+      ],
+      "probes": 2112,
+      "flips": 2037,
+      "holds": 2077,
+      "noise_use_pct": 0.25,
+      "unrecovered": 3,
+      "median_return": 50
+    },
+    "strata": {
+      "hidden": {
+        "trajectories": 18,
+        "stable": {
+          "unchanged": 0.8275393,
+          "all_mean": 0.8320331,
+          "recent_mean": 0.897271,
+          "sensor_ridge": 0.8818638,
+          "personal": 0.0356663,
+          "improvement_pct": 95.956
+        },
+        "switch30": {
+          "unchanged": 0.8181854,
+          "all_mean": 0.8156141,
+          "recent_mean": 0.8840109,
+          "sensor_ridge": 0.9517593,
+          "personal": 0.4444873,
+          "improvement_pct": 53.298
+        },
+        "switch_end": {
+          "unchanged": 0.8322292,
+          "all_mean": 0.8402861,
+          "recent_mean": 0.8903589,
+          "sensor_ridge": 0.9259093,
+          "personal": 0.0424976,
+          "improvement_pct": 95.41
+        },
+        "mirror_pp": [
+          18.0259,
+          18.7339
+        ],
+        "probes": 528,
+        "flips": 511,
+        "holds": 519,
+        "noise_use_pct": 0.434,
+        "unrecovered": 1,
+        "median_return": 59
+      },
+      "context": {
+        "trajectories": 18,
+        "stable": {
+          "unchanged": 0.8231327,
+          "all_mean": 0.826556,
+          "recent_mean": 0.8954681,
+          "sensor_ridge": 0.0929036,
+          "personal": 0.0935276,
+          "improvement_pct": -0.672
+        },
+        "switch30": {
+          "unchanged": 0.8011415,
+          "all_mean": 0.8103383,
+          "recent_mean": 0.8715046,
+          "sensor_ridge": 2.4251463,
+          "personal": 0.424855,
+          "improvement_pct": 82.481
+        },
+        "switch_end": {
+          "unchanged": 0.8232528,
+          "all_mean": 0.8311281,
+          "recent_mean": 0.901848,
+          "sensor_ridge": 1.236685,
+          "personal": 0.0980449,
+          "improvement_pct": 92.072
+        },
+        "mirror_pp": [
+          18.6919,
+          19.4018
+        ],
+        "probes": 529,
+        "flips": 506,
+        "holds": 520,
+        "noise_use_pct": 0.434,
+        "unrecovered": 0,
+        "median_return": 29.5
+      },
+      "mixed": {
+        "trajectories": 18,
+        "stable": {
+          "unchanged": 0.8396654,
+          "all_mean": 0.8492011,
+          "recent_mean": 0.908239,
+          "sensor_ridge": 0.1572036,
+          "personal": 0.0867697,
+          "improvement_pct": 44.804
+        },
+        "switch30": {
+          "unchanged": 0.8290174,
+          "all_mean": 0.8322024,
+          "recent_mean": 0.8962188,
+          "sensor_ridge": 2.3518292,
+          "personal": 0.4657842,
+          "improvement_pct": 80.195
+        },
+        "switch_end": {
+          "unchanged": 0.8567456,
+          "all_mean": 0.8608147,
+          "recent_mean": 0.9202311,
+          "sensor_ridge": 1.2811927,
+          "personal": 0.0935299,
+          "improvement_pct": 92.7
+        },
+        "mirror_pp": [
+          17.0732,
+          17.6292
+        ],
+        "probes": 523,
+        "flips": 508,
+        "holds": 514,
+        "noise_use_pct": 0.13,
+        "unrecovered": 1,
+        "median_return": 51
+      },
+      "variable": {
+        "trajectories": 18,
+        "stable": {
+          "unchanged": 0.9008688,
+          "all_mean": 0.9081619,
+          "recent_mean": 0.976354,
+          "sensor_ridge": 0.265657,
+          "personal": 0.162709,
+          "improvement_pct": 38.752
+        },
+        "switch30": {
+          "unchanged": 0.9246382,
+          "all_mean": 0.934926,
+          "recent_mean": 0.9976248,
+          "sensor_ridge": 2.4048394,
+          "personal": 0.65882,
+          "improvement_pct": 72.604
+        },
+        "switch_end": {
+          "unchanged": 0.9067557,
+          "all_mean": 0.9118419,
+          "recent_mean": 0.9888282,
+          "sensor_ridge": 1.3140797,
+          "personal": 0.1902974,
+          "improvement_pct": 85.519
+        },
+        "mirror_pp": [
+          15.97,
+          16.7749
+        ],
+        "probes": 532,
+        "flips": 512,
+        "holds": 524,
+        "noise_use_pct": 0,
+        "unrecovered": 1,
+        "median_return": 55
+      }
+    },
+    "plasticity_sha256": "0086af8fa60a9bc928e60f6ebfbf13f71643740dd636e06d16a79c70cee79940",
+    "benchmark_growth_sha256": "e82cfe10fa633407c9de2331a028af38a33a0e7eed53f4d47a56af74c443892e"
+  }
+}

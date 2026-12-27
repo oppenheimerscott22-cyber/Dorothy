@@ -77,6 +77,8 @@ def check(app):
         graph=ask("atlas",uid=uid,peer=contact,query="白鹭")
         assert graph["total"]==1 and graph["center"]["channel"]=="QQ"
         assert ask("status")["state"]["turns"]==1 and got==[True]
+        progress=ask("growth",uid=uid,peer=contact,action="show")["state"]["adaptation"]
+        assert progress["clean"]==1 and progress["pairs"]==0 and progress["norm"]==0.
         host.disarm()
         assert ask("channel_tick")["sync"]=="off"
         ask("shutdown")

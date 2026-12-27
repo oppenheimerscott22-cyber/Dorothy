@@ -100,6 +100,12 @@ def test(app):
             return person.handle(dict(op="atlas",uid=person.store.uid,peer=host.binding[1]))
         assert {n["channel"] for n in graph()["items"]}=={"QQ","抖音"}
         assert graph()["total"]==2
+        def progress():
+            return person.handle(dict(op="growth",action="show",uid=person.store.uid,
+                                      peer=host.binding[1]))["state"]["adaptation"]
+        first_pair=progress()
+        assert first_pair["latest"]==[1,2] and first_pair["pairs"]==1
+        assert first_pair["norm"]>0 and first_pair["strength"]==0
         with person.db:
             person.handle(dict(op="edit",kind="pin",id=1))
         recorded=[]
@@ -135,6 +141,7 @@ def test(app):
         tick("review")
         assert not person.wait and person.store.turns==2 and qq.call_count==2 and dy.call_count==1
         assert graph()["total"]==2 and "晚饭" not in str(graph())
+        assert progress()==first_pair
         items=host.review_items()
         assert len(items)==1 and items[0][1]=="qq"
         host.disarm()
@@ -163,6 +170,7 @@ def test(app):
         assert tick("settled")["state"]["turns"]==4
         assert qq.call_count==3
         assert graph()["total"]==4 and "晚饭" not in str(graph())
+        assert progress()["pairs"]==2 and progress()["legacy"]==0  # do not bridge sleep/wake
         host.disarm()
         tick("off")
         cloud.assert_not_called()

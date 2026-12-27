@@ -1,8 +1,14 @@
 # Dorothy
 
-**[Download Windows x64 portable ZIP · v1.9.0](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v1.9.0/Dorothy-1.9.0-windows-x64.zip)** · [Release notes and SHA-256](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v1.9.0)
+**[Download Windows x64 portable ZIP · v2.0.0](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v2.0.0/Dorothy-2.0.0-windows-x64.zip)** · [Release notes and SHA-256](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v2.0.0)
 
-**New in 1.9 · Memory Atlas** (Ctrl+8). Browse source-linked memories per contact. Independent observations on different days can reinforce a cue. Faded entries remain searchable, conflicts are held for review and corrections retain provenance. This is a local projection of confirmed user utterances, not an additional model, persona or source of action labels. [Design and verification](continuity/ATLAS.md)
+**New in 2.0 · Continual learning** (Ctrl+3). The shared model stays frozen. Each individual/contact pair starts with 444 zeroed prediction coefficients inside the model's readout. Confirmed returns provide measured energy and load changes. When the evidence supports it, learned predictions and action associations change the probability of listening vs. offering ideas. There are no preset personas, value rankings or preferred actions. Inspect the sources, pause adaptation or restart without erasing chat.
+
+With the language service off, an isolated 120-turn synthetic test of the shipped engine found 12 choices that differed at the same random draw without the personal path. This demonstrates a mechanism, not a benefit for real users. [Protocol](continuity/V2_PROTOCOL.md) · [Evidence, limitations and reproduction](continuity/GROWTH.md) · [Raw synthetic results](continuity/evidence/growth-2001.json)
+
+![Personal adaptation · synthetic profile](continuity/growth-preview.png)
+
+**Included in 1.9 · Memory Atlas** (Ctrl+8). Browse source-linked memories per contact. Independent observations on different days can reinforce a cue. Faded entries remain searchable, conflicts are held for review and corrections retain provenance. This is a local projection of confirmed user utterances, not an additional model, persona or source of action labels. [Design and verification](continuity/ATLAS.md)
 
 ![Memory Atlas · synthetic profile](continuity/atlas-preview.png)
 
