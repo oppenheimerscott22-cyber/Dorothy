@@ -37,8 +37,8 @@ def check(app):
         cmd=[app/"runtime/python.exe","-I","-B","-X","utf8",app/"engine/ipc.py","--data",local]
         proc=stack.enter_context(subprocess.Popen(cmd,env=env,stdin=subprocess.PIPE,stdout=subprocess.PIPE,
                   text=True,encoding="utf8",cwd=app,creationflags=subprocess.CREATE_NO_WINDOW))
-        def ask(op):
-            print(json.dumps({"op":op}),file=proc.stdin,flush=True)
+        def ask(op,**fields):
+            print(json.dumps({"op":op,**fields}),file=proc.stdin,flush=True)
             packet=json.loads(proc.stdout.readline())
             assert packet["ok"],op
             return packet
@@ -74,11 +74,14 @@ def check(app):
         assert done["state"]["turns"]==1 and got==[True]
         assert ask("channel_tick")["sync"]=="idle"
         assert len(hub.desktop_rows(local,host.check(),"白鹭"))==1
+        graph=ask("atlas",uid=uid,peer=contact,query="白鹭")
+        assert graph["total"]==1 and graph["center"]["channel"]=="QQ"
+        assert ask("status")["state"]["turns"]==1 and got==[True]
         host.disarm()
         assert ask("channel_tick")["sync"]=="off"
         ask("shutdown")
         assert proc.wait(15)==0 and len(got)==1
-    print("PASS V5F IPC: signed loopback x2 -> live portable engine -> one fake OneBot ack -> 1 turn -> panel lookup -> stop")
+    print("PASS V5F IPC: signed loopback x2 -> live portable engine -> one fake OneBot ack -> 1 turn -> panel lookup + atlas -> stop")
 
 
 if __name__=="__main__":

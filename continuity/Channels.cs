@@ -23,7 +23,7 @@ public partial class MainWindow
 
     private void OpenPilot(bool resume){
         if(verify!=null||closing)return;
-        var panel=FindWindow("TkTopLevel","Dorothy  /  多渠道创作 · 1.7");
+        var panel=FindWindow("TkTopLevel","Dorothy  /  多渠道创作 · 1.9");
         if(panel!=IntPtr.Zero){
             if(!resume){ShowWindowAsync(panel,9);SetForegroundWindow(panel);}
             return;
@@ -39,7 +39,7 @@ public partial class MainWindow
                 start.ArgumentList.Add(arg);
             if(resume)start.ArgumentList.Add("--resume");
             Process.Start(start)?.Dispose();
-        }catch(Exception){Alert("专号面板未能启动，请检查 1.7 安装包是否解压完整。",true);}
+        }catch(Exception){Alert("专号面板未能启动，请检查 1.9 安装包是否解压完整。",true);}
     }
 
     private void ChannelsClick(object sender,RoutedEventArgs e)=>OpenPilot(false);
@@ -77,13 +77,14 @@ public partial class MainWindow
         if(verify!=null||closing||busy||!loaded)return;
         try{
             bool active=DateTime.UtcNow-File.GetLastWriteTimeUtc(Path.Combine(Pilot,"v5f.active"))<TimeSpan.FromSeconds(12);
-            ChannelsButton.Content=active?"专号值守中  ·  1.7":"专号与创作  ·  1.7";
+            ChannelsButton.Content=active?"专号值守中  ·  1.9":"专号与创作  ·  1.9";
             if(!active||!File.Exists(Path.Combine(Pilot,"v5f.ready"))||HasDraft||dirty||uncertain!=null)return;
             await Run(async()=>{
                 var answer=await engine.Ask(new{op="channel_tick"});
                 if(answer.S("sync")=="settled"){
                     Render(answer,keepServiceEditor:true);
                     if(page==1)await LoadHistory(false);
+                    if(page==7)await LoadAtlas(atlasOffset,atlasFocus);
                     if(page==5)await ShowRelationships(true);
                 }
                 else if(answer.S("sync") is "uncertain" or "reconcile" or "review" or "fault" or "withheld"){

@@ -4,15 +4,15 @@
 
 **从经历中学习的本地桌面伙伴 · A local-first desktop companion that learns from experience**
 
-### [下载 Windows x64 免安装版 · v1.7.0](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v1.7.0/Dorothy-1.7.0-windows-x64.zip)
+### [下载 Windows x64 免安装版 · v1.9.0](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v1.9.0/Dorothy-1.9.0-windows-x64.zip)
 
-[发布说明与 SHA-256](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v1.7.0) · [专号值守与记忆](continuity/README.md) · [便携版构建与验收](packaging/README.md)
+[发布说明与 SHA-256](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v1.9.0) · [专号值守与记忆](continuity/README.md) · [便携版构建与验收](packaging/README.md)
 
 ![Windows](https://img.shields.io/badge/Windows-x64-0078D4)
 ![Python](https://img.shields.io/badge/Python-3.14-3776AB)
 ![WPF](https://img.shields.io/badge/WPF-.NET%2010-512BD4)
 ![CPU](https://img.shields.io/badge/inference-CPU-13795b)
-![Version](https://img.shields.io/badge/baseline-1.4.0-173b37)
+![Version](https://img.shields.io/badge/desktop-1.9.0-173b37)
 [![MIT](https://img.shields.io/badge/license-MIT-13795b)](LICENSE)
 
 简体中文 · [English](README.en.md) · [更新记录](CHANGELOG.md) · [报告问题](../../issues/new/choose)
@@ -21,13 +21,17 @@
 
 > **只想直接使用？** 下载上面的 ZIP，右键“全部提取”，打开解压后的 Dorothy 文件夹，双击 **Dorothy.exe**。无需安装 Python、.NET 或 PyTorch。请勿只复制 EXE，也不要下载 Source code 代替。
 
-便携版默认每天向 GitHub 检查一次正式版，后台下载并核对 SHA-256，正常退出、下次启动时备份并试读档案，成功后切换。点击「版本 · 更新」可关闭自动检查。更新请求不发送聊天或记忆。
+便携版默认每天向 GitHub 检查一次正式版，后台下载并核对 SHA-256，正常退出、下次启动时备份并试读档案，成功后切换。点击「版本与更新」可关闭自动检查。更新请求不发送聊天或记忆。
 
-**1.7 新增 · 环境管理中心**：在左侧直接检查硬件、磁盘、模型与可选组件。基础使用不需要额外安装。可选择通过 WinGet 安装 Edge、FFmpeg、ComfyUI Desktop，或者补齐 H3 视频权重。大文件有空间检查、暂停续传和 SHA-256 校验。[操作说明](continuity/README.md#环境管理中心)
+**1.9 · [记忆星图](continuity/README.md#记忆星图)**：从左侧打开或按 Ctrl+8。查一条原话，沿相连片段回看来源。不同日期的独立经历能加强线索，久未出现的线索会淡出但不会被删除。不同说法会并列待核对，不自动认定哪条正确。
 
-**公开创作**：打开「专号与创作 · 1.7」，可分别开启观看、生成评论、自主选题与制作、公开发布。她从过滤后的字幕和公开经历里找素材，不再从候选句里选评论，也不再等你挑一条 MP4。由本地决定是否行动；文字交给已开启的语言服务，制片另需本机 ComfyUI MiniMax H3 和 FFmpeg。默认关闭，旧权限不自动升级。真实账号仍需单独联调。详见[使用说明](continuity/README.md)。
+![记忆星图 · 使用独立合成档案的桌面实测](continuity/atlas-preview.png)
 
-旧版首次升级：先备份并退出，将新版解压到全新目录。首次运行前，把旧版完整的 local 文件夹复制到新版 Dorothy.exe 旁边（不是 local/local），保留原目录。请使用同一 Windows 账户。以后始终启动最外层 Dorothy.exe。
+**1.8 · [环境管理中心](continuity/README.md#环境管理中心)**：与 1.9 合并发行。可查 Edge、FFmpeg、ComfyUI Desktop 版本，逐项确认升级或修复，选择新装位置、校验 H3 权重，设置本机制片时段和空闲门槛。只聊天无需安装这些工具。
+
+**公开创作**：打开「专号与创作 · 1.9」，可分别开启观看、生成评论、自主选题与制作、公开发布。她从过滤后的字幕和公开经历里找素材，不再从候选句里选评论，也不再等你挑一条 MP4。由本地决定是否行动；文字交给已开启的语言服务，制片另需本机 ComfyUI MiniMax H3 和 FFmpeg。默认关闭，旧权限不自动升级。真实账号仍需单独联调。详见[使用说明](continuity/README.md)。
+
+已有「版本与更新」的版本请优先使用内置更新，正常退出后重新打开。没有内置更新时，先备份并退出，将新版解压到全新目录。首次运行前，把旧版完整的 local 文件夹复制到新版 Dorothy.exe 旁边（不是 local/local），保留原目录。请使用同一 Windows 账户。以后始终启动最外层 Dorothy.exe。
 
 Windows 桌面应用，C# / WPF 界面 + Python / PyTorch 本地引擎。这个项目研究一个问题：**同样的基础模型，如果积累了不同的经历，下次会做出不同选择吗？**
 

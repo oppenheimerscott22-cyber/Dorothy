@@ -4,6 +4,7 @@ import datetime
 from hashlib import sha256
 import os
 from pathlib import Path
+import time
 from subprocess import TimeoutExpired
 from tempfile import TemporaryDirectory
 from threading import Event
@@ -131,6 +132,59 @@ class PolicyTests(TestCase):
                                                   {"queue_running":[],"queue_pending":[]}])):
             with self.assertRaisesRegex(film.Busy,"可用显存"):
                 film.ready(Path.cwd(),{})
+
+
+class PanelLifecycleTests(TestCase):
+    def test_scheduler_restart_opt_in_and_invalid_config(self):
+        import tkinter as tk
+        import env_center as center
+        base=Path(self.enterContext(TemporaryDirectory()))
+        self.enterContext(patch.dict(os.environ,LOCALAPPDATA=str(base)))
+        path=policy.path()
+        path.parent.mkdir()
+        self.enterContext(patch.object(t,"find_models",return_value=None))
+        self.enterContext(patch.object(t,"winget",return_value=Path(__file__)))
+        self.enterContext(patch.object(center,"measure",return_value=({"内存":"ok"},{})))
+        self.enterContext(patch.object(t,"install_package",side_effect=AssertionError))
+        probe=self.enterContext(patch.object(t,"probe",side_effect=lambda s:t.Version(s,"1","2")))
+        def pump(c):
+            deadline=time.monotonic()+6
+            while c.job and time.monotonic()<deadline:
+                c.root.update()
+                time.sleep(.015)
+            self.assertFalse(c.job)
+        for again in (False,True):
+            root=tk.Tk()
+            root.withdraw()
+            c=center.Center(root,base,path.parent/"video-models.txt")
+            try:
+                c.scan()
+                pump(c)
+                m=c.maintenance
+                if not again:
+                    probe.assert_not_called()
+                    m.mode.set("暂停新制片")
+                    m.apply.invoke()
+                    pump(c)
+                    with self.assertRaises(film.Deferred):
+                        film.admission()
+                    m.auto_box.invoke()
+                    self.assertEqual(policy.load(),policy.Policy(auto=True,mode="pause"))
+                else:
+                    self.assertEqual(probe.call_count,3)
+                    self.assertTrue(m.auto.get())
+                    self.assertEqual(m.mode.get(),"暂停新制片")
+                    m.auto_box.invoke()
+                    m.mode.set("资源满足时")
+                    m.fields["start"].set("24:00")
+                    m.apply.invoke()
+                    self.assertEqual(policy.load().mode,"pause")
+                    m.fields["start"].set("00:00")
+                    m.apply.invoke()
+                    pump(c)
+                    self.assertEqual(film.admission(),policy.Policy())
+            finally:
+                c.close()
 
 
 class RepairTests(TestCase):

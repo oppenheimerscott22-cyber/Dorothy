@@ -101,7 +101,7 @@ def assemble(folder):
     require(not (folder/'local').exists(),'private profile')
     print('Assembled',folder,flush=True)
 
-def test(folder,ui):
+def test(folder,ui,*,min_checks=149):
     with tempfile.TemporaryDirectory(prefix='Dorothy-check-') as tmp:
         env={**os.environ,'DOROTHY_PYTHON':str(Path(tmp)/'missing.exe'),
              'PATH':os.environ['SystemRoot']+r'\System32','DOTNET_ROOT':tmp,
@@ -124,7 +124,7 @@ def test(folder,ui):
                     print((path/'ui.error').read_text('utf8')[-1400:])
                 raise
             report=json.loads((path/'ui.json').read_text('utf-8-sig'))
-            require(report['ok'] and report['passed']>=149,'UI test')
+            require(report['ok'] and report['passed']>=min_checks,'UI test')
             print('Desktop checks',report['passed'],flush=True)
         require(not (folder/'local').exists(),'test profile leaked')
 

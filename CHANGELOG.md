@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.9.0](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v1.9.0) · 记忆星图与环境管理中心
+
+- **1.9**：本机按个体、联系人投影已确认的桌面与绑定私信。检索、来源追溯、跨日巩固、可恢复的淡出、冲突并列与更正链。沿用七层感知、动作、回执与学习，不增加预设人格和行为偏好。
+- **1.8 开发阶段**（随本版一起发行）：可选的开窗查版本、单包维护、安装目录选择、H3 深度校验与保留原件的修复、本机制片时段和资源调度。
+- 保留既有经历、备份和账号授权；星图不创建独立语料库，不将新召回的长期原文加入语言服务提示。[使用说明](continuity/README.md) · [验证方法](continuity/ATLAS.md) · [发行说明](packaging/release-1.9.md)。
+
 ## [1.7.0](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v1.7.0) · 环境管理中心
 
 - 桌面内置硬件和运行环境诊断，校验本地模型，检测可选组件、语言服务配置及制片资源。

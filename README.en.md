@@ -1,8 +1,12 @@
 # Dorothy
 
-**[Download Windows x64 portable ZIP · v1.7.0](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v1.7.0/Dorothy-1.7.0-windows-x64.zip)** · [Release notes and SHA-256](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v1.7.0)
+**[Download Windows x64 portable ZIP · v1.9.0](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v1.9.0/Dorothy-1.9.0-windows-x64.zip)** · [Release notes and SHA-256](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v1.9.0)
 
-**New in 1.7** · The Environment Center checks hardware and local components without uploading your profile. Install individual optional tools via WinGet and resume verified H3 downloads. Accounts and API access are configured separately.
+**New in 1.9 · Memory Atlas** (Ctrl+8). Browse source-linked memories per contact. Independent observations on different days can reinforce a cue. Faded entries remain searchable, conflicts are held for review and corrections retain provenance. This is a local projection of confirmed user utterances, not an additional model, persona or source of action labels. [Design and verification](continuity/ATLAS.md)
+
+![Memory Atlas · synthetic profile](continuity/atlas-preview.png)
+
+**Included 1.8 milestone · Environment Center**. Opt in to WinGet version checks, confirm individual upgrades or repairs, request a new installation directory, verify local H3 weights and schedule resource-intensive renders. Accounts, optional API access and large video models remain separate.
 
 **Public creation** · [Public studio](continuity/README.md) replaces reply lists and manual uploads. A local policy may abstain, select a topic or comment based on public observations. The enabled language service writes and checks text; local ComfyUI MiniMax H3 and FFmpeg are optional dependencies for making videos. Publishing needs a separate grant. Earlier grants do not enable these actions. Live platform integrations remain experimental. The panel is in Chinese.
 

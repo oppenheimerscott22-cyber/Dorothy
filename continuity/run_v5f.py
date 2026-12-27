@@ -96,6 +96,10 @@ def test(app):
         rows=person.db.execute("select json_extract(meta,'$.channel'),json_extract(meta,'$.channelProof') from events order by id").fetchall()
         assert [r[0] for r in rows]==["qq","dy"] and all(len(r[1])==64 for r in rows)
         assert len(hub.desktop_rows(root,host.check(),"白鹭"))==2
+        def graph():
+            return person.handle(dict(op="atlas",uid=person.store.uid,peer=host.binding[1]))
+        assert {n["channel"] for n in graph()["items"]}=={"QQ","抖音"}
+        assert graph()["total"]==2
         with person.db:
             person.handle(dict(op="edit",kind="pin",id=1))
         recorded=[]
@@ -130,6 +134,7 @@ def test(app):
         tick("uncertain")
         tick("review")
         assert not person.wait and person.store.turns==2 and qq.call_count==2 and dy.call_count==1
+        assert graph()["total"]==2 and "晚饭" not in str(graph())
         items=host.review_items()
         assert len(items)==1 and items[0][1]=="qq"
         host.disarm()
@@ -157,6 +162,7 @@ def test(app):
         assert emit("qq",13,"我今天去了博物馆看展。")=="暂存"
         assert tick("settled")["state"]["turns"]==4
         assert qq.call_count==3
+        assert graph()["total"]==4 and "晚饭" not in str(graph())
         host.disarm()
         tick("off")
         cloud.assert_not_called()

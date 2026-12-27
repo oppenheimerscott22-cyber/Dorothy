@@ -24,7 +24,7 @@ from maintenance_view import Maintenance,scroll_page
 
 G=tools.GIB
 TITLE="Dorothy  /  环境管理中心"
-HELP="https://github.com/oppenheimerscott22-cyber/Dorothy/blob/v1.7.0/continuity/README.md"
+HELP="https://github.com/oppenheimerscott22-cyber/Dorothy/blob/v1.9.0/continuity/README.md"
 
 
 def processor():
@@ -267,7 +267,7 @@ class Center:
                 self.scan(note or "已完成 · 如未识别，请重启对应程序后重新检测")
             else:
                 self.status.set(note or "检测完成 · 安装前会再次确认")
-        self.root.after(120,self.poll)
+        self.poll_id=self.root.after(120,self.poll)
 
     def action(self,name):
         if self.job:
@@ -336,6 +336,7 @@ class Center:
         if self.job and self.job!="检测":
             self.status.set("请先暂停校验、下载，或等待组件维护完成。")
         else:
+            self.root.after_cancel(self.poll_id)
             self.root.destroy()
 
 
