@@ -1,0 +1,307 @@
+{
+  "experiment": 2002,
+  "desktop_source": "9c0be94e2115e58056fde30f69c56914c2af7592",
+  "kind": "Synthetic return times and display confirmations inside the integrated desktop engine. Not a real user study or a second holdout.",
+  "seed": 519,
+  "points": [
+    96,
+    144,
+    240
+  ],
+  "trajectories": [
+    {
+      "environment": "timing",
+      "snapshots": [
+        {
+          "arm": 0,
+          "turns": 96,
+          "pairs": 50,
+          "days": 10,
+          "changes": 0,
+          "gain": 0.98039
+        },
+        {
+          "arm": 0,
+          "turns": 144,
+          "pairs": 40,
+          "days": 14,
+          "changes": 0,
+          "gain": 0.97561
+        },
+        {
+          "arm": 0,
+          "turns": 240,
+          "pairs": 51,
+          "days": 20,
+          "changes": 0,
+          "gain": 0.98077
+        },
+        {
+          "arm": 1,
+          "turns": 96,
+          "pairs": 50,
+          "days": 11,
+          "changes": 0,
+          "gain": 0.98039
+        },
+        {
+          "arm": 1,
+          "turns": 144,
+          "pairs": 40,
+          "days": 14,
+          "changes": 0,
+          "gain": 0.97561
+        },
+        {
+          "arm": 1,
+          "turns": 240,
+          "pairs": 51,
+          "days": 21,
+          "changes": 0,
+          "gain": 0.98077
+        }
+      ],
+      "probes": 24,
+      "p0": {
+        "mean_absolute_gaps": [
+          0.0745457,
+          0.0140795,
+          0.0990182
+        ],
+        "threshold": 0.005,
+        "eligible": 24,
+        "same_before": 24,
+        "opposite_after": 0
+      },
+      "energy": {
+        "mean_absolute_gaps": [
+          0.0133205,
+          0.011313,
+          0.0100476
+        ],
+        "threshold": 0.005,
+        "eligible": 22,
+        "same_before": 12,
+        "opposite_after": 0
+      },
+      "load": {
+        "mean_absolute_gaps": [
+          0.0134253,
+          0.0149589,
+          0.0094874
+        ],
+        "threshold": 0.005,
+        "eligible": 22,
+        "same_before": 12,
+        "opposite_after": 3
+      },
+      "lag_only": {
+        "mean_absolute_gaps": [
+          0.0745457,
+          0.0140795,
+          0.0990182
+        ],
+        "threshold": 0.005,
+        "eligible": 24,
+        "same_before": 24,
+        "opposite_after": 0
+      }
+    },
+    {
+      "environment": "stable",
+      "snapshots": [
+        {
+          "arm": 0,
+          "turns": 96,
+          "pairs": 50,
+          "days": 9,
+          "changes": 0,
+          "gain": 0.98039
+        },
+        {
+          "arm": 0,
+          "turns": 144,
+          "pairs": 40,
+          "days": 13,
+          "changes": 0,
+          "gain": 0.97561
+        },
+        {
+          "arm": 0,
+          "turns": 240,
+          "pairs": 51,
+          "days": 21,
+          "changes": 0,
+          "gain": 0.98077
+        },
+        {
+          "arm": 1,
+          "turns": 96,
+          "pairs": 50,
+          "days": 9,
+          "changes": 0,
+          "gain": 0.98039
+        },
+        {
+          "arm": 1,
+          "turns": 144,
+          "pairs": 40,
+          "days": 13,
+          "changes": 0,
+          "gain": 0.97561
+        },
+        {
+          "arm": 1,
+          "turns": 240,
+          "pairs": 51,
+          "days": 18,
+          "changes": 0,
+          "gain": 0.98077
+        }
+      ],
+      "probes": 24,
+      "p0": {
+        "mean_absolute_gaps": [
+          0.0741354,
+          0.027708,
+          0.0772521
+        ],
+        "threshold": 0.005,
+        "eligible": 24,
+        "same_before": 24,
+        "opposite_after": 0
+      },
+      "energy": {
+        "mean_absolute_gaps": [
+          0.0056193,
+          0.0068776,
+          0.0085627
+        ],
+        "threshold": 0.005,
+        "eligible": 17,
+        "same_before": 5,
+        "opposite_after": 8
+      },
+      "load": {
+        "mean_absolute_gaps": [
+          0.0091176,
+          0.0029383,
+          0.0029311
+        ],
+        "threshold": 0.005,
+        "eligible": 7,
+        "same_before": 2,
+        "opposite_after": 0
+      },
+      "lag_only": {
+        "mean_absolute_gaps": [
+          0.0741354,
+          0.027708,
+          0.0772521
+        ],
+        "threshold": 0.005,
+        "eligible": 24,
+        "same_before": 24,
+        "opposite_after": 0
+      }
+    },
+    {
+      "environment": "switch",
+      "snapshots": [
+        {
+          "arm": 0,
+          "turns": 96,
+          "pairs": 50,
+          "days": 9,
+          "changes": 0,
+          "gain": 0.98039
+        },
+        {
+          "arm": 0,
+          "turns": 144,
+          "pairs": 40,
+          "days": 13,
+          "changes": 0,
+          "gain": 0.97561
+        },
+        {
+          "arm": 0,
+          "turns": 240,
+          "pairs": 51,
+          "days": 19,
+          "changes": 0,
+          "gain": 0.98077
+        },
+        {
+          "arm": 1,
+          "turns": 96,
+          "pairs": 50,
+          "days": 9,
+          "changes": 0,
+          "gain": 0.98039
+        },
+        {
+          "arm": 1,
+          "turns": 144,
+          "pairs": 40,
+          "days": 13,
+          "changes": 0,
+          "gain": 0.97561
+        },
+        {
+          "arm": 1,
+          "turns": 240,
+          "pairs": 51,
+          "days": 20,
+          "changes": 0,
+          "gain": 0.98077
+        }
+      ],
+      "probes": 24,
+      "p0": {
+        "mean_absolute_gaps": [
+          0.0741354,
+          0.027708,
+          0.0513382
+        ],
+        "threshold": 0.005,
+        "eligible": 24,
+        "same_before": 24,
+        "opposite_after": 0
+      },
+      "energy": {
+        "mean_absolute_gaps": [
+          0.0056193,
+          0.0068776,
+          0.0076162
+        ],
+        "threshold": 0.005,
+        "eligible": 17,
+        "same_before": 5,
+        "opposite_after": 0
+      },
+      "load": {
+        "mean_absolute_gaps": [
+          0.0091176,
+          0.0029383,
+          0.0063367
+        ],
+        "threshold": 0.005,
+        "eligible": 7,
+        "same_before": 2,
+        "opposite_after": 0
+      },
+      "lag_only": {
+        "mean_absolute_gaps": [
+          0.0741354,
+          0.027708,
+          0.0513382
+        ],
+        "threshold": 0.005,
+        "eligible": 24,
+        "same_before": 24,
+        "opposite_after": 0
+      }
+    }
+  ]
+}
