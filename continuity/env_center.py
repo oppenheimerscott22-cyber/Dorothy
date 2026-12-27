@@ -19,6 +19,8 @@ sys.path.insert(0,str(HERE))
 import env_tools as tools
 import film
 import hub
+import render_policy
+from maintenance_view import Maintenance,scroll_page
 
 G=tools.GIB
 TITLE="Dorothy  /  环境管理中心"
@@ -88,7 +90,7 @@ def measure(home,models,app=HERE.parent):
             "显卡":gpu(),
             "本地核心":"运行文件在位 · V4F 权重校验通过" if core else "文件不完整 · 请重新解压，保留 local",
             "语言服务":language(home/"local"),
-            "WinGet":"已找到 · 安装时才联网" if tools.winget().is_file() else "缺失 · 请从 Microsoft Store 安装「应用安装程序」",
+            "WinGet":"已找到 · 安装或查询时联网" if tools.winget().is_file() else "缺失 · 请从 Microsoft Store 安装「应用安装程序」",
             "Edge":"已找到 · 抖音观看需另行扫码" if edge else "未找到 · 仅抖音观看需要",
             "FFmpeg":"已找到 FFmpeg / ffprobe" if ffmpeg else "未找到完整工具组 · 仅制片需要"}
     running=False
@@ -113,13 +115,19 @@ def measure(home,models,app=HERE.parent):
             if not models:
                 status["视频权重"]="服务已识别全部权重和关键节点"
             vram=max((d["vram_free"]/G for d in stats["devices"] if d.get("type")=="cuda"),default=0)
-            low=[f"{name}需 {minimum} GiB" for value,minimum,name in
-                 ((ram,7,"可用内存"),(commit,24,"可提交内存"),(vram,6,"空闲显存"),
-                  (free[local.drive],1.5,"档案盘")) if value<minimum]
+            policy=render_policy.load()
+            low=[f"{name}需 {minimum} GiB" for name,value,minimum in
+                 film.limits(policy,ram,commit,vram,free[local.drive]) if value<minimum]
+            waiting=render_policy.wait_reason(policy)
+            if waiting:
+                low.append(waiting)
+            q=film.api("/queue")
+            if q["queue_pending"] or q["queue_running"]:
+                low.append("渲染队列忙")
             if not ffmpeg:
                 low.append("缺少转码工具")
             status["制片检查"]=" · ".join(low) or "资源达到预检门槛 · 未提交视频任务"
-        except film.Busy as e:
+        except (film.Busy,ValueError) as e:
             status["制片检查"]=str(e)
         except Exception:
             status["制片检查"]="未识别兼容节点，请检查 ComfyUI 版本和模型目录"
@@ -159,17 +167,11 @@ class Center:
         ttk.Label(top,text="环境管理中心",font=("Microsoft YaHei UI",17,"bold")).pack(side="left")
         self.refresh=ttk.Button(top,text="重新检测",command=self.scan)
         self.refresh.pack(side="right")
-        canvas=tk.Canvas(root,bg="#f3f5f0",highlightthickness=0)
-        scroll=ttk.Scrollbar(root,command=canvas.yview)
-        canvas.configure(yscrollcommand=scroll.set)
-        canvas.grid(row=1,column=0,sticky="nsew")
-        scroll.grid(row=1,column=1,sticky="ns")
-        root.bind("<MouseWheel>",lambda e:canvas.yview_scroll(-int(e.delta/120),"units"))
-        main=tk.Frame(canvas,bg="#f3f5f0",padx=18)
+        self.tabs=ttk.Notebook(root)
+        self.tabs.grid(row=1,column=0,columnspan=2,sticky="nsew")
+        main=scroll_page(self.tabs,"本机检测")
         main.columnconfigure(1,weight=1)
-        win=canvas.create_window((0,0),window=main,anchor="nw")
-        main.bind("<Configure>",lambda e:canvas.configure(scrollregion=canvas.bbox("all")))
-        canvas.bind("<Configure>",lambda e:canvas.itemconfigure(win,width=e.width))
+        self.maintenance=Maintenance(self,self.tabs,selection.with_name("maintenance.json") if selection else None)
         self.values={}
         self.buttons={}
         self.labels=[]
@@ -192,7 +194,7 @@ class Center:
                 b.grid(row=row,column=2,padx=(6,0),pady=2)
                 self.buttons[name]=b
         main.bind("<Configure>",lambda e:self.wrap(e.width),add="+")
-        tk.Label(main,text="仅检查本机，不发送聊天或密钥。QQ 需 OneBot，抖音私信需回调网关，账号和发布权限仍需自行授权。",
+        tk.Label(main,text="本页只检查本机，不发送聊天或密钥。QQ 需 OneBot，抖音私信需回调网关，账号和发布权限仍需自行授权。",
                  anchor="w",justify="left",wraplength=560,bg="#f3f5f0",fg="#536762").grid(
                      row=16,columnspan=3,pady=12,sticky="ew")
         bot=ttk.Frame(root,padding=(18,10))
@@ -200,7 +202,7 @@ class Center:
         self.status=tk.StringVar()
         ttk.Label(bot,textvariable=self.status,wraplength=430).pack(side="left",fill="x",expand=True)
         ttk.Button(bot,text="配置说明",command=lambda:os.startfile(HELP)).pack(side="right")
-        self.pause=ttk.Button(bot,text="暂停下载",command=self.cancel.set)
+        self.pause=ttk.Button(bot,text="暂停任务",command=self.cancel.set)
         self.pause.pack(side="right",padx=6)
         self.poll()
 
@@ -218,7 +220,8 @@ class Center:
             if name in tools.PACKAGES:
                 b.configure(text="已检测" if self.installed.get(name) else "一键安装")
         self.refresh.configure(state="disabled" if self.job else "normal")
-        self.pause.configure(state="normal" if self.job=="视频权重" else "disabled")
+        self.pause.configure(state="normal" if self.job in ("视频权重","校验","权重修复") else "disabled")
+        self.maintenance.controls()
 
     def scan(self,note=""):
         self.values["模型目录"].set(str(self.models or "请选择 ComfyUI 的 models 文件夹"))
@@ -230,10 +233,10 @@ class Center:
         self.job=name
         self.cancel.clear()
         self.controls()
-        self.status.set(note or ("正在检测本机…" if name=="检测" else "正在安装 "+name+"，请留意系统确认窗口"))
+        self.status.set(note or ("正在检测本机…" if name=="检测" else "正在处理 "+name+"，请留意系统确认窗口"))
         def work():
             try:
-                self.events.put(("done",task(),note))
+                self.events.put(("done",task(),note if name=="检测" else ""))
             except tools.SetupError as exc:
                 self.events.put(("error",None,str(exc)))
             except Exception:
@@ -252,7 +255,15 @@ class Center:
                 for k,v in data.items():
                     self.values[k].set(v)
             self.controls()
+            if self.maintenance.finish(before,kind=="done",value,note):
+                continue
             if before!="检测":
+                if kind=="done" and before.startswith("修复"):
+                    note="WinGet 修复命令已完成 · 请重启组件并验证功能"
+                if kind=="done" and before.startswith("升级"):
+                    note="组件升级后版本核对通过 · 请重启对应程序"
+                if kind=="done" and before=="权重修复":
+                    note="异常项已校验并修复 · 请刷新 ComfyUI 模型列表"
                 self.scan(note or "已完成 · 如未识别，请重启对应程序后重新检测")
             else:
                 self.status.set(note or "检测完成 · 安装前会再次确认")
@@ -276,6 +287,7 @@ class Center:
                 self.status.set("请选择本机固定磁盘上的 ComfyUI models 文件夹")
                 return
             self.models=target
+            self.maintenance.reset_health()
             if self.selection:
                 try:
                     with self.selection.with_suffix(".tmp").open("x",encoding="utf8") as fp:
@@ -303,17 +315,26 @@ class Center:
                  f"目标：{self.models}\nComfy-Org/MiniMax-H3 与 lightx2v/Minimax-h3-Turbo\n"
                  "仅用于本机制片。请确认已了解模型许可，现有文件不会覆盖。继续吗？")
             if messagebox.askyesno("补齐视频权重",msg,parent=self.root,default="no"):
+                self.maintenance.reset_health()
                 self.start(name,lambda:tools.install_models(self.models,
                     lambda msg:self.events.put(("progress",None,msg)),self.cancel))
         elif name in tools.PACKAGES:
-            msg=(f"通过 WinGet 官方源安装 {tools.PACKAGES[name]}，由安装程序决定位置和大小。\n"
+            base=self.maintenance.dest
+            try:
+                dest=tools.target_folder(name,base)
+            except (OSError,tools.SetupError) as e:
+                self.status.set(str(e))
+                return
+            msg=(f"通过 WinGet 官方源安装 {tools.PACKAGES[name]}。\n"
+                 f"请求位置：{dest or '系统默认'}，实际由安装程序决定。\n"
                  "确认接受源与包的许可条款并继续安装？可能需要 Windows 确认。不会升级已安装的版本。")
             if messagebox.askyesno("确认安装 "+name,msg,parent=self.root,default="no"):
-                self.start(name,lambda:tools.install_package(name))
+                self.maintenance.invalidate(name)
+                self.start(name,lambda:tools.install_package(name,base=base))
 
     def close(self):
         if self.job and self.job!="检测":
-            self.status.set("请先暂停权重下载，或等待系统安装程序完成。")
+            self.status.set("请先暂停校验、下载，或等待组件维护完成。")
         else:
             self.root.destroy()
 
@@ -341,8 +362,19 @@ def main():
             assert center.values["内存"].get()=="ok" and not center.job
             center.buttons["FFmpeg"].invoke()
             package.assert_not_called()
+            with patch.object(tools,"probe",side_effect=lambda s:tools.Version(s,"1.0","2.0")):
+                m=center.maintenance
+                m.check.invoke()
+                while center.job and time.monotonic()<limit:
+                    root.update()
+                    time.sleep(.01)
+                assert not center.job and len(m.versions)==3
+                assert "2.0" in m.rows["FFmpeg"][0].get()
+                m.rows["FFmpeg"][1].invoke()
+                m.rows["FFmpeg"][2].invoke()
+                package.assert_not_called()
             center.close()
-        print("Environment panel: worker, refresh, cancel OK")
+        print("Environment panel: worker, version check, upgrade/repair cancel OK")
         return
     lockdir=Path(os.environ["LOCALAPPDATA"])/"DorothyChannelsPilot"
     lockdir.mkdir(exist_ok=True)

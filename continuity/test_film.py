@@ -24,7 +24,8 @@ class FilmTests(unittest.TestCase):
     def test_render_gate_and_revoke(self):
         empty={"queue_running":[],"queue_pending":[]}
         stats={"devices":[{"vram_free":9*2**30,"type":"cuda"}]}
-        with (patch.object(film,"api",side_effect=[stats,empty,empty,empty]) as api,
+        with (patch.object(film.render_policy,"load",return_value=film.render_policy.Policy()),
+              patch.object(film,"api",side_effect=[stats,empty,empty,empty]) as api,
               patch.object(film,"tools",return_value={}),patch.object(film,"check_models"),
               patch.object(film,"memory",return_value=(10,18))):
             with self.assertRaisesRegex(film.Busy,"可提交内存"):

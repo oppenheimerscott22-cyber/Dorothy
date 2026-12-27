@@ -205,6 +205,10 @@ class CycleTest(unittest.TestCase):
             self.assertEqual({p.text for p in [args[2], *args[3]]}, {FIRST, SECOND})
             tag = pw.history(self.person)[0][0]
             self.assertIn(SECOND, pw.detail(self.person, tag))
+            with patch.object(pw.film,"submit",side_effect=pw.film.Deferred("测试调度")):
+                self.assertEqual(self.cycle(), "idle")
+            self.assertIn(SECOND, pw.detail(self.person, tag))
+            self.writer.assert_called_once()
             self.assertEqual(self.cycle(), "idle")
             submit.assert_called_once()
             self.assertEqual(self.cycle(), "preview")

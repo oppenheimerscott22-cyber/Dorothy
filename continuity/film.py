@@ -13,9 +13,15 @@ import subprocess
 import tempfile
 from urllib.parse import urlencode
 
+import render_policy
+
 
 class Busy(ValueError):
     pass
+
+
+class Deferred(Busy):
+    """The scheduler deliberately held the job *before* any prompt submission."""
 
 
 def require(ok,msg="视频文件或工作流不符合发布条件"):
@@ -31,6 +37,11 @@ def _digest(path):
 def tools():
     # Pin the selected post-processor and its sibling probe on first approval.
     exe=shutil.which("ffmpeg.exe")
+    if not exe and os.environ.get("LOCALAPPDATA"):
+        # A custom install may still have WinGet links before PATH is refreshed.
+        link=Path(os.environ["LOCALAPPDATA"])/"Microsoft/WinGet/Links/ffmpeg.exe"
+        if link.is_file() and link.resolve().with_name("ffprobe.exe").is_file():
+            exe=link
     if not exe and os.environ.get("LOCALAPPDATA"):
         # WinGet may have installed the portable bundle after this desktop started.
         base=Path(os.environ["LOCALAPPDATA"])/"Microsoft/WinGet/Packages"
@@ -103,7 +114,24 @@ def check_models(wf):
         require(kind in api("/object_info/"+kind),"ComfyUI 缺少 "+kind)
 
 
+def admission():
+    try:
+        policy=render_policy.load()
+        reason=render_policy.wait_reason(policy)
+    except (OSError,ValueError) as error:
+        raise Deferred(str(error)) from None
+    if reason:
+        raise Deferred(reason)
+    return policy
+
+
+def limits(policy,ram,commit,gpu,disk):
+    return (("可用物理内存",ram,7),("可提交内存",commit,24),
+            ("可用显存",gpu,policy.vram),("档案盘",disk,policy.disk))
+
+
 def ready(folder,pinned):
+    policy=admission()
     require(pinned==tools(),"FFmpeg 已变化，请重新授权")
     stats=api("/system_stats")
     q=api("/queue")
@@ -111,8 +139,7 @@ def ready(folder,pinned):
     check_models(workflow("check","0"*32,0))
     ram,commit=memory()
     gpu=max((x["vram_free"]/2**30 for x in stats["devices"] if x.get("type")=="cuda"),default=0)
-    for name,value,minimum in (("可用物理内存",ram,7),("可提交内存",commit,24),
-                               ("可用显存",gpu,6),("系统盘",shutil.disk_usage(folder).free/2**30,1.5)):
+    for name,value,minimum in limits(policy,ram,commit,gpu,shutil.disk_usage(folder).free/2**30):
         require(value>=minimum,f"{name} {value:.1f} GiB，至少需要 {minimum} GiB，等待资源")
 
 
@@ -120,6 +147,7 @@ def submit(shot,tag,allowed):
     wf=workflow(shot,tag,secrets.randbits(50))
     q=api("/queue")
     require(not q["queue_running"] and not q["queue_pending"] and allowed())
+    admission()
     result=api("/prompt",{"prompt":wf,"client_id":tag})
     job=result["prompt_id"]
     require(re.fullmatch("[0-9a-fA-F-]{32,36}",job) and not result.get("node_errors"))

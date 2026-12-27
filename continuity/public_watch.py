@@ -249,6 +249,10 @@ def _produce(active,cfg,guard,report):
             job=film.submit(plan["shot"],tag,guard)
             _phase(active,tag,"rendering",job=job)
             report("已交给本机 ComfyUI，正在渲染")
+        except film.Deferred as error:
+            # The admission check ran before /prompt. Never retry ambiguous sends.
+            _phase(active,tag,"planned")
+            report(str(error))
         except Exception:
             _phase(active,tag,"failed")
             report("渲染任务未确认，不重复提交")

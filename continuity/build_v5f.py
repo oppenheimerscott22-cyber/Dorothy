@@ -10,7 +10,8 @@ import shell
 TAG="1.7.0"
 OUTPUT=ROOT/".portable-cache"/"integrated17"/"Dorothy"
 MODULES=("hub","operations","quality","bridge","qq_actions","douyin_source","douyin_actions","desk_sync",
-         "panel","qq_source","dy_inbox","public_choice","public_watch","timeline","studio","film","env_center","env_tools")
+         "panel","qq_source","dy_inbox","public_choice","public_watch","timeline","studio","film","env_center","env_tools",
+         "maintenance_view","render_policy")
 patch=shell.patch
 
 

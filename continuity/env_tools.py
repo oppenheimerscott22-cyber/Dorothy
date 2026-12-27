@@ -4,6 +4,7 @@ import ctypes
 import hashlib
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import time
@@ -58,16 +59,87 @@ def winget():
     return Path(os.environ["LOCALAPPDATA"])/"Microsoft/WindowsApps/winget.exe"
 
 
-def install_package(name, run=subprocess.run):
+@dataclass(frozen=True)
+class Version:
+    name: str
+    current: str=""
+    available: str=""
+    note: str=""
+
+    def label(self):
+        if self.note:
+            return self.note
+        return self.current+("  →  "+self.available if self.available else "  ·  源未列出更新")
+
+
+def manager(name):
     require(name in PACKAGES, "组件不在安装清单中")
     exe=winget()
     require(exe.is_file(), "缺少 WinGet，请在 Microsoft Store 更新「应用安装程序」")
+    return str(exe)
+
+
+def probe(name,run=subprocess.run):
+    """Read only exact WinGet rows. Don't guess from localized headers or status lines."""
+    exe=manager(name)
+    args=[exe,"list","--id",PACKAGES[name],"--exact","--source","winget","--disable-interactivity"]
+    try:
+        r=run(args,stdin=subprocess.DEVNULL,capture_output=True,timeout=30,
+              creationflags=subprocess.CREATE_NO_WINDOW)
+    except (OSError,subprocess.SubprocessError):
+        return Version(name,note="未查到版本 · 连接失败或超时")
+    code=r.returncode&0xffffffff
+    if code==0x8A150014:
+        return Version(name,note="未找到 WinGet 对应安装 · 不接管手动版")
+    if code:
+        return Version(name,note=f"查询失败 · 0x{code:08X}")
+    plain=re.sub(r"\x1b\[[0-9;?]*[a-zA-Z]","",r.stdout.decode("utf8","replace"))
+    rows=[parts for line in plain.splitlines() if PACKAGES[name] in (parts:=line.split())]
+    if len(rows)==1:
+        fields=rows[0][rows[0].index(PACKAGES[name])+1:]
+        if len(fields) in (1,2) and all(re.fullmatch(r"[0-9]+(?:\.[0-9]+){0,7}",v) and len(v)<=48 for v in fields):
+            nums=[tuple(map(int,v.split("."))) for v in fields]
+            if len(nums)==1 or nums[1]>nums[0]:
+                return Version(name,*fields)
+    return Version(name,note="安装记录不唯一或版本不明确 · 请手动核对")
+
+
+def target_folder(name,base):
+    if base is None or name=="Edge":
+        return None
+    require(name in PACKAGES and base.is_absolute() and len(base.drive)==2 and
+            ctypes.windll.kernel32.GetDriveTypeW(base.anchor)==3 and base.is_dir() and base.resolve()==base,
+            "安装位置应为本机固定磁盘上的真实目录")
+    dest=base/"Dorothy Tools"/name
+    require(dest.resolve()==dest and not dest.is_symlink() and not dest.is_junction() and not dest.exists(),
+            "安装目录已存在或指向别处，请另选目录，不覆盖")
+    require(shutil.disk_usage(base).free>=RESERVE,"目标磁盘至少预留 2 GiB")
+    return dest
+
+
+def install_package(name,run=subprocess.run,*,base=None,operation="install",expected=None):
+    exe=manager(name)
+    require(operation in ("install","upgrade","repair"),"未知的维护操作")
     require(shutil.disk_usage(os.environ["SystemRoot"]).free >= RESERVE, "系统盘请至少预留 2 GiB 后再试")
-    args=[str(exe),"install","--id",PACKAGES[name],"--exact","--source","winget",
-          "--no-upgrade","--disable-interactivity","--accept-source-agreements","--accept-package-agreements"]
+    args=[exe,operation,"--id",PACKAGES[name],"--exact","--source","winget",
+          "--disable-interactivity","--accept-source-agreements","--accept-package-agreements"]
+    if operation=="install":
+        args.append("--no-upgrade")
+        dest=target_folder(name,base)
+        if dest:
+            args.extend(["--location",str(dest)])
+    else:
+        current=probe(name,run)
+        require(current.current and current==expected,"安装记录已变化，请重新检查版本")
+        version=current.available if operation=="upgrade" else current.current
+        require(version,"源没有明确的更新版本")
+        args.extend(["--version",version])
     result=run(args, stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
                creationflags=subprocess.CREATE_NO_WINDOW)
-    require(result.returncode==0, f"WinGet 未完成（0x{result.returncode & 0xffffffff:08X}），请检查网络、磁盘和系统授权后复查")
+    hint="此版本可能不支持原位修复，未改用卸载重装" if operation=="repair" else "请检查网络、磁盘和系统授权后复查"
+    require(result.returncode==0, f"WinGet 未完成（0x{result.returncode & 0xffffffff:08X}），"+hint)
+    if operation=="upgrade":
+        require(probe(name,run).current==version,"系统已返回，请重启组件后重新核对版本")
 
 
 def find_models():
@@ -128,10 +200,65 @@ def fetch(req):
     return build_opener(Redirect()).open(req,timeout=35)
 
 
-def download(root,item,report,cancel,opener=fetch):
-    """Stream into an exclusive partial, never execute it or replace a user's file."""
+def stamp(path):
+    if not path.exists():
+        return None
+    st=path.stat()
+    return (st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns)
+
+
+def verify(path,item,report,cancel):
+    h=hashlib.sha256()
+    total=0
+    tick=0
+    with path.open("rb") as f:
+        while chunk:=f.read(4*1024*1024):
+            require(not cancel.is_set(),"校验已停止")
+            total+=len(chunk)
+            h.update(chunk)
+            if time.monotonic()>=tick:
+                report(f"SHA-256 · {item.folder}  {total/item.size:.1%}")
+                tick=time.monotonic()+.4
+    return total==item.size and h.hexdigest()==item.digest
+
+
+def audit_models(root,report,cancel):
+    """Return only missing/bad inputs; no writes. File identity binds the repair prompt."""
+    issues={}
+    for item in WEIGHTS:
+        require(not cancel.is_set(),"校验已停止")
+        dst,_=locations(root,item)
+        before=stamp(dst)
+        if not before or before[2]!=item.size or not verify(dst,item,report,cancel):
+            issues[item]=before
+        require(before==stamp(dst),"校验期间文件有变化，请重新检查")
+    require(not cancel.is_set(),"校验已停止")
+    return issues
+
+
+def repair_size(root,issues):
+    needed=0
+    for item,expected in issues.items():
+        require(item in WEIGHTS,"文件不在制片清单")
+        dst,tmp=locations(root,item)
+        require(stamp(dst)==expected,"文件已发生变化，请重新深度校验")
+        done=tmp.stat().st_size if tmp.exists() else 0
+        require(done<=item.size,"临时文件长度异常，请核对 "+tmp.name)
+        needed+=item.size-done
+    return needed
+
+
+def repair_models(root,issues,report,cancel,opener=fetch):
+    needed=repair_size(root,issues)
+    require(shutil.disk_usage(root).free>=needed+RESERVE,"模型盘空间不足，不会删除旧文件")
+    for item,expected in issues.items():
+        download(root,item,report,cancel,opener,expected=expected)
+
+
+def download(root,item,report,cancel,opener=fetch,*,expected=None):
+    """Default is create-only; confirmed repair retains the original on the same volume."""
     dst,tmp=locations(root,item)
-    require(not dst.exists(),"目标文件已存在，请重新检查")
+    require(stamp(dst)==expected,"目标文件已变化，请重新检查")
     dst.parent.mkdir(exist_ok=True)
     locations(root,item)
     start=tmp.stat().st_size if tmp.exists() else 0
@@ -172,19 +299,34 @@ def download(root,item,report,cancel,opener=fetch):
     report("校验 SHA-256 · "+item.folder)
     check()
     checked(root,tmp)
-    with tmp.open("rb") as f:
-        h=hashlib.sha256()
-        while chunk:=f.read(4*1024*1024):
-            check()
-            h.update(chunk)
-    if h.hexdigest()!=item.digest:
+    initial=stamp(tmp)
+    ok=verify(tmp,item,report,cancel)
+    require(initial==stamp(tmp),"校验期间临时文件有变化，请重新检查")
+    if not ok:
         # Preserve the rejected partial for inspection; a retry starts clean.
         tmp.rename(tmp.with_suffix(f".bad-{time.time_ns()}"))
         raise SetupError("校验失败，已隔离临时文件；核对磁盘后重新下载")
     check()
     locations(root,item)
-    require(not dst.exists(),"发现同名文件，已停止")
-    tmp.rename(dst)  # Windows rename never replaces an existing destination.
+    require(stamp(dst)==expected,"目标文件已变化，保留已下载的文件")
+    if expected is None:
+        tmp.rename(dst)  # Windows rename never replaces an existing destination.
+        return
+    # A hard link retains the original without moving the live path or copying 20 GiB.
+    # On filesystems without this guarantee leave both original and verified partial alone.
+    backup=checked(root,dst.with_suffix(f".dorothy-backup-{time.time_ns()}"))
+    try:
+        os.link(dst,backup)
+    except OSError:
+        raise SetupError("无法原位保留旧文件，请手动备份；已保留校验后的临时文件") from None
+    try:
+        require(stamp(backup)==expected==stamp(dst) and stamp(tmp)==initial,"文件已变化，请重新核对")
+        check()
+        tmp.replace(dst)
+    except Exception:
+        if os.path.samefile(dst,backup):
+            backup.unlink()
+        raise
 
 
 def install_models(root,report,cancel):
