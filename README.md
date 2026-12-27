@@ -4,9 +4,9 @@
 
 **从经历中学习的本地桌面伙伴 · A local-first desktop companion that learns from experience**
 
-### [下载 Windows x64 免安装版 · v1.5.0](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v1.5.0/Dorothy-1.5.0-windows-x64.zip)
+### [下载 Windows x64 免安装版 · v1.6.0](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v1.6.0/Dorothy-1.6.0-windows-x64.zip)
 
-[发布说明与 SHA-256](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v1.5.0) · [专号值守与记忆](continuity/README.md) · [便携版构建与验收](packaging/README.md)
+[发布说明与 SHA-256](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v1.6.0) · [专号值守与记忆](continuity/README.md) · [便携版构建与验收](packaging/README.md)
 
 ![Windows](https://img.shields.io/badge/Windows-x64-0078D4)
 ![Python](https://img.shields.io/badge/Python-3.14-3776AB)
@@ -23,7 +23,7 @@
 
 便携版默认每天向 GitHub 检查一次正式版，后台下载并核对 SHA-256，正常退出、下次启动时备份并试读档案，成功后切换。点击「版本 · 更新」可关闭自动检查。更新请求不发送聊天或记忆。
 
-**1.5 新增**：在左侧「专号与自主值守」配置 QQ 好友私信、抖音私信与观看。评论、点赞、关注、发布原创作品分别授权、默认关闭。冷启动先本地预演；已授权也可以不行动。公开内容和个人聊天分开，授权平台和真实账号仍须另行联调。详见[使用说明](continuity/README.md)。
+**1.6 新增**：打开「专号与创作 · 1.6」，可分别开启观看、生成评论、自主选题与制作、公开发布。她从过滤后的字幕和公开经历里找素材，不再从候选句里选评论，也不再等你挑一条 MP4。由本地决定是否行动；文字交给已开启的语言服务，制片另需本机 ComfyUI MiniMax H3 和 FFmpeg。默认关闭，旧权限不自动升级。真实账号仍需单独联调。详见[使用说明](continuity/README.md)。
 
 旧版首次升级：先备份并退出，将新版解压到全新目录。首次运行前，把旧版完整的 local 文件夹复制到新版 Dorothy.exe 旁边（不是 local/local），保留原目录。请使用同一 Windows 账户。以后始终启动最外层 Dorothy.exe。
 

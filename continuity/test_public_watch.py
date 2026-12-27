@@ -32,14 +32,18 @@ class CycleTest(unittest.TestCase):
         self.state = hub.State("a"*32, 1, "测试", "甲", 0, False, .9)
         self.read = s.enter_context(patch.object(hub, "state", return_value=self.state))
         self.ledger = hub.Ledger(self.root/"cache", b"L"*32, lambda: self.now)
-        self.source = self.root/"test.mp4"
-        self.source.write_bytes(b"\0\0\0 ftypTEST")
         self.cfg = dict(root=str(self.root), uid=self.state.uid, contact=1,
                         douyin="test_account", dy_peer="test_peer", dy_reply=True,
-                        lease="8"*32, consent="V5F", public_consent="V5F.1",
+                        lease="8"*32, consent="V5F", public_consent="V5G.1",
                         watch=True, public_actions=["like"])
         self.person = hub.Hub(self.root, self.ledger, self.cfg)
         self.person.pulse()
+        self.tag = "c"*32
+        self.source = pw._draft_dir(self.person)/(self.tag+".mp4")
+        self.source.parent.mkdir(parents=True)
+        self.source.write_bytes(b"\0\0\0 ftypTEST")
+        self.stamp = s.enter_context(patch.object(pw.studio, "service", return_value="test"))
+        self.writer = s.enter_context(patch.object(pw.studio, "write", return_value={"text": COMMENT}))
         self.report = []
         self.text = FIRST
         self.vid = VID
@@ -76,11 +80,20 @@ class CycleTest(unittest.TestCase):
 
     def configure(self, action):
         self.cfg["public_actions"] = [action]
-        if action == "publish":
-            self.cfg.update(work=pw.approve(self.source, COMMENT), pub_owner="sample-owner",
+        if action in ("comment", "publish", "create"):
+            self.cfg.update(studio_service="test")
+        if action in ("publish", "create"):
+            self.cfg.update(public_actions=["create", "publish"], video_tools={}, pub_owner="sample-owner",
                             pub_expiry=self.now+86400, pub_token="synthetic-publish", watch=False)
-        elif action == "comment":
-            self.cfg["comment_lines"] = pw.comments("窗台上的花开了。\n" + COMMENT)
+        if action == "publish":
+            scope = self.person.scopes["dy"]
+            with pw._db(self.person) as db:
+                db.execute("insert into creations values(?,?,?,?,?,?,?)",
+                           (self.tag, scope, self.person.lease, self.now, "ready", None, pw.film._digest(self.source)))
+                db.execute("insert into public_log values(?,?,?,?,?,?,?,?,?,null,null)",
+                           (self.tag, scope, self.now, json.dumps(pw._sketch(self.person, FIRST)),
+                            "create", "synthetic", "topic", None, "preview"))
+                pw._save_text(db, scope, self.tag, self.now, {"title": COMMENT, "shot": FIRST})
         self.seal()
         self.person = hub.Hub(self.root, self.ledger, self.cfg)
 
@@ -100,7 +113,7 @@ class CycleTest(unittest.TestCase):
         self.assertEqual(self.cycle(), "preview")
         self.click.assert_not_called()
         self.post.assert_not_called()
-        (rid, label), = pw.history(self.person)
+        rid, label = pw.history(self.person)[0]
         self.assertIn("本地预演", label)
         self.assertNotIn(COMMENT, label)
         self.assertNotIn(FIRST, label)
@@ -134,25 +147,93 @@ class CycleTest(unittest.TestCase):
         self.assertEqual(self.cycle(), "ack")
         self.assertEqual(self.click.call_args.args[2:5], ("follow", str(self.vid), ""))
 
-    def test_only_approved_comment(self):
+    def test_comment_uses_current_observation_and_public_memory(self):
+        self.writer.side_effect = [{"text": "丰水期的滩地还看得见吗？"}, {"text": COMMENT}, {"text": COMMENT}]
         self.preview("comment")
         self.private()
         self.assertEqual(self.cycle(), "ack")
         self.assertEqual(self.click.call_args.args[2:5], ("comment", str(self.vid), COMMENT))
         self.assertNotEqual(COMMENT, self.text)
         self.assertNotIn(PRIVATE, str(pw.history(self.person)))
+        args = self.writer.call_args.args
+        self.assertEqual(args[2].text, SECOND)
+        self.assertIn(FIRST, [p.text for p in args[3]])
+        self.assertNotIn(PRIVATE, str(args[2:4]))
         self.advance(THIRD)
-        self.assertEqual(self.cycle(), "idle")
+        self.assertEqual(self.cycle(), "held")  # generated duplicate
         self.click.assert_called_once()
 
-    def test_no_comment_from_caption_or_unrelated_lines(self):
+    def test_no_fallback_to_legacy_comments(self):
         self.configure("comment")
-        self.text = "沿海的盐田被海水淹没，远处的几只渔船慢慢回到港口。"
-        self.assertEqual(self.cycle(), "idle")
-        self.assertEqual(pw.history(self.person), [])
-        self.advance()
-        self.cfg["comment_lines"] = [SECOND]
+        self.seal(public_consent="V5F.1", comment_lines=[COMMENT])
         self.assertEqual(self.cycle(), "paused")
+        self.writer.assert_not_called()
+        self.seal()
+        self.writer.side_effect = pw.studio.Unavailable()
+        self.assertEqual(self.cycle(), "held")
+        self.click.assert_not_called()
+
+    def test_promotional_title_cannot_launder_clean_subtitles(self):
+        self.configure("comment")
+        caption = "我和朋友在车站讨论了独立电影是如何设计广告的。"
+        self.assertIn(self.person.observed(str(self.vid), "打开橱窗下单一束鲜花", caption), ("拦截", "隔离"))
+        self.assertEqual(pw._sources(self.person), [])
+        self.writer.assert_not_called()
+
+    def test_create_to_publish_without_manual_source(self):
+        self.configure("create")
+        self.private()
+        self.post.reset_mock()
+        self.person.observed(str(VID), "", FIRST)
+        self.assertEqual(self.cycle(), "idle")
+        self.writer.assert_not_called()
+        self.person.observed(str(VID+1), "", SECOND)
+        self.writer.return_value = {"title": COMMENT, "shot": SECOND}
+        def finish(raw, folder, tag, pins, allowed):
+            self.assertTrue(allowed())
+            target = folder/(tag+".mp4")
+            target.write_bytes(raw)
+            return target, pw.film._digest(target)
+        with (patch.object(pw.film, "ready"),
+              patch.object(pw.film, "submit", return_value="a"*32) as submit,
+              patch.object(pw.film, "output", return_value=self.source.read_bytes()),
+              patch.object(pw.film, "finish", side_effect=finish)):
+            self.assertEqual(self.cycle(), "idle")
+            self.writer.assert_called_once()
+            args = self.writer.call_args.args
+            self.assertEqual(args[4], "create")
+            self.assertEqual({p.text for p in [args[2], *args[3]]}, {FIRST, SECOND})
+            tag = pw.history(self.person)[0][0]
+            self.assertIn(SECOND, pw.detail(self.person, tag))
+            self.assertEqual(self.cycle(), "idle")
+            submit.assert_called_once()
+            self.assertEqual(self.cycle(), "preview")
+            self.assertNotEqual(pw.preview_file(self.person, tag), self.source)
+            self.post.assert_not_called()
+            self.advance()
+            self.assertEqual(self.cycle(), "ack")
+            self.assertEqual(self.cycle(), "idle")
+            self.assertEqual(self.post.call_count, 3)
+            submit.assert_called_once()
+
+    def test_rejected_plan_is_never_submitted(self):
+        self.configure("create")
+        self.person.observed(str(VID), "", FIRST)
+        self.person.observed(str(VID+1), "", SECOND)
+        self.writer.return_value = {"title": COMMENT, "shot": SECOND}
+        self.cycle()
+        tag = pw.history(self.person)[0][0]
+        self.assertTrue(pw.feedback(self.person, tag, -1))
+        with patch.object(pw.film, "ready") as ready:
+            self.cycle()
+            ready.assert_not_called()
+        self.post.assert_not_called()
+
+    def test_skip_does_not_invoke_generator(self):
+        self.configure("comment")
+        self.draw.choices.side_effect = lambda options, **kw: ["skip"]
+        self.assertEqual(self.cycle(), "skip")
+        self.writer.assert_not_called()
         self.click.assert_not_called()
 
     def test_publish_without_browser(self):
@@ -161,10 +242,38 @@ class CycleTest(unittest.TestCase):
         self.browser.assert_not_called()
         self.assertEqual([c.args[0] for c in self.post.call_args_list], [ops._USER, ops._UPLOAD, ops._CREATE])
         self.assertEqual(json.loads(self.post.call_args.args[-1]),
-                         {"video_id":"mock-upload", "text":COMMENT, "private_status":0})
+                         {"video_id":"mock-upload", "text":"【AI生成】"+COMMENT, "private_status":0})
         self.advance()
         self.assertEqual(self.cycle(), "idle")
         self.assertEqual(self.post.call_count, 3)
+
+    def test_clearing_public_context_cancels_unpublished_work(self):
+        self.configure("publish")
+        self.person.observed(str(VID), "", FIRST)
+        self.ledger.forget(self.person.scopes.values())
+        self.assertEqual(pw._sources(self.person), [])
+        self.assertNotIn(COMMENT, pw.detail(self.person, self.tag))
+        self.assertEqual(self.cycle(), "idle")
+        self.post.assert_not_called()
+
+    def test_language_service_switched_mid_upload(self):
+        self.preview("publish")
+        def switch(path, *args):
+            if path == ops._UPLOAD:
+                self.stamp.return_value = "different-service"
+            return self.response(path, *args)
+        self.post.side_effect = switch
+        self.assertEqual(self.cycle(), "held")
+        self.assertEqual([c.args[0] for c in self.post.call_args_list], [ops._USER, ops._UPLOAD])
+
+    def test_no_publish_from_previous_lease(self):
+        self.configure("publish")
+        self.cfg["lease"] = "9"*32
+        self.seal()
+        self.person = hub.Hub(self.root, self.ledger, self.cfg)
+        self.person.pulse()
+        self.assertEqual(self.cycle(), "idle")
+        self.post.assert_not_called()
 
     def test_skip_never_calls_transport(self):
         self.draw.choices.side_effect = lambda options, **kw: ["skip"]
@@ -202,7 +311,7 @@ class CycleTest(unittest.TestCase):
         self.cfg["pub_expiry"] = self.now - 20
         self.seal()
         self.assertEqual(self.cycle(), "idle")
-        self.assertEqual(pw.history(self.person), [])
+        self.assertEqual(len(pw.history(self.person)), 1)
         self.browser.assert_not_called()
         self.post.assert_not_called()
 
@@ -262,17 +371,17 @@ class CycleTest(unittest.TestCase):
         self.preview("publish")
         self.source.write_bytes(b"\0\0\0 ftypEDIT")
         self.assertEqual(self.cycle(), "idle")
-        self.assertIn("作品已变更", self.report[-1])
+        self.assertIn("成片已变更", self.report[-1])
         self.post.assert_not_called()
 
     def test_missing_source_does_not_stop_watching(self):
         self.configure("publish")
-        self.cfg.update(public_actions=["like", "publish"], watch=True)
+        self.cfg.update(public_actions=["like", "create", "publish"], watch=True)
         self.seal()
         self.person = hub.Hub(self.root, self.ledger, self.cfg)
         self.source.unlink()
         self.assertEqual(self.cycle(), "preview")
-        self.assertTrue(any("作品已变更" in item for item in self.report))
+        self.assertTrue(any("成片已变更" in item for item in self.report))
         self.browser.assert_called_once()
         self.post.assert_not_called()
 
@@ -286,7 +395,7 @@ class CycleTest(unittest.TestCase):
         self.assertIn(FIRST, text)
         self.assertNotIn(PRIVATE, text)
         self.now += 4*hub.DAY
-        self.seal(comment_lines=[])
+        self.ledger.prune()
         expired = pw.detail(self.person, rid)
         self.assertNotIn(COMMENT, expired)
         self.assertNotIn(FIRST, expired)

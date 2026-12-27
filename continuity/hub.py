@@ -178,6 +178,8 @@ class Ledger:
         now = int(self.now())
         with self.transaction() as db:
             db.execute("delete from observation where expires<=?", (now,))
+            if db.execute("select 1 from sqlite_master where type='table' and name='creative_text'").fetchone():
+                db.execute("delete from creative_text where expires<=?", (now,))
             db.execute("delete from receipt where ts<=?", (now - 30 * DAY,))
             db.execute("delete from counter where day<?", (now // DAY - 30,))
             db.execute("delete from budget where ts<=?", (now - DAY,))
@@ -278,10 +280,16 @@ class Ledger:
             return sorted(observations, reverse=True), stats
 
     def forget(self, scopes):
+        scopes = tuple(scopes)
         with self.transaction() as db:
             db.executemany("""delete from delivery where status='ready' and id in
                               (select id from observation where scope=?)""",[(s,) for s in scopes])
             db.executemany("delete from observation where scope=?", [(s,) for s in scopes])
+            if db.execute("select 1 from sqlite_master where type='table' and name='creative_text'").fetchone():
+                db.executemany("delete from creative_text where scope=?", [(s,) for s in scopes])
+                db.executemany("""update creations set phase='expired'
+                                  where scope=? and phase in ('planned','writing','sending','rendering')""",
+                               [(s,) for s in scopes])
 
 
 class Hub:

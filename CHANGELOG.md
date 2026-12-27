@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.6.0](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v1.6.0) · 公开创作与自主选题
+
+- 移除评论原句库、手选 MP4 和手填标题；按当前字幕及相关公开观察生成评论，查重并二次核对。
+- 本地从不同观察中选择素材，可不创作、不发布；单独授权生成分镜、本机 H3 制片和授权账号发布。旧公开授权不自动继承。
+- 七层、数值模型、聊天存储保持兼容。测试使用合成场景、模拟平台；[部署条件](continuity/README.md) · [发布说明](packaging/release-1.6.md)。
+
 ## [1.5.0](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v1.5.0) · 多渠道陪伴与专号值守
 
 - 便携版内置值守面板与运行环境，不再绑定开发机路径。保留七层拟脑结构与原数值模型。

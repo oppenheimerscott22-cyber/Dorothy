@@ -12,7 +12,7 @@ import tempfile
 import threading
 import time
 import tkinter as tk
-from tkinter import filedialog, messagebox, ttk
+from tkinter import messagebox, ttk
 from tkinter.scrolledtext import ScrolledText
 
 HERE = Path(__file__).resolve().parent
@@ -22,6 +22,8 @@ import qq_source
 import douyin_source
 import dy_inbox
 import public_watch
+import film
+import studio
 
 
 class SetupError(ValueError):
@@ -31,7 +33,7 @@ class SetupError(ValueError):
 CLOCK = "%Y-%m-%d %H:%M"
 PORTS = {"port": "18475", "dy_port": "18476", "qq_api": "3000"}
 MASKED = {"secret", "dy_secret", "qq_token", "dy_token", "pub_token"}
-PUBLIC = {"like": "点赞", "follow": "关注", "comment": "评论", "publish": "发布原创作品"}
+PUBLIC = {"like": "点赞", "follow": "关注", "comment": "评论", "publish": "公开发布", "create": "自主选题与制作"}
 
 
 def save(path, data):
@@ -67,13 +69,12 @@ class Panel:
         self.dm, self.qq_reply, self.dy_reply = tk.BooleanVar(), tk.BooleanVar(), tk.BooleanVar()
         self.resume = tk.BooleanVar()
         self.public = {action: tk.BooleanVar() for action in PUBLIC}
-        self.original = tk.BooleanVar()
         self.actions = []
         self.public_status = tk.StringVar()
         self.fields = {k: tk.StringVar() for k in (
             "qq", "peer", "port", "secret", "qq_api", "qq_token", "douyin",
             "dy_peer", "dy_owner", "dy_client", "dy_secret", "dy_port", "dy_token", "dy_expiry",
-            "pub_owner", "pub_token", "pub_expiry", "path", "caption")}
+            "pub_owner", "pub_token", "pub_expiry")}
         self.status = tk.StringVar(value="未开启 · 先核对个体与联系人")
         self.summary, self.qstate, self.dstate = tk.StringVar(), tk.StringVar(), tk.StringVar()
         self.mstate, self.activity = tk.StringVar(), tk.StringVar()
@@ -93,10 +94,9 @@ class Panel:
                 self.dm.set(bool(self.saved.get("dy_peer")))
                 self.qq_reply.set(self.saved.get("qq_reply") is True)
                 self.dy_reply.set(self.saved.get("dy_reply") is True)
-                if self.saved.get("public_consent") == "V5F.1":
+                if self.saved.get("public_consent") == "V5G.1":
                     for action, flag in self.public.items():
                         flag.set(action in self.saved.get("public_actions", []))
-                    self.original.set(self.public["publish"].get())
                 self.start(resuming=True)
                 if self.live and not self.degraded:
                     root.iconify()
@@ -105,7 +105,7 @@ class Panel:
 
     def build(self):
         r = self.root
-        r.title("Dorothy  /  多渠道值守 · V5F")
+        r.title("Dorothy  /  多渠道创作 · 1.6")
         r.protocol("WM_DELETE_WINDOW", self.close)
         r.columnconfigure(0, weight=1)
         r.rowconfigure(0, weight=1)
@@ -118,7 +118,7 @@ class Panel:
         tabs = ttk.Notebook(pane)
         tabs.grid(sticky="nsew")
         qq, dy, public, review, past = (ttk.Frame(tabs, padding=10) for _ in range(5))
-        for frame, name in ((qq, " QQ 好友 "), (dy, " 抖音私信与观看 "), (public, " 公开动作 "),
+        for frame, name in ((qq, " QQ 好友 "), (dy, " 抖音私信与观看 "), (public, " 公开创作 "),
                             (review, " 查阅与暂存 "), (past, " 公开记录与反馈 ")):
             tabs.add(frame, text=name)
         self.forms = (qq, dy, public)
@@ -166,27 +166,21 @@ class Panel:
         field(dy, 7, 2, "dy_expiry", "本地到期时间")
         hint(dy, 8, "格式：年-月-日 时:分（24 小时制）。公网 HTTPS 回调需自行转发至本机。")
         for index, (action, flag) in enumerate(self.public.items()):
-            ttk.Checkbutton(public, text=PUBLIC[action], variable=flag).grid(row=0, column=index, sticky="w")
-        hint(public, 1, "点赞、关注、评论须启用观看。发布需独立用户 OAuth（user_info + video.create.bind），发布前复核 OpenID。")
-        ttk.Button(public, text="导入评论 TXT", command=self.load_lines).grid(row=2, column=0, sticky="w")
-        self.lines = tk.Text(public, wrap="word", width=51, height=3, padx=4, pady=3)
-        self.lines.grid(row=2, column=1, columnspan=3, sticky="ew")
-        hint(public, 3, "仅输入本人允许公开的原句，UTF-8 一行一句。确认后仅从这份快照选择，不跟随文件改动。")
+            if action == "create":
+                toggle(public, 1, flag, PUBLIC[action] + "   ·   仅制作可不勾选公开发布")
+            else:
+                ttk.Checkbutton(public, text=PUBLIC[action], variable=flag).grid(row=0, column=index, sticky="w")
+        hint(public, 2, "互动需启用观看。评论与分镜只把过滤后的公开视频文案、字幕和相关公开经历交给桌面已开启的语言服务。")
+        hint(public, 3, "制作需至少两条有效公开观察、本机 ComfyUI（MiniMax H3）和 FFmpeg / ffprobe。发布须同时开启制作。")
         field(public, 4, 0, "douyin", "她的抖音号")
         field(public, 4, 2, "pub_owner", "发布 open_id")
         field(public, 5, 0, "pub_token", "发布令牌")
         field(public, 5, 2, "pub_expiry", "本地到期时间")
-        ttk.Button(public, text="选择原创 MP4", command=self.choose_work).grid(row=6, column=0, sticky="w")
-        ttk.Entry(public, textvariable=self.fields["path"], width=40).grid(
-            row=6, column=1, columnspan=3, sticky="ew", pady=2)
-        ttk.Label(public, text="作品标题").grid(row=7, column=0, sticky="w")
-        ttk.Entry(public, textvariable=self.fields["caption"], width=40).grid(
-            row=7, column=1, columnspan=3, sticky="ew", pady=2)
-        toggle(public, 8, self.original, "此作品为本人原创，持有全部公开权利，并允许通过上述专号公开发布")
-        hint(public, 9, "仅一条 MP4（≤ 50 MB）。授权时间格式：年-月-日 时:分。更换作品后必须重新确认。")
+        hint(public, 6, "仅发布需要以上 OAuth（user_info + video.create.bind）；到期格式：年-月-日 时:分。")
+        hint(public, 7, "成片无声，含 AI 标识。可在反馈页预览；开启发布后可自动公开，不逐条询问。")
         past.columnconfigure(0, weight=1)
         past.rowconfigure(1, weight=1)
-        hint(past, 0, "没有相关经历先做本地预演。选中记录可查看相关字幕及候选句或标题。"
+        hint(past, 0, "没有相关经历先做本地预演。选中记录可查看字幕、生成的评论或分镜。"
              "预演也可反馈；不把热度、操作成功当成喜欢。每条仅可反馈一次，不向平台发送消息。")
         self.action_list = tk.Listbox(past, width=60, height=7, exportselection=False)
         self.action_list.grid(row=1, column=0, sticky="nsew")
@@ -196,7 +190,7 @@ class Panel:
         bar = ttk.Frame(past)
         bar.grid(row=2, column=0, sticky="w", pady=6)
         for text, cmd in (("刷新记录", self.load_actions), ("查看依据", self.action_detail),
-                          ("合适", lambda: self.feedback(1)),
+                          ("打开成片", self.open_film), ("合适", lambda: self.feedback(1)),
                           ("不合适", lambda: self.feedback(-1)), ("核对公开回执", self.review_public)):
             ttk.Button(bar, text=text, command=cmd).pack(side="left", padx=(0, 8))
         review.columnconfigure(0, weight=1)
@@ -224,7 +218,7 @@ class Panel:
         self.reopen = ttk.Checkbutton(pane, text="下一次启动 Dorothy 时恢复本次绑定、私信与已核准的公开动作",
                                       variable=self.resume, command=self.resume_changed)
         self.reopen.grid(sticky="w", pady=(3, 0))
-        ttk.Label(pane, text="V5F 私信只在本地表达。最小化继续值守，关闭退出，停止撤销恢复许可。",
+        ttk.Label(pane, text="私信只在本地表达。最小化继续值守，关闭退出，停止撤销恢复许可。",
                   foreground="#496661").grid(sticky="w", pady=(4, 0))
 
     def show(self, text):
@@ -254,39 +248,12 @@ class Panel:
                         and (self.folder / "v5f.resume").is_file())
         for k, var in self.fields.items():
             value = data.get(k, PORTS.get(k, ""))
-            if k in ("path", "caption"):
-                value = data.get("work", {}).get(k, "")
             if k in ("dy_expiry", "pub_expiry") and value:
                 value = datetime.fromtimestamp(value).strftime(CLOCK)
             var.set(str(value))
-        self.set_lines(data.get("comment_lines", []))
         for switch in (self.qq, self.dy, self.dm, self.qq_reply, self.dy_reply,
-                       *self.public.values(), self.original):
+                       *self.public.values()):
             switch.set(False)
-
-    def set_lines(self, lines):
-        self.lines.configure(state="normal")
-        self.lines.delete("1.0", "end")
-        self.lines.insert("1.0", "\n".join(lines))
-
-    def load_lines(self):
-        binding = self.current.binding if self.current else None
-        path = filedialog.askopenfilename(parent=self.root, filetypes=[("UTF-8 文本", "*.txt")])
-        if path:
-            try:
-                selected = public_watch.comments(Path(path))
-                hub.require(self.ready().binding == binding and not self.live)
-                self.set_lines(selected)
-                self.status.set("已导入候选原句，请逐条检查")
-            except Exception:
-                self.status.set("请检查 UTF-8 评论文件及内容")
-
-    def choose_work(self):
-        binding = self.current.binding if self.current else None
-        path = filedialog.askopenfilename(parent=self.root, filetypes=[("原创视频", "*.mp4")])
-        if path and not self.live and self.current and self.current.binding == binding:
-            self.fields["path"].set(path)
-            self.original.set(False)
 
     def resume_changed(self):
         # Enabling is applied only after a new start and permission confirmation.
@@ -310,10 +277,7 @@ class Panel:
         busy = self.live is not None or self.worker is not None
         for form in self.forms:
             for widget in form.winfo_children():
-                if widget is self.lines:
-                    widget.configure(state="disabled" if busy else "normal")
-                else:
-                    widget.state(["disabled" if busy else "!disabled"])
+                widget.state(["disabled" if busy else "!disabled"])
         self.begin.state(["disabled" if busy or not self.current or self.current.asleep else "!disabled"])
         self.reopen.state(["disabled" if busy and not self.resume.get() else "!disabled"])
 
@@ -418,7 +382,7 @@ class Panel:
         if data["dy_reply"] and not self.dm.get():
             raise SetupError("请先勾选接收抖音私信")
         actions = data["public_actions"] = sorted(k for k, flag in self.public.items() if flag.get())
-        if set(actions).difference({"publish"}) and not data["watch"]:
+        if set(actions).difference({"publish","create"}) and not data["watch"]:
             raise SetupError("点赞、关注、评论须先启用抖音观看")
         if not (self.qq.get() or self.dm.get() or data["watch"] or actions):
             raise SetupError("请至少选择一个渠道")
@@ -459,18 +423,20 @@ class Panel:
                     raise SetupError("请更新抖音授权后再启用回复")
                 data["dy_expiry"] = expires
         if actions:
-            data["public_consent"] = "V5F.1"
-        if "comment" in actions:
+            data["public_consent"] = "V5G.1"
+        if {"comment", "create"}.intersection(actions):
             try:
-                # Never reread a text file during resume, only the approved DPAPI snapshot.
-                raw = ("\n".join(self.saved["comment_lines"]) if resuming else self.lines.get("1.0", "end-1c"))
-                data["comment_lines"] = public_watch.comments(raw)
-                hub.require(data["comment_lines"])
+                data["studio_service"] = studio.service(self.local, current.uid)
             except Exception:
-                raise SetupError("请检查评论候选句：仅限本人允许公开的原句") from None
+                raise SetupError("请先在桌面开启并配置语言服务") from None
+        if "create" in actions:
+            try:
+                data["video_tools"] = film.tools()
+            except Exception:
+                raise SetupError("制作需要可用的 FFmpeg 和同目录 ffprobe") from None
         if "publish" in actions:
-            if not self.original.get():
-                raise SetupError("请先确认原创和公开授权")
+            if "create" not in actions:
+                raise SetupError("仅能发布本次值守自主制作的作品，请同时勾选制作")
             take("pub_owner", "发布 open_id", r"[A-Za-z0-9_-]{6,160}")
             take("pub_token", "发布用户 OAuth 令牌", r"(?!bus_act\.|clt\.)[!-~]{10,4096}")
             try:
@@ -479,13 +445,6 @@ class Panel:
                 data["pub_expiry"] = expires
             except Exception:
                 raise SetupError("请核对发布令牌到期时间（年-月-日 时:分）") from None
-            try:
-                path = Path(self.fields["path"].get().strip())
-                data["work"] = public_watch.approve(path, self.fields["caption"].get().strip())
-                if resuming:
-                    hub.require(data["work"] == self.saved["work"])
-            except Exception:
-                raise SetupError("请核对原创 MP4 文件、标题和摘要") from None
         return data
 
     def approve_public(self, data):
@@ -494,16 +453,17 @@ class Panel:
             return True
         note = ("抖音专号：" + data["douyin"] + "\n允许真实执行：" +
                 "、".join(PUBLIC[action] for action in actions))
+        if {"create", "comment"}.intersection(actions):
+            note += ("\n桌面当前语言服务会收到经过过滤的公开字幕、文案及相关公开观察和反馈，"
+                     "不含私聊、联系人、账号和个人档案。由本地决定行动，也可以不行动。")
         if "comment" in actions:
-            note += (f"\n评论：仅使用已审阅的 {len(data['comment_lines'])} 条原句，"
-                     "我有权公开这些内容。")
+            note += "\n自动生成并审查评论，可在观看的作品下直接公开发送。"
+        if "create" in actions:
+            note += "\n自动选题并调用本机 ComfyUI，可能占用较多显存、内存和磁盘。"
         if "publish" in actions:
-            work = data["work"]
-            note += (f"\n发布 open_id：{data['pub_owner']}\n原创作品：{Path(work['path']).name}"
-                     f"\n标题：{work['caption']}\nSHA-256：{work['sha']}\n"
-                     "确认此授权对应该专号，持有作品全部权利并允许公开发布。")
+            note += f"\n授权发布 open_id：{data['pub_owner']}。本次制作的 AI 成片可自动公开发布，不逐条确认。"
         if data["resume"]:
-            note += "\n下次启动允许恢复相同权限、相同素材和评论快照。"
+            note += "\n下次启动允许恢复相同权限；服务变化后须重新授权。"
         return messagebox.askyesno("确认公开动作授权", note + "\n\n确认授权自动执行以上操作吗？",
                                    parent=self.root, default="no")
 
@@ -546,29 +506,27 @@ class Panel:
                 if not self.dy.get():
                     for key in ("like", "follow", "comment"):
                         self.public[key].set(False)
-                if self.public["comment"].get():
+                if self.public["comment"].get() or self.public["create"].get():
                     try:
-                        lines = self.saved["comment_lines"]
-                        hub.require(lines and public_watch.comments("\n".join(lines)) == lines)
+                        hub.require(studio.service(self.local, current.uid) == self.saved["studio_service"])
                     except Exception:
-                        self.public["comment"].set(False)
-                        warnings += ("评论候选已失效，请重新核对",)
-                if self.public["publish"].get():
+                        for key in ("comment", "create", "publish"):
+                            self.public[key].set(False)
+                        warnings += ("语言服务已变化或关闭，创作相关权限未恢复",)
+                if self.public["create"].get():
                     try:
-                        hub.require(self.saved["pub_expiry"] > time.time()+60)
-                        work = self.saved["work"]
-                        hub.require(public_watch.approve(Path(work["path"]), work["caption"]) == work)
+                        hub.require(film.tools() == self.saved["video_tools"])
                     except Exception:
+                        self.public["create"].set(False)
                         self.public["publish"].set(False)
-                        self.original.set(False)
-                        warnings += ("发布已关闭：请重新核对授权和作品",)
-                        # Invalidate the old approval even when publication was the only channel.
-                        self.saved["public_actions"] = [k for k in self.saved["public_actions"] if k != "publish"]
-                        if not (self.saved.get("watch") or self.saved.get("qq") or self.saved.get("dy_peer")):
-                            self.resume.set(False)
-                            self.saved["resume"] = False
-                        save(self.file, self.saved)
-            if warnings and not any(x.get() for x in (self.qq, self.dm, self.dy, self.public["publish"])):
+                        warnings += ("视频工具有变化，制作和发布未恢复",)
+                if self.public["publish"].get() and self.saved.get("pub_expiry", 0) <= time.time()+60:
+                    self.public["publish"].set(False)
+                    warnings += ("发布令牌已到期或即将到期，暂停发布",)
+            if warnings and not any(x.get() for x in (self.qq, self.dm, self.dy, self.public["create"])):
+                self.saved["resume"] = False
+                self.resume.set(False)
+                save(self.file, self.saved)
                 raise SetupError("未恢复：" + "；".join(warnings))
             data = self.selection(current, resuming)
             profile = None
@@ -586,7 +544,7 @@ class Panel:
                 # A degraded start cannot erase the user's previous connection details.
                 # Inactive settings populate fields only, never the agent's permissions.
                 old = {**self.saved.get("inactive", {}), **self.saved}
-                inactive = {k: old[k] for k in (*self.fields, "comment_lines", "work")
+                inactive = {k: old[k] for k in self.fields
                             if k in old and k not in data}
                 if inactive:
                     data["inactive"] = inactive
@@ -741,6 +699,17 @@ class Panel:
                 self.status.set("当前专号尚无可反馈的公开记录")
         except Exception:
             self.status.set("请先唤醒并开启抖音值守")
+
+    def open_film(self):
+        try:
+            index, = self.action_list.curselection()
+            active, key = self.actions[index]
+            hub.require(active is self.public_session())
+            path = public_watch.preview_file(active, key)
+            hub.require(path and active is self.public_session())
+            os.startfile(str(path))
+        except Exception:
+            self.status.set("请选择已完成且通过校验的创作记录")
 
     def action_detail(self):
         try:
@@ -978,16 +947,11 @@ def self_test(root):
 
 def public_test(panel, base, confirm, monitor):
     from unittest.mock import patch
-    import hashlib
-
-    def approved(path, caption):
-        return dict(path=str(path), caption=caption, sha=hashlib.sha256(path.read_bytes()).hexdigest())
-
     items = (("private-operation-id", "like", 1000),)
     with (patch.object(public_watch, "run") as run,
           patch.object(panel, "run", side_effect=lambda task: task()),
-          patch.object(public_watch, "approve", side_effect=approved),
-          patch.object(public_watch, "comments", side_effect=lambda text: text.splitlines()),
+          patch.object(studio, "service", return_value="synthetic") as service,
+          patch.object(film, "tools", return_value={"tools": "synthetic"}) as tools,
           patch.object(public_watch, "history", return_value=[("opaque", "本地预演 · 点赞")]),
           patch.object(public_watch, "feedback", return_value=True) as record,
           patch.object(public_watch, "pending", return_value=items),
@@ -1000,22 +964,20 @@ def public_test(panel, base, confirm, monitor):
         panel.public["like"].set(False)
         panel.public["publish"].set(True)
         panel.resume.set(True)
-        path = base / "合成测试.mp4"
-        path.write_bytes(b"synthetic")
-        for k, v in dict(douyin="test_handle", pub_owner="synthetic-owner", path=str(path),
-                         caption="测试", pub_token="synthetic-publish",
+        for k, v in dict(douyin="test_handle", pub_owner="synthetic-owner",
+                         pub_token="synthetic-publish",
                          pub_expiry=datetime.fromtimestamp(time.time()+3600).strftime(CLOCK)).items():
             panel.fields[k].set(v)
         panel.start()
         assert not panel.live
-        panel.original.set(True)
+        panel.public["create"].set(True)
         confirm.return_value = False
         panel.start()
         assert not run.called and not panel.live
         confirm.return_value = True
         panel.start()
         assert panel.live and run.call_args.args[1] is None and not monitor.called
-        assert panel.saved["public_actions"] == ["publish"] and "dy_token" not in panel.saved
+        assert panel.saved["public_actions"] == ["create", "publish"] and "dy_token" not in panel.saved
         assert b"synthetic-publish" not in panel.file.read_bytes()
         panel.load_actions()
         panel.action_list.selection_set(0)
@@ -1031,28 +993,29 @@ def public_test(panel, base, confirm, monitor):
         panel.start(resuming=True)
         assert panel.live and run.call_count == 2
         panel.stop(disable=False)
-        path.write_bytes(b"changed")
+        tools.return_value = {"tools": "changed"}
         panel.start(resuming=True)
-        assert not panel.live and run.call_count == 2 and "publish" not in panel.saved["public_actions"]
+        assert not panel.live and run.call_count == 2 and not panel.public["publish"].get()
         assert not (base / "v5f.resume").exists()
         panel.resume.set(True)
         panel.dy.set(True)
         (panel.profile(panel.current) / "browser").mkdir(parents=True)
         for value in panel.public.values():
             value.set(True)
-        panel.original.set(True)
-        panel.set_lines(["窗台上有一盆薄荷。"])
         panel.start()
         assert panel.live and panel.saved["public_actions"] == sorted(PUBLIC)
         panel.stop(disable=False)
-        panel.set_lines(["另一段内容"])
         panel.saved["pub_expiry"] = 1
         panel.start(resuming=True)
-        assert panel.live and panel.saved["public_actions"] == ["comment", "follow", "like"]
-        assert run.call_args.args[2]["comment_lines"] == ["窗台上有一盆薄荷。"]
+        assert panel.live and panel.saved["public_actions"] == ["comment", "create", "follow", "like"]
+        assert run.call_args.args[2]["public_consent"] == "V5G.1"
         assert "pub_token" not in panel.saved and panel.saved["inactive"]["pub_owner"] == "synthetic-owner"
+        panel.stop(disable=False)
+        service.return_value = "changed"
+        panel.start(resuming=True)
+        assert panel.live and panel.saved["public_actions"] == ["follow", "like"]
         panel.stop()
-    print("Public panel OK: independent grants, deny, snapshot, resume, expiry, changed media, feedback, review")
+    print("Public panel OK: independent grants, deny, studio, resume, expiry, changed service/tools, feedback, review")
 
 
 def main():
