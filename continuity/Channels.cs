@@ -23,7 +23,7 @@ public partial class MainWindow
 
     private void OpenPilot(bool resume){
         if(verify!=null||closing)return;
-        var panel=FindWindow("TkTopLevel","Dorothy  /  多渠道创作 · 1.6");
+        var panel=FindWindow("TkTopLevel","Dorothy  /  多渠道创作 · 1.7");
         if(panel!=IntPtr.Zero){
             if(!resume){ShowWindowAsync(panel,9);SetForegroundWindow(panel);}
             return;
@@ -39,10 +39,30 @@ public partial class MainWindow
                 start.ArgumentList.Add(arg);
             if(resume)start.ArgumentList.Add("--resume");
             Process.Start(start)?.Dispose();
-        }catch(Exception){Alert("专号面板未能启动，请检查 1.6 安装包是否解压完整。",true);}
+        }catch(Exception){Alert("专号面板未能启动，请检查 1.7 安装包是否解压完整。",true);}
     }
 
     private void ChannelsClick(object sender,RoutedEventArgs e)=>OpenPilot(false);
+
+    private void EnvironmentClick(object sender,RoutedEventArgs e){
+        if(verify!=null||closing)return;
+        var existing=FindWindow("TkTopLevel","Dorothy  /  环境管理中心");
+        if(existing!=IntPtr.Zero){
+            ShowWindowAsync(existing,9);
+            SetForegroundWindow(existing);
+            return;
+        }
+        try{
+            var path=Updates.ProgramRoot;
+            var entry=Path.Combine(path,"engine","env_center.py");
+            if(!File.Exists(entry))throw new FileNotFoundException();
+            var start=new ProcessStartInfo(Path.Combine(path,"runtime","pythonw.exe")){
+                WorkingDirectory=path,UseShellExecute=false,CreateNoWindow=true};
+            foreach(var arg in new[]{"-I","-B","-X","utf8",entry,Updates.Home})
+                start.ArgumentList.Add(arg);
+            Process.Start(start)?.Dispose();
+        }catch(Exception){Alert("环境管理中心未能启动，请检查解压目录是否完整。",true);}
+    }
 
     private void StartCourier(){
         if(verify!=null||courierReady)return;
@@ -57,7 +77,7 @@ public partial class MainWindow
         if(verify!=null||closing||busy||!loaded)return;
         try{
             bool active=DateTime.UtcNow-File.GetLastWriteTimeUtc(Path.Combine(Pilot,"v5f.active"))<TimeSpan.FromSeconds(12);
-            ChannelsButton.Content=active?"专号值守中  ·  1.6":"专号与创作  ·  1.6";
+            ChannelsButton.Content=active?"专号值守中  ·  1.7":"专号与创作  ·  1.7";
             if(!active||!File.Exists(Path.Combine(Pilot,"v5f.ready"))||HasDraft||dirty||uncertain!=null)return;
             await Run(async()=>{
                 var answer=await engine.Ask(new{op="channel_tick"});

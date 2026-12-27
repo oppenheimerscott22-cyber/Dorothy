@@ -1,4 +1,4 @@
-"""Build the integrated 1.6.0 client from the pinned model and source baseline."""
+"""Build the integrated 1.7.0 client from the pinned model and source baseline."""
 from pathlib import Path
 import shutil, sys, zipfile, tempfile
 HERE = Path(__file__).resolve().parent
@@ -7,10 +7,10 @@ sys.path.insert(0,str(ROOT/"packaging"))
 import portable as portable
 import shell
 
-TAG="1.6.0"
-OUTPUT=ROOT/".portable-cache"/"integrated16"/"Dorothy"
+TAG="1.7.0"
+OUTPUT=ROOT/".portable-cache"/"integrated17"/"Dorothy"
 MODULES=("hub","operations","quality","bridge","qq_actions","douyin_source","douyin_actions","desk_sync",
-         "panel","qq_source","dy_inbox","public_choice","public_watch","timeline","studio","film")
+         "panel","qq_source","dy_inbox","public_choice","public_watch","timeline","studio","film","env_center","env_tools")
 patch=shell.patch
 
 
@@ -18,11 +18,13 @@ def wire(src):
     baseline(src)
     shutil.copyfile(HERE/"Channels.cs",src/"Channels.cs")
     patch(src/"MainWindow.xaml",'<Button x:Name="UpdateButton"',
-          '<Button x:Name="ChannelsButton" Content="专号与创作  ·  1.6" Click="ChannelsClick" '
+          '<Button x:Name="ChannelsButton" Content="专号与创作  ·  1.7" Click="ChannelsClick" '
           'Background="#244B43" Foreground="#EEF8F1" FontSize="12" Margin="0,6,0,0" MinHeight="28" Padding="3"/>'
+          '<Button x:Name="EnvironmentButton" Content="环境管理中心" Click="EnvironmentClick" '
+          'Background="Transparent" Foreground="#C4DED4" FontSize="12" Margin="0,4,0,0" MinHeight="28" Padding="3"/>'
           '<Button x:Name="UpdateButton"')
     patch(src/"MainWindow.xaml.cs","timer.Start();StartUpdates();","timer.Start();StartUpdates();StartCourier();")
-    patch(src/"MainWindow.xaml.cs",'Title="Dorothy · 独立桌面版";','Title="Dorothy · 1.6.0 多渠道桌面版";')
+    patch(src/"MainWindow.xaml.cs",'Title="Dorothy · 独立桌面版";','Title="Dorothy · 1.7.0 多渠道桌面版";')
 
 
 def overlay(engine):
@@ -62,7 +64,7 @@ def prepare(folder):
     if not (folder/"runtime"/"_tkinter.pyd").exists():
         bundle_panel.install(folder)
     guide=(HERE/"README.md").read_text("utf8").split("## 构建")[0]
-    (folder/"使用说明.txt").write_text("Dorothy 1.6.0 · 解压后双击最外层 Dorothy.exe\n"
+    (folder/"使用说明.txt").write_text("Dorothy 1.7.0 · 解压后双击最外层 Dorothy.exe\n"
         "更新时请完整保留 local 文件夹。专号与创作功能默认关闭。\n\n"+guide,encoding="utf-8-sig")
 
 
@@ -71,6 +73,7 @@ def verify(folder, ui):
     py=folder/"runtime"/"python.exe"
     run=portable.run
     run(py,"-I","-B","-X","utf8",folder/"engine"/"panel.py","--self-test",cwd=folder)
+    run(py,"-I","-B","-X","utf8",folder/"engine"/"env_center.py","--self-test",cwd=folder)
     if ui:
         run(py,"-I","-B","-X","utf8",HERE/"run_v5f.py",folder)
         run(sys.executable,"-I","-B","-X","utf8",HERE/"run_ipc_v5f.py",folder)
@@ -92,7 +95,7 @@ def package(folder):
         extracted=Path(tmp)/"Dorothy"
         verify(extracted,True)
         portable.run(sys.executable,"-I","-B","-X","utf8",ROOT/"packaging"/"check_migration.py",
-                     extracted,archive,"v1.5.0")
+                     extracted,archive,"v1.6.0")
     digest=portable.sha(archive)+"  "+archive.name
     archive.with_suffix(".zip.sha256").write_text(digest+"\n","ascii")
     print("Verified",digest,archive.stat().st_size,flush=True)

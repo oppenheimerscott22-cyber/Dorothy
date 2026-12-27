@@ -36,6 +36,9 @@ class UpdaterTests(unittest.TestCase):
         self.local.mkdir()
         self.cache=self.home/'.dorothy-updates'
         self.enterContext(patch.object(u,'CACHE',self.cache))
+        # Fixtures use kilobytes. Exercise both disk paths independently of the host.
+        self.capacity=self.enterContext(patch.object(u.shutil,'disk_usage'))
+        self.capacity.return_value.free=8*1024**3
         self.enterContext(redirect_stdout(io.StringIO()))
         for k in ('index.db','history.db','history.db-wal','snapshots/one.dory','.preferences'):
             p=self.local/k
@@ -57,6 +60,13 @@ class UpdaterTests(unittest.TestCase):
             return io.BytesIO((item['digest'][7:]+'  '+item['name']).encode())
         with patch.object(u,'open_url',fetch):
             u.check('v1.4.1',True)
+
+    def test_low_space_blocks_update_without_touching_profiles(self):
+        self.capacity.return_value.free=512*1024**2
+        with self.assertRaisesRegex(ValueError,'space'):
+            self.stage(sample())
+        self.assertFalse((self.cache/'pending.json').exists())
+        self.assertFalse((self.cache/'package.zip').exists())
 
     def test_no_downgrade_and_exact_release(self):
         d=publication(sample())

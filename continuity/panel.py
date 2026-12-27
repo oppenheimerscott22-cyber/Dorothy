@@ -105,7 +105,7 @@ class Panel:
 
     def build(self):
         r = self.root
-        r.title("Dorothy  /  多渠道创作 · 1.6")
+        r.title("Dorothy  /  多渠道创作 · 1.7")
         r.protocol("WM_DELETE_WINDOW", self.close)
         r.columnconfigure(0, weight=1)
         r.rowconfigure(0, weight=1)

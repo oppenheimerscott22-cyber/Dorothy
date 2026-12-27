@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.7.0](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v1.7.0) · 环境管理中心
+
+- 桌面内置硬件和运行环境诊断，校验本地模型，检测可选组件、语言服务配置及制片资源。
+- 按需调用 WinGet 安装三项软件。支持 H3 模型目录选择、按缺项下载、断点续传、磁盘余量与完整性检查。
+- 保持本地档案和原有授权边界。[使用说明](continuity/README.md#环境管理中心) · [发布说明](packaging/release-1.7.md)。
+
 ## [1.6.0](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v1.6.0) · 公开创作与自主选题
 
 - 移除评论原句库、手选 MP4 和手填标题；按当前字幕及相关公开观察生成评论，查重并二次核对。

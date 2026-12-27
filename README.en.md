@@ -1,8 +1,10 @@
 # Dorothy
 
-**[Download Windows x64 portable ZIP · v1.6.0](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v1.6.0/Dorothy-1.6.0-windows-x64.zip)** · [Release notes and SHA-256](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v1.6.0)
+**[Download Windows x64 portable ZIP · v1.7.0](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v1.7.0/Dorothy-1.7.0-windows-x64.zip)** · [Release notes and SHA-256](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v1.7.0)
 
-**New in 1.6** · [Public studio](continuity/README.md) replaces reply lists and manual uploads. A local policy may abstain, select a topic or comment based on public observations. The enabled language service writes and checks text; local ComfyUI MiniMax H3 and FFmpeg are optional dependencies for making videos. Publishing needs a separate grant. Earlier grants do not enable these actions. Live platform integrations remain experimental. The panel is in Chinese.
+**New in 1.7** · The Environment Center checks hardware and local components without uploading your profile. Install individual optional tools via WinGet and resume verified H3 downloads. Accounts and API access are configured separately.
+
+**Public creation** · [Public studio](continuity/README.md) replaces reply lists and manual uploads. A local policy may abstain, select a topic or comment based on public observations. The enabled language service writes and checks text; local ComfyUI MiniMax H3 and FFmpeg are optional dependencies for making videos. Publishing needs a separate grant. Earlier grants do not enable these actions. Live platform integrations remain experimental. The panel is in Chinese.
 
 Extract the entire ZIP to a writable folder and double-click **Dorothy.exe**. Python, PyTorch, .NET and model weights are bundled. No installation or cloud account needed. Keep all folders next to the EXE. The portable app checks GitHub daily by default (opt out in the version menu). Verified downloads are applied on next launch after backing up and testing a copy of your profiles. Never share local or .dorothy-updates. For the first upgrade from older builds, exit, extract to a fresh directory and copy the entire old local folder next to Dorothy.exe before launching.
 

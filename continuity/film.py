@@ -31,6 +31,11 @@ def _digest(path):
 def tools():
     # Pin the selected post-processor and its sibling probe on first approval.
     exe=shutil.which("ffmpeg.exe")
+    if not exe and os.environ.get("LOCALAPPDATA"):
+        # WinGet may have installed the portable bundle after this desktop started.
+        base=Path(os.environ["LOCALAPPDATA"])/"Microsoft/WinGet/Packages"
+        matches=sorted(base.glob("Gyan.FFmpeg_Microsoft.Winget.Source_*/ffmpeg-*/bin/ffmpeg.exe"))
+        exe=next((x for x in reversed(matches) if x.resolve()==x and x.with_name("ffprobe.exe").is_file()),None)
     require(exe,"请先安装 FFmpeg（含 ffprobe 和 drawtext）")
     exe=Path(exe).resolve()
     probe=exe.with_name("ffprobe.exe")
