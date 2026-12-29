@@ -12,8 +12,10 @@ import sqlite3
 import struct
 
 import numpy as np
+from experience_net import ExperienceNet
+from self_study import Study
 
-FORMAT = "v2.0/2001.1"
+FORMAT = "v2.2/2201.2"
 FIRST, STRIDE, MAX_ROWS, MAX_BYTES = 16, 128, 500_000, 800_000
 ARRAYS = ("gram", "cross", "weights", "skip", "hidden", "loss", "mass", "means", "m2")
 FIELDS = ("count", "counts", "days", "last_day", "segment", "breaks", "contrary", "watch", "trace")
@@ -61,7 +63,8 @@ def payload(book):
     data=dict(fields={k:getattr(h,k) for k in FIELDS}, arrays=arrays,
               flags=_binary(np.packbits(np.frombuffer(book.flags, dtype=np.uint8)).tobytes()),
               rows=book.scanned, daily=book.daily, latest=book.latest, legacy=book.legacy,
-              runs=list(book.runs), errors=list(book.errors))
+              runs=list(book.runs), errors=list(book.errors), net=book.net.dump(),
+              study=book.study.dump(), unordered=book.out_of_order)
     return encode(data)
 
 
@@ -158,17 +161,23 @@ def _restore(db, book, scope, sql):
     # speaker IDs or channel credentials are kept inside a learned snapshot.
     for j,row in enumerate(db.execute(query,(scope[2],end))):
         i,at,text,raw=row
+        # Reconstruct explicit feedback and trials from the verified receipts
+        # only. There is no serialized goal, phrase or extra journal to trust.
+        marked = '"v22":' in raw
+        m = json.loads(raw) if marked or bits[j] else None
+        if marked and book.allowed(i) and "v22" in m:
+            if not book.special(i,at,text,m) and bits[j]:
+                book.mirror.act(i, at, m)
         if bits[j]:
             _check(book.allowed(i))
             node=book.index.nodes[i]
             _check(node.pattern not in book.seen)
             book.seen.add(node.pattern)
             if node.channel is not None:
-                proof=json.loads(raw)["channelProof"]
+                proof=m["channelProof"]
                 _check(proof not in book.proofs)
                 book.proofs.add(proof)
             if i==end:
-                m=json.loads(raw)
                 book.prev=book.frame(i,at,text,m)
         book.cursor=i
     _check(book.cursor==end)
@@ -182,6 +191,11 @@ def _restore(db, book, scope, sql):
     _check(len(book.latest)==2 and book.latest[0]+1==book.latest[1]<=end)
     book.legacy=data["legacy"]
     _check(_natural(book.legacy,book.saved))
+    book.out_of_order=data["unordered"]
+    _check(_natural(book.out_of_order,book.saved-book.legacy))
+    book.net=ExperienceNet.restore(data["net"])
+    _check(book.net.count==book.saved-book.legacy-book.out_of_order)
+    book.study=Study.restore(data["study"],end,book.net.count)
     book.daily=data["daily"]
     _check(len(data["runs"])<=64 and len(data["errors"])<=64)
     for run in data["runs"]:

@@ -1,14 +1,18 @@
 # Dorothy
 
-**[Download Windows x64 portable ZIP · v2.0.1](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v2.0.1/Dorothy-2.0.1-windows-x64.zip)** · [Release notes and SHA-256](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v2.0.1)
+**[Download Windows x64 portable ZIP · v2.2.0](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v2.2.0/Dorothy-2.2.0-windows-x64.zip)** · [Release notes and SHA-256](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v2.2.0)
 
-**2.0.1** fixes older usable pins being hidden by newer private entries. Only the local recall skill changes. The language service's history window does not grow.
+**2.2.0 · Experience learning, self-assessment and short-term goals** (2.1 + 2.2). Press **Ctrl+3** to inspect a correction, a later attempt to check the same topic, and the evidence for its result. The desktop can answer “你怎么看自己？” and “你现在有什么目标？” locally. Silence is not a verdict. Withdrawing a source removes dependent claims, not the conversation.
 
-**New in 2.0 · Continual learning** (Ctrl+3). The shared model stays frozen. Each individual/contact pair starts with 444 zeroed prediction coefficients inside the model's readout. Confirmed returns provide measured energy and load changes. When the evidence supports it, learned predictions and action associations change the probability of listening vs. offering ideas. There are no preset personas, value rankings or preferred actions. Inspect the sources, pause adaptation or restart without erasing chat.
+A 1,826-parameter network can now learn nonlinear corrections per individual/contact, alongside 444 existing coefficients. It must outperform both alternatives before it can influence predictions. Explicit conversational feedback is evaluated separately; no persona, values or action preference are seeded. This is evidence-based self-monitoring, not a claim of sentience. [Design, tests and limits](continuity/JOINT.md) · [Numerical holdout](continuity/EXPERIENCE_NET.md)
 
-With the language service off, an isolated 120-turn synthetic test of the shipped engine found 12 choices that differed at the same random draw without the personal path. This demonstrates a mechanism, not a benefit for real users. [Protocol](continuity/V2_PROTOCOL.md) · [Evidence, limitations and reproduction](continuity/GROWTH.md) · [Raw synthetic results](continuity/evidence/growth-2001.json)
+![Dorothy 2.2.0 · a synthetic feedback chain in the desktop app](continuity/self-preview.png)
 
-![Personal adaptation · synthetic profile](continuity/growth-preview.png)
+**Introduced in 2.0 · Continual learning** (Ctrl+3). The shared model stays frozen. Each individual/contact pair starts with 444 zeroed prediction coefficients inside the model's readout. Confirmed returns provide measured energy and load changes. When the evidence supports it, learned predictions and action associations change the probability of listening vs. offering ideas. There are no preset personas, value rankings or preferred actions. Inspect the sources, pause adaptation or restart without erasing chat.
+
+With the language service off, an isolated 120-turn synthetic test of the 2.0 engine found 12 choices that differed at the same random draw without the personal path. This demonstrates a mechanism, not a benefit for real users. [Protocol](continuity/V2_PROTOCOL.md) · [Evidence, limitations and reproduction](continuity/GROWTH.md) · [Raw synthetic results](continuity/evidence/growth-2001.json)
+
+![2.0 personal adaptation · synthetic profile](continuity/growth-preview.png)
 
 **Included in 1.9 · Memory Atlas** (Ctrl+8). Browse source-linked memories per contact. Independent observations on different days can reinforce a cue. Faded entries remain searchable, conflicts are held for review and corrections retain provenance. This is a local projection of confirmed user utterances, not an additional model, persona or source of action labels. [Design and verification](continuity/ATLAS.md)
 
@@ -26,7 +30,7 @@ A local-first Windows desktop companion for studying how different histories cha
 
 ![Welcome screen](Dorothy/evidence/01-welcome.png)
 
-## Building the current desktop (2.0)
+## Building the current desktop (2.2.0)
 
 The portable entry point is [continuity/build_v5f.py](continuity/build_v5f.py). It integrates features into a clean copy without overwriting the baseline. Follow the [Windows build instructions](packaging/README.md) and [release workflow](.github/workflows/portable.yml) for pinned prerequisites and offline verification. [Desktop follow-up experiments](continuity/GROWTH_FOLLOWUP.md) distinguish changes in the strength of a learned association from actual reversals. The numerical holdout does not measure human conversations.
 

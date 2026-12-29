@@ -4,15 +4,15 @@
 
 **从经历中学习的本地桌面伙伴 · A local-first desktop companion that learns from experience**
 
-### [下载 Windows x64 免安装版 · v2.0.1](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v2.0.1/Dorothy-2.0.1-windows-x64.zip)
+### [下载 Windows x64 免安装版 · v2.2.0](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v2.2.0/Dorothy-2.2.0-windows-x64.zip)
 
-[发布说明与 SHA-256](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v2.0.1) · [专号值守与记忆](continuity/README.md) · [便携版构建与验收](packaging/README.md)
+[发布说明与 SHA-256](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v2.2.0) · [专号值守与记忆](continuity/README.md) · [便携版构建与验收](packaging/README.md)
 
 ![Windows](https://img.shields.io/badge/Windows-x64-0078D4)
 ![Python](https://img.shields.io/badge/Python-3.14-3776AB)
 ![WPF](https://img.shields.io/badge/WPF-.NET%2010-512BD4)
 ![CPU](https://img.shields.io/badge/inference-CPU-13795b)
-![Version](https://img.shields.io/badge/desktop-2.0.1-173b37)
+![Version](https://img.shields.io/badge/desktop-2.2.0-173b37)
 [![MIT](https://img.shields.io/badge/license-MIT-13795b)](LICENSE)
 
 简体中文 · [English](README.en.md) · [更新记录](CHANGELOG.md) · [报告问题](../../issues/new/choose)
@@ -23,15 +23,25 @@
 
 便携版默认每天向 GitHub 检查一次正式版，后台下载并核对 SHA-256，正常退出、下次启动时备份并试读档案，成功后切换。点击「版本与更新」可关闭自动检查。更新请求不发送聊天或记忆。
 
-**2.0.1 修复**：较新的私密收藏不会再挡住更早的有效收藏。只调整本地回忆，不扩大云端历史。
+## 2.1 + 2.2 联合更新 · 经历学习、自我认知与自主目标
+
+**她能说清自己在哪件事上理解错了吗？** 按 **Ctrl+3** 打开「生长」，或直接问「你怎么看自己？」「你现在有什么目标？」。如果没有足够的经历，她会如实说明。一次明确的纠正可以留下一个待核对的目标；只有你重新提到相关话题，她才有机会核对。你可以叫停，也能点编号找到原话并排除它。
+
+![Dorothy 2.2.0 · 在合成档案中查看一件事从纠正到确认的过程](continuity/self-preview.png)
+
+**经历也能改变本地预测。** 每位联系人新增一个 1,826 参数的小型神经网络，和原有 444 个系数一起工作。新网络先旁观，反复预测得更准才参与。反馈则单独比较两种回应的表现。它们都不负责改写生理状态、指定人格、为价值观打分或开启账号权限。
+
+[怎么使用、证据与局限](continuity/JOINT.md) · [非线性网络的留出试验](continuity/EXPERIENCE_NET.md) · [模型卡](MODEL_CARD.md) · [在线演示](https://oppenheimerscott22-cyber.github.io/Dorothy/#goals)
+
+## 其他功能与早期试验
 
 **2.0 · [持续学习与个体成长](continuity/README.md#个人适配)**：按 **Ctrl+3** 打开「生长」。个人权重从零开始，先预测下次回访时的精力和负荷变化，再用实测误差修正。积累足够证据后，经历能改变她下次先倾听还是给出思路的概率。每位对话对象单独积累，可查看来源、暂停或重新开始。没有预设人格、价值排序或偏好的动作。
 
 **这和多给语言模型一段历史有什么区别？** 关掉云端，保持同一个身体状态、输入和随机数，只切换个人适配，桌面模型也能改选。120 轮合成相处中有 12 次这样的差异。它说明机制有作用，不代表回应更好。[内部结构、对照实验和失败案例](continuity/GROWTH.md)
 
-**[完整模拟年复核](continuity/GROWTH_FOLLOWUP.md)**：同一份第 180 天的档案走两种后续规律，到第 365 天，两个个体各自的倾听概率平均相差 10.87 和 12.33 个百分点。稳定条件下 23/24 个探针保持相对方向，变化条件下 18/24 个反向。短期对照没有出现反转。这是两份合成档案，不是 24 位用户。
+**[2.0 模拟年复核](continuity/GROWTH_FOLLOWUP.md)**：同一份第 180 天的档案走两种后续规律，到第 365 天，两个个体各自的倾听概率平均相差 10.87 和 12.33 个百分点。稳定条件下 23/24 个探针保持相对方向，变化条件下 18/24 个反向。短期对照没有出现反转。这是两份合成档案，不是 24 位用户。
 
-![个人适配 · 使用合成档案的桌面实测](continuity/growth-preview.png)
+![2.0 个人适配 · 使用合成档案的桌面实测](continuity/growth-preview.png)
 
 **1.9 · [记忆星图](continuity/README.md#记忆星图)**：从左侧打开或按 Ctrl+8。查一条原话，沿相连片段回看来源。不同日期的独立经历能加强线索，久未出现的线索会淡出但不会被删除。不同说法会并列待核对，不自动认定哪条正确。
 
@@ -39,7 +49,7 @@
 
 **1.8 · [环境管理中心](continuity/README.md#环境管理中心)**：与 1.9 合并发行。可查 Edge、FFmpeg、ComfyUI Desktop 版本，逐项确认升级或修复，选择新装位置、校验 H3 权重，设置本机制片时段和空闲门槛。只聊天无需安装这些工具。
 
-**公开创作**：打开「专号与创作 · 2.0」，可分别开启观看、生成评论、自主选题与制作、公开发布。她从过滤后的字幕和公开经历里找素材，不再从候选句里选评论，也不再等你挑一条 MP4。由本地决定是否行动；文字交给已开启的语言服务，制片另需本机 ComfyUI MiniMax H3 和 FFmpeg。默认关闭，旧权限不自动升级。真实账号仍需单独联调。详见[使用说明](continuity/README.md)。
+**公开创作**：打开「专号与创作 · 2.2」，可分别开启观看、生成评论、自主选题与制作、公开发布。她从过滤后的字幕和公开经历里找素材，不再从候选句里选评论，也不再等你挑一条 MP4。由本地决定是否行动；文字交给已开启的语言服务，制片另需本机 ComfyUI MiniMax H3 和 FFmpeg。默认关闭，旧权限不自动升级。真实账号仍需单独联调。详见[使用说明](continuity/README.md)。
 
 已有「版本与更新」的版本请优先使用内置更新，正常退出后重新打开。没有内置更新时，先备份并退出，将新版解压到全新目录。首次运行前，把旧版完整的 local 文件夹复制到新版 Dorothy.exe 旁边（不是 local/local），保留原目录。请使用同一 Windows 账户。以后始终启动最外层 Dorothy.exe。
 
@@ -51,7 +61,7 @@ Windows 桌面应用，C# / WPF 界面 + Python / PyTorch 本地引擎。这个�
 
 ## 有什么不同
 
-- 新个体从零经历开始，共用 40,202,627 个已训练参数。每个个体与对象组合另有 444 个可学习的预测系数，行为证据和快慢记忆随相处更新，不在每轮聊天时重训主干。
+- 新个体从零经历开始，共用 40,202,627 个已训练参数。每个个体与对象组合另有 2,270 个可学习的个人参数，行为证据和快慢记忆随相处更新，不在每轮聊天时重训主干。
 - 代码负责身体、精力消耗、时间与约束；本地模型提供预测。当前自主回应主要在「先听」和「提供思路」之间选择。睡着后，要先明确叫醒才能聊天和进食。
 - 云端默认关闭。可选 GPT、Gemini、DeepSeek、GLM 等接口做理解、知识和表达。外部资料先进入待审区，不自动当作个人经历。
 - 描述词不是人格参数。实验显示慢记忆会改变部分选择，但没有证明模型具有人类主观体验。[V5E 配对试验](Dorothy_runs/V5E/结论.md)区分了命名、实际显示和后续反应。
@@ -95,7 +105,7 @@ $env:DOROTHY_PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
 
 | 路径 | 职责 |
 |---|---|
-| [2.0 集成入口](continuity/build_v5f.py) | 在干净副本里接入个人适配、记忆星图、环境管理和渠道，构建免安装 ZIP |
+| [2.2 集成入口](continuity/build_v5f.py) | 在干净副本里接入个人适配、记忆星图、环境管理和渠道，构建免安装 ZIP |
 | [本地学习](continuity/personal_growth.py) | 证据配对、[个人预测层](continuity/plasticity.py)、[快照与重建](continuity/growth_state.py)、[生长页](continuity/PersonalGrowth.cs) |
 | [验证数据](continuity/GROWTH_FOLLOWUP.md) | 真实引擎的合成对照，区分偏好强弱变化、方向反转与测量局限 |
 | [src](Dorothy/src) | WPF、进程通信、显示确认、档案与七个页面 |

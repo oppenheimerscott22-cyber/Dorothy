@@ -1,0 +1,255 @@
+{
+  "experiment": 2101,
+  "split": "holdout",
+  "ids": [
+    24,
+    47
+  ],
+  "seeds": [
+    17,
+    43,
+    89
+  ],
+  "stableCI95Pct": [
+    81.77,
+    83.961
+  ],
+  "strata": {
+    "mixed": {
+      "trajectories": 18,
+      "stable": {
+        "original": 0.76743309,
+        "v2": 0.76743309,
+        "candidate": 0.07496045,
+        "combined": 0.10319212,
+        "use": 1,
+        "improvementPct": 86.554
+      },
+      "change24": {
+        "original": 0.7759403,
+        "v2": 0.77590031,
+        "candidate": 1.13693147,
+        "combined": 0.84103857,
+        "use": 0.04166667,
+        "improvementPct": -8.395
+      },
+      "changeEnd": {
+        "original": 0.76990145,
+        "v2": 0.76990145,
+        "candidate": 0.10537095,
+        "combined": 0.13150763,
+        "use": 1,
+        "improvementPct": 82.919
+      },
+      "linear": {
+        "original": 0.87550779,
+        "v2": 0.02629376,
+        "candidate": 0.06577845,
+        "combined": 0.02629376,
+        "use": 0,
+        "improvementPct": 0
+      },
+      "noise": {
+        "original": 0.6436113,
+        "v2": 0.64362786,
+        "candidate": 0.68943669,
+        "combined": 0.64362786,
+        "use": 0,
+        "improvementPct": 0
+      },
+      "supports": 432,
+      "holds": 432,
+      "reversals": 432
+    },
+    "hidden": {
+      "trajectories": 18,
+      "stable": {
+        "original": 0.77361342,
+        "v2": 0.77362458,
+        "candidate": 0.13601246,
+        "combined": 0.1606384,
+        "use": 0.99652778,
+        "improvementPct": 79.236
+      },
+      "change24": {
+        "original": 0.81178119,
+        "v2": 0.81178169,
+        "candidate": 1.97946388,
+        "combined": 0.8605348,
+        "use": 0.04398148,
+        "improvementPct": -6.006
+      },
+      "changeEnd": {
+        "original": 0.77366813,
+        "v2": 0.77366813,
+        "candidate": 0.31766929,
+        "combined": 0.46981669,
+        "use": 0.79774306,
+        "improvementPct": 39.274
+      },
+      "linear": {
+        "original": 0.87847347,
+        "v2": 0.02584818,
+        "candidate": 0.1527776,
+        "combined": 0.02584818,
+        "use": 0,
+        "improvementPct": 0
+      },
+      "noise": {
+        "original": 0.63497028,
+        "v2": 0.63498281,
+        "candidate": 0.68069822,
+        "combined": 0.63498281,
+        "use": 0,
+        "improvementPct": 0
+      },
+      "supports": 431,
+      "holds": 407,
+      "reversals": 397
+    },
+    "sketch": {
+      "trajectories": 18,
+      "stable": {
+        "original": 0.7605519,
+        "v2": 0.76055454,
+        "candidate": 0.11105426,
+        "combined": 0.1354805,
+        "use": 1,
+        "improvementPct": 82.187
+      },
+      "change24": {
+        "original": 0.76510687,
+        "v2": 0.76510687,
+        "candidate": 1.45424738,
+        "combined": 0.82219092,
+        "use": 0.04166667,
+        "improvementPct": -7.461
+      },
+      "changeEnd": {
+        "original": 0.76053826,
+        "v2": 0.76053826,
+        "candidate": 0.14768876,
+        "combined": 0.16825257,
+        "use": 0.99913194,
+        "improvementPct": 77.877
+      },
+      "linear": {
+        "original": 0.86864348,
+        "v2": 0.03532151,
+        "candidate": 0.09387788,
+        "combined": 0.03532151,
+        "use": 0,
+        "improvementPct": 0
+      },
+      "noise": {
+        "original": 0.64057262,
+        "v2": 0.64057677,
+        "candidate": 0.69019138,
+        "combined": 0.64057677,
+        "use": 0,
+        "improvementPct": 0
+      },
+      "supports": 432,
+      "holds": 432,
+      "reversals": 432
+    },
+    "cross": {
+      "trajectories": 18,
+      "stable": {
+        "original": 0.77521634,
+        "v2": 0.77520943,
+        "candidate": 0.10259622,
+        "combined": 0.12735913,
+        "use": 1,
+        "improvementPct": 83.571
+      },
+      "change24": {
+        "original": 0.7771241,
+        "v2": 0.7771241,
+        "candidate": 1.21490745,
+        "combined": 0.84047939,
+        "use": 0.04166667,
+        "improvementPct": -8.153
+      },
+      "changeEnd": {
+        "original": 0.78251672,
+        "v2": 0.78251672,
+        "candidate": 0.1071342,
+        "combined": 0.13229692,
+        "use": 1,
+        "improvementPct": 83.093
+      },
+      "linear": {
+        "original": 0.88268605,
+        "v2": 0.03490885,
+        "candidate": 0.07567079,
+        "combined": 0.03490885,
+        "use": 0,
+        "improvementPct": 0
+      },
+      "noise": {
+        "original": 0.63798129,
+        "v2": 0.63798129,
+        "candidate": 0.68626034,
+        "combined": 0.63798129,
+        "use": 0,
+        "improvementPct": 0
+      },
+      "supports": 432,
+      "holds": 432,
+      "reversals": 432
+    }
+  },
+  "total": {
+    "trajectories": 72,
+    "stable": {
+      "original": 0.76920368,
+      "v2": 0.76920541,
+      "candidate": 0.10615585,
+      "combined": 0.13166754,
+      "use": 0.99913194,
+      "improvementPct": 82.883
+    },
+    "change24": {
+      "original": 0.78248812,
+      "v2": 0.78247824,
+      "candidate": 1.44638754,
+      "combined": 0.84106092,
+      "use": 0.04224537,
+      "improvementPct": -7.487
+    },
+    "changeEnd": {
+      "original": 0.77165614,
+      "v2": 0.77165614,
+      "candidate": 0.1694658,
+      "combined": 0.22546845,
+      "use": 0.94921875,
+      "improvementPct": 70.781
+    },
+    "linear": {
+      "original": 0.8763277,
+      "v2": 0.03059307,
+      "candidate": 0.09702618,
+      "combined": 0.03059307,
+      "use": 0,
+      "improvementPct": 0
+    },
+    "noise": {
+      "original": 0.63928387,
+      "v2": 0.63929218,
+      "candidate": 0.68664666,
+      "combined": 0.63929218,
+      "use": 0,
+      "improvementPct": 0
+    },
+    "supports": 1727,
+    "holds": 1703,
+    "reversals": 1693
+  },
+  "mirrorPairs": 1728,
+  "hashes": {
+    "experience_net.py": "3f108bd4335d66ae4edfa75342c8a2a7f977b87f1254dcb3403301b5aa2a110e",
+    "plasticity.py": "0086af8fa60a9bc928e60f6ebfbf13f71643740dd636e06d16a79c70cee79940",
+    "verify_experience_net.py": "bce69d7bdec9dcad4b2244554aaa368aeb94cdc487458e605e7656e7123481bb"
+  }
+}

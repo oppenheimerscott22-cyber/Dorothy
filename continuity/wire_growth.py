@@ -48,10 +48,26 @@ def engine(root):
             final,base,erase=growth.policy(table,signal,u,final,base,erase)
         chosen=int(u>=final[0])""")
     patch(root/"profile_archive.py", "        if 'creditKind' in m:",
-          """        if 'v2' in m:
+          """        if 'v22' in m:
+            from reflection import valid_record
+            _check(valid_record(m['v22'],i,text,m))
+        if 'v2' in m:
             from personal_growth import valid_audit
             _check(valid_audit(m['v2']))
         if 'creditKind' in m:""")
+    patch(root/"profile_archive.py", "def _crosscheck(db):",
+          '''def _crosscheck(db):
+    # A historical correction/check may refer to a now-excluded event.
+    # It must never point to a different person, a future or a care event.
+    _check(not db.execute("""SELECT 1 FROM events e
+        LEFT JOIN events s ON s.id=coalesce(json_extract(e.meta,'$.v22.source'),
+                          json_extract(e.meta,'$.v22.defer'),json_extract(e.meta,'$.v22.goal'))
+        WHERE (json_extract(e.meta,'$.v22.source')>0 OR json_extract(e.meta,'$.v22.goal')>0
+               OR json_extract(e.meta,'$.v22.defer')>0)
+        AND (s.id IS NULL OR s.peer!=e.peer OR s.kind!='turn' OR s.id>=e.id
+             OR json_extract(s.meta,'$.channel') IS NOT NULL
+             OR (coalesce(json_extract(e.meta,'$.v22.goal'),json_extract(e.meta,'$.v22.defer'))>0 AND
+                 json_extract(s.meta,'$.v22.source') IS NULL)) LIMIT 1""").fetchone())''')
     core = root / "core.py"
     patch(core, "from atlas import Atlas", "from atlas import Atlas\nfrom personal_growth import Growth")
     patch(core, "        self.atlas=Atlas()", "        self.atlas=Atlas()\n        self.growth=Growth()")
@@ -60,11 +76,34 @@ def engine(root):
     patch(core, "            state.update(people=s.people()", """            if self.growth.opened:
                 state["adaptation"]=self.growth.summary(self.atlas,s,state["peer"])
             state.update(people=s.people()""")
+    patch(core, "        exact=(memory.exact or encounter.wording",
+          """        direct,source=self.growth.direct(self.atlas,s,encounter.active_id(self.db),
+                                         text,body.at,channel_local)
+        exact=(memory.exact or direct or encounter.wording""")
+    patch(core, "        allowed=(0,1) if requested is None else (requested,)",
+          """        receipt_reply=bool(source and 'source' in source)
+        if receipt_reply:
+            # Both choices have exactly the same local acknowledgement.
+            # It is neither a forced task nor evidence for a motor.
+            requested,local_only=None,True
+        if source and 'defer' in source:
+            requested,local_only=0,True
+        allowed=(0,1) if requested is None else (requested,)""")
+    patch(core, "            evidence='fixed'", "            evidence='same' if receipt_reply else 'fixed'")
     patch(core, "            with decisions.for_policy(self.db,s.person) as policy:",
           """            with (self.growth.bind(s,self.atlas.index,encounter.active_id(self.db),
-                                   before,text,requested is None) as probe,
+                                   before,text,requested is None and not receipt_reply,channel_local) as probe,
                   decisions.for_policy(self.db,s.person) as policy):""")
-    patch(core, "            token=secrets.token_hex(24)", """            self.growth.annotate(probe,audit)
+    patch(core, "                contrast={} if requested is None else None",
+          """                checking=self.growth.planning(probe,text,body,local_only)
+                contrast={} if requested is None else None""")
+    patch(core, "if (channel_local or local_only or memory.no_cloud) else assist(",
+          "if (checking or channel_local or local_only or memory.no_cloud) else assist(")
+    patch(core, "                        if observed and evidence=='local':audit.update(formRead=observed)",
+          """                        if observed and evidence=='local':audit.update(formRead=observed)
+                        if checking and evidence=='local':
+                            reply=self.growth.realize(probe,reply,other,choice,audit)""")
+    patch(core, "            token=secrets.token_hex(24)", """            self.growth.annotate(probe,audit,source)
             token=secrets.token_hex(24)""")
     patch(core, "                s.commit(after,s.turns+1)",
           """                self.growth.checkpoint(s,self.atlas,meta)
@@ -92,14 +131,17 @@ def engine(root):
 
 def desktop(src):
     shutil.copyfile(HERE/"PersonalGrowth.cs", src/"PersonalGrowth.cs")
+    shutil.copyfile(HERE/"SelfReflection.cs", src/"SelfReflection.cs")
     patch(src/"MainWindow.xaml.cs", '2=>"只描述已经发生的变化",',
-          '2=>"查看个人适配和变化依据",')
+          '2=>"查看自我判断、目标与学习证据",')
     patch(src/"MainWindow.xaml.cs", "        if(i==2)Visualize();",
           """        if(i==2)await Run(async()=>Render(await engine.Ask(
             new{op="growth",action="show",uid=current,peer})));""")
     patch(src/"Growth.cs", "        var habit=new StackPanel();",
-          """        PersonalPanel(state.O("adaptation"),b.B("asleep"));
+          """        SelfPanel(state.O("adaptation"),b.B("asleep"));
+        PersonalPanel(state.O("adaptation"),b.B("asleep"));
         var habit=new StackPanel();""")
     patch(src/"Verification.cs", "        await VerifyAtlasJourney();",
           """        await VerifyAtlasJourney();
-        await VerifyPersonalGrowth();""")
+        await VerifyPersonalGrowth();
+        await VerifySelfReflection();""")

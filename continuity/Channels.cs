@@ -23,7 +23,7 @@ public partial class MainWindow
 
     private void OpenPilot(bool resume){
         if(verify!=null||closing)return;
-        var panel=FindWindow("TkTopLevel","Dorothy  /  多渠道创作 · 2.0");
+        var panel=FindWindow("TkTopLevel","Dorothy  /  多渠道创作 · 2.2");
         if(panel!=IntPtr.Zero){
             if(!resume){ShowWindowAsync(panel,9);SetForegroundWindow(panel);}
             return;
@@ -39,7 +39,7 @@ public partial class MainWindow
                 start.ArgumentList.Add(arg);
             if(resume)start.ArgumentList.Add("--resume");
             Process.Start(start)?.Dispose();
-        }catch(Exception){Alert("专号面板未能启动，请检查 2.0 安装包是否解压完整。",true);}
+        }catch(Exception){Alert("专号面板未能启动，请检查 2.2 安装包是否解压完整。",true);}
     }
 
     private void ChannelsClick(object sender,RoutedEventArgs e)=>OpenPilot(false);
@@ -77,7 +77,7 @@ public partial class MainWindow
         if(verify!=null||closing||busy||!loaded)return;
         try{
             bool active=DateTime.UtcNow-File.GetLastWriteTimeUtc(Path.Combine(Pilot,"v5f.active"))<TimeSpan.FromSeconds(12);
-            ChannelsButton.Content=active?"专号值守中  ·  2.0":"专号与创作  ·  2.0";
+            ChannelsButton.Content=active?"专号值守中  ·  2.2":"专号与创作  ·  2.2";
             if(!active||!File.Exists(Path.Combine(Pilot,"v5f.ready"))||HasDraft||dirty||uncertain!=null)return;
             await Run(async()=>{
                 var answer=await engine.Ask(new{op="channel_tick"});

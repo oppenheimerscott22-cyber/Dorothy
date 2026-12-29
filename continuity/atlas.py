@@ -31,7 +31,8 @@ DIRECTIVE=re.compile(r"^(?:更正\s*(?:[#＃]|[:：])|(?:回忆|查记忆|找记
 SECRET=re.compile(r"(?:密码|口令|验证码|私钥|密钥|银行卡号|身份证号|api[_ -]?key|password|sessionid|bearer|access[_ -]?token|cookie)\s*(?:[:=]|是|为|\s)\s*\S+",re.I)
 SELECT="""select id,ts,utterance,pinned,cycles,json_extract(meta,'$.channel'),
                  json_extract(meta,'$.channelProof'),json_extract(meta,'$.atlasRevises'),
-                 json_extract(meta,'$.atlasField')
+                 json_extract(meta,'$.atlasField'),json_extract(meta,'$.v22.source'),
+                 json_extract(meta,'$.v22.goal')
           from current_events where kind='turn' and excluded=0 and id>? order by id"""
 
 def directive(text):
@@ -164,11 +165,20 @@ class Index:
         self.conflicts=set()
         self.first={}
         self.forms=Counter()
+        self.local_only=set()
         self.last_id=0
 
     def extend(self,rows):
-        for i,t,raw,pin,wake,channel,proof,target,by_field in rows:
+        import reflection
+        for i,t,raw,pin,wake,channel,proof,target,by_field,*privacy in rows:
+            # Older read-only index clients supply the original nine fields.
+            source,goal=privacy if privacy else (None,None)
             self.last_id=i
+            if (source or goal or reflection.question(raw) or reflection.explicit(raw)
+                    or reflection.boundary(raw)):
+                self.local_only.add(i)
+                if type(source) is int and source == i-1:
+                    self.local_only.add(source)
             if channel not in CHANNELS or (channel and (not isinstance(proof,str) or
                     not re.fullmatch("[0-9a-f]{64}",proof))):
                 continue
@@ -608,12 +618,13 @@ class Atlas:
     def recall(self,db,store,peer,text,now,channel_local):
         idx=self.sync(db,store.uid,peer,store.version)
         def weight(i):
-            if channel_local and i in idx.nodes and idx.nodes[i].revised:
+            if channel_local and (i in idx.local_only or i in idx.nodes and idx.nodes[i].revised):
                 return 0.
             return idx.strength(i,now)
         db.create_function("atlas_ok",1,lambda i:int(weight(i)>0.))
         def shareable(i):
-            return bool(weight(i) and idx.nodes[i].channel is None and not idx.nodes[i].revised)
+            return bool(i not in idx.local_only and weight(i)
+                        and idx.nodes[i].channel is None and not idx.nodes[i].revised)
         db.create_function("atlas_share",1,lambda i:int(shareable(i)))
         if channel_local and directive(text):
             return Recall(issue="记忆查询和更正只在桌面受理。")

@@ -96,6 +96,11 @@ def engine(root):
     patch(root/"dialogue.py","WHERE id=? AND kind='turn' AND excluded=0",
           "WHERE id=? AND kind='turn' AND excluded=0 AND atlas_ok(id)")
     skills=root/"skills.py"
+    # Check the exact last receipt. Do not fall through to an older line
+    # when a local feedback, investigation or correction cannot be shared.
+    patch(skills, '        q=db.execute("select ts,utterance from current_events where kind=\'turn\' and excluded=0 order by id desc limit 1").fetchone()',
+          '''        q=db.execute("select ts,utterance,id from current_events where kind='turn' and excluded=0 order by id desc limit 1").fetchone()
+        if q and not db.execute("select atlas_ok(?)",(q[2],)).fetchone()[0]:return PRIVATE_HISTORY''')
     patch(skills,r"""        q=pinned(db,5)
         if not q:return '还没有明确记下的事。说“记住：……”就可以留一条。'
         entries=[cut(r[1],90) for x in q if (r:=checked_excerpt(db,x,saved=True))]

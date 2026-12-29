@@ -1,4 +1,4 @@
-"""Build the integrated 2.0.1 client from the pinned model and source baseline."""
+"""Build the integrated 2.1 + 2.2 client from the pinned model and source baseline."""
 from pathlib import Path
 import shutil, sys, zipfile, tempfile
 HERE = Path(__file__).resolve().parent
@@ -10,11 +10,12 @@ import shell
 import wire_atlas
 import wire_growth
 
-TAG="2.0.1"
-OUTPUT=ROOT/".portable-cache"/"integrated201"/"Dorothy"
+TAG="2.2.0"
+OUTPUT=ROOT/".portable-cache"/"integrated220"/"Dorothy"
 MODULES=("hub","operations","quality","bridge","qq_actions","douyin_source","douyin_actions","desk_sync",
          "panel","qq_source","dy_inbox","public_choice","public_watch","timeline","studio","film","env_center","env_tools",
-         "maintenance_view","render_policy","atlas","plasticity","personal_growth","growth_state")
+         "maintenance_view","render_policy","atlas","plasticity","personal_growth","growth_state",
+         "experience_net","reflection","self_study")
 patch=shell.patch
 
 
@@ -24,13 +25,13 @@ def wire(src):
     wire_atlas.desktop(src)
     wire_growth.desktop(src)
     patch(src/"MainWindow.xaml",'<Button x:Name="UpdateButton"',
-          '<Button x:Name="ChannelsButton" Content="专号与创作  ·  2.0" Click="ChannelsClick" '
+          '<Button x:Name="ChannelsButton" Content="专号与创作  ·  2.2" Click="ChannelsClick" '
           'Background="#244B43" Foreground="#EEF8F1" FontSize="12" Margin="0,6,0,0" MinHeight="28" Padding="3"/>'
           '<Button x:Name="EnvironmentButton" Content="环境管理中心" Click="EnvironmentClick" '
           'Background="Transparent" Foreground="#C4DED4" FontSize="12" Margin="0,4,0,0" MinHeight="28" Padding="3"/>'
           '<Button x:Name="UpdateButton"')
     patch(src/"MainWindow.xaml.cs","timer.Start();StartUpdates();","timer.Start();StartUpdates();StartCourier();")
-    patch(src/"MainWindow.xaml.cs",'Title="Dorothy · 独立桌面版";','Title="Dorothy · 2.0.1 多渠道桌面版";')
+    patch(src/"MainWindow.xaml.cs",'Title="Dorothy · 独立桌面版";','Title="Dorothy · 2.2.0 多渠道桌面版";')
 
 
 def overlay(engine):
@@ -71,12 +72,12 @@ def prepare(folder):
     if not (folder/"runtime"/"_tkinter.pyd").exists():
         bundle_panel.install(folder)
     guide=(HERE/"README.md").read_text("utf8").split("## 构建")[0]
-    (folder/"使用说明.txt").write_text("Dorothy 2.0.1 · 解压后双击最外层 Dorothy.exe\n"
+    (folder/"使用说明.txt").write_text("Dorothy 2.2.0 · 解压后双击最外层 Dorothy.exe\n"
         "更新时请完整保留 local 文件夹。专号与创作功能默认关闭。\n\n"+guide,encoding="utf-8-sig")
 
 
 def verify(folder, ui):
-    portable.test(folder,ui,min_checks=175)
+    portable.test(folder,ui,min_checks=187)
     py=folder/"runtime"/"python.exe"
     run=portable.run
     run(py,"-I","-B","-X","utf8",folder/"engine"/"panel.py","--self-test",cwd=folder)
@@ -85,6 +86,7 @@ def verify(folder, ui):
         run(py,"-I","-B","-X","utf8",HERE/"run_v5f.py",folder)
         run(py,"-I","-B","-X","utf8",HERE/"run_atlas.py",folder)
         run(py,"-I","-B","-X","utf8",HERE/"run_growth.py",folder)
+        run(py,"-I","-B","-X","utf8",HERE/"run_joint.py",folder)
         run(sys.executable,"-I","-B","-X","utf8",HERE/"verify_legacy.py",folder,"--focused")
         run(sys.executable,"-I","-B","-X","utf8",HERE/"run_ipc_v5f.py",folder)
     assert not (folder/"local").exists()
@@ -105,7 +107,7 @@ def package(folder):
         extracted=Path(tmp)/"Dorothy"
         verify(extracted,True)
         portable.run(sys.executable,"-I","-B","-X","utf8",ROOT/"packaging"/"check_migration.py",
-                     extracted,archive,"v2.0.0")
+                     extracted,archive,"v2.0.1")
     digest=portable.sha(archive)+"  "+archive.name
     archive.with_suffix(".zip.sha256").write_text(digest+"\n","ascii")
     print("Verified",digest,archive.stat().st_size,flush=True)

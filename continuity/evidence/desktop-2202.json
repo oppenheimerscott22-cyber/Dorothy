@@ -1,0 +1,64 @@
+{
+  "experiment": 2202,
+  "confirmed": 96,
+  "windows": [
+    {
+      "after": 11,
+      "eligible": 9,
+      "days": 3,
+      "shift": 0,
+      "old": 0.69931228,
+      "active": 0.69931228,
+      "switched": false
+    },
+    {
+      "after": 12,
+      "eligible": 10,
+      "days": 3,
+      "shift": 0,
+      "old": 0.70991962,
+      "active": 0.70991962,
+      "switched": false
+    },
+    {
+      "after": 24,
+      "eligible": 22,
+      "days": 7,
+      "shift": 0.32946429,
+      "old": 0.56295278,
+      "active": 0.64166977,
+      "switched": true
+    },
+    {
+      "after": 28,
+      "eligible": 24,
+      "days": 9,
+      "shift": 0,
+      "old": 0.56424057,
+      "active": 0.56424057,
+      "switched": false
+    },
+    {
+      "after": 36,
+      "eligible": 24,
+      "days": 8,
+      "shift": 0,
+      "old": 0.52966095,
+      "active": 0.52966095,
+      "switched": false
+    },
+    {
+      "after": 48,
+      "eligible": 24,
+      "days": 8,
+      "shift": -0.3375,
+      "old": 0.47537605,
+      "active": 0.39267648,
+      "switched": true
+    }
+  ],
+  "control": "diagnostic midpoint; same body, same draw",
+  "template_neutral": true,
+  "restart_equal": true,
+  "shared_model_unchanged": true
+}

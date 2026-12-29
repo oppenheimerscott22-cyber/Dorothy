@@ -94,7 +94,7 @@ def adapt(folder):
 
 
 def run(app, focused=False):
-    assert (app/"version.txt").read_text("ascii").strip()=="v2.0.1"
+    assert (app/"version.txt").read_text("ascii").strip() in ("v2.0.1","v2.2.0")
     with tempfile.TemporaryDirectory(prefix="Dorothy-compat-") as tmp:
         root = Path(tmp)/"copy"
         for name in ("engine", "model"):
@@ -111,5 +111,5 @@ def run(app, focused=False):
 
 if __name__=="__main__":
     if not __debug__ or len(sys.argv) not in (2,3) or (len(sys.argv)==3 and sys.argv[2]!="--focused"):
-        raise SystemExit("Pass a v2.0 desktop directory and optional --focused")
+        raise SystemExit("Pass a v2.0.1 or v2.2.0 desktop directory and optional --focused")
     run(Path(sys.argv[1]).resolve(strict=True),len(sys.argv)==3)

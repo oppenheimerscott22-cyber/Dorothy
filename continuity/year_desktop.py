@@ -1,4 +1,4 @@
-"""Experiment 2003: one simulated year per branch of the actual desktop engine.
+"""Experiments 2003 and 2203: one simulated year per desktop-engine branch.
 
 Input: a portable installation, read only for imports and model files. The
 temporary root is created by the test. Never import a person's local folder.
@@ -57,7 +57,13 @@ def measure(folder):
     import ipc, core, atlas, episodes
     from local_cpu import open_model
     assert Path(core.__file__).parent == folder/"engine" and ipc.model_assets()["personal"]
-    assert (folder/"version.txt").read_text("ascii").strip() in ("v2.0.0","v2.0.1")
+    tag = (folder/"version.txt").read_text("ascii").strip()
+    assert tag in ("v2.0.0","v2.0.1","v2.2.0")
+    joint = tag == "v2.2.0"
+    networks = {}
+    if joint:
+        from experience_net import ExperienceNet
+        read = ExperienceNet.read
     assert len({sentence(i, i % 2) for i in range(2*FINAL+PROBES)}) == 2*FINAL+PROBES
     rng = random.Random(2003)
     # Identical words, two draws and first appointment per day in every branch.
@@ -72,11 +78,27 @@ def measure(folder):
         return core.Desktop(path, model, clock=lambda:now[0], active=True, transport=fail)
 
     def turn(d, i, cue, u):
-        draft = d.begin(sentence(i, cue), uniform=u)["draft"]
+        # Diagnostic only. Capture the actual V2 forecast that was available
+        # BEFORE the first response. Do not predict again or modify its return.
+        captured = []
+        def observe(net, x, reference):
+            value = read(net, x, reference)
+            captured.append((reference.delta, value.delta))
+            return value
+        with ExitStack() as hooks:
+            if joint and i % 2 == 0:
+                hooks.enter_context(patch.object(ExperienceNet, "read", observe))
+            draft = d.begin(sentence(i, cue), uniform=u)["draft"]
         audit = d.wait["meta"]
         d.confirm(draft["token"], core.checksum(draft["reply"]))
         assert not d.wait and not hasattr(model.mixer, "personal_v2")
-        return audit
+        if joint and i % 2 == 0:
+            assert len(captured) == 2
+            old, used = captured[0]
+            prior = np.array(audit["v2"]["base"])
+            assert np.allclose(prior+used, audit["expected"], atol=1.e-6)
+            return audit, prior+old
+        return audit, None
 
     def key(d):
         return hashlib.sha256(repr(d.db.execute(
@@ -86,6 +108,8 @@ def measure(folder):
         now[0] = T0 + begin*86400
         d = open_book(root)
         uses = flips = lag = 0
+        net_uses = modified = 0
+        scored = []
         try:
             assert not d.settings()["enable"] and d.store.turns == begin*2
             if begin:
@@ -98,12 +122,21 @@ def measure(folder):
                 d.handle(dict(op="care", kind="feed"))
                 now[0] = morning+3600
                 tone, u, second, v = schedule[day]
-                a = turn(d, 2*day, tone, u)
+                a, alternative = turn(d, 2*day, tone, u)
                 gap = (150, 14400, 43200)[tone + (a["chosen"] ^ arm ^ int(branch=="changed"))]
                 now[0] += gap
-                b = turn(d, 2*day+1, second, v)
+                b, _ = turn(d, 2*day+1, second, v)
+                if joint and a["v22"]["net"] > 0:
+                    outcome = np.asarray(b["sensors"])[[1,3]] - a["post"]
+                    scored.append([float(np.mean((outcome-v)**2)) for v in
+                                   (alternative, a["expected"])])
                 for record in (a,b):
                     audit = record["v2"]
+                    if joint and "h" in audit:
+                        n = record["v22"]
+                        assert not n["shift"] and not n["goal"]
+                        net_uses += int(n["net"] > 0)
+                        modified += int(n["change"] > 1.e-10)
                     if "h" in audit:
                         uses += int(audit["gain"] > 0)
                         flips += int(audit["other"] != record["chosen"])
@@ -120,6 +153,9 @@ def measure(folder):
             assert 0 <= state["pairs"] <= end and state["days"] <= end
             h = deepcopy(d.growth.view.heads)
             heads[arm, branch] = h
+            if joint:
+                networks[arm, branch] = deepcopy(d.growth.view.net)
+                assert state["mirror"]["total"] == 0 and state["network"]["pairs"] == h.count
             assert d.db.execute("pragma quick_check").fetchall() == [("ok",)]
             if not begin:
                 first[arm] = key(d)
@@ -135,6 +171,13 @@ def measure(folder):
         results.append(dict(arm=arm, branch=branch, start=begin, end=end, turns=(end-begin)*2,
                             cumulative_pairs=h.count, days=h.days, gain=round(h.confidence()[0],6),
                             used=uses, flips=flips, lag_only_flips=lag))
+        if joint:
+            results[-1].update(network_uses=net_uses, network_changes=modified,
+                               forecast_pairs=len(scored),
+                               local_old_and_used_mse=(np.mean(scored, axis=0).round(10).tolist()
+                                                       if scored else []),
+                               studies=state["study"]["finished"],
+                               supported=state["study"]["supported"])
         print(f"verified {arm} {branch} at {end}: {h.count} pairs",file=sys.stderr,flush=True)
 
     with tempfile.TemporaryDirectory(prefix="Dorothy-2003-") as tmp:
@@ -157,7 +200,10 @@ def measure(folder):
                 shared = None
                 for k,h in heads.items():
                     # Diagnostic intervention only. Fixed blank session. No receipt.
-                    with patch.object(d.growth.view, "heads", h):
+                    with ExitStack() as context:
+                        context.enter_context(patch.object(d.growth.view, "heads", h))
+                        if joint:
+                            context.enter_context(patch.object(d.growth.view, "net", networks[k]))
                         draft = d.begin(sentence(2*FINAL+i,(i//2)%2), uniform=.45)["draft"]
                         m = d.wait["meta"]
                         d.cancel(draft["token"])
@@ -189,12 +235,14 @@ def measure(folder):
                    kept=int((eligible & (np.abs(q)>=.005) & (p*q>0)).sum()),
                    opposite=int((eligible & (np.abs(r)>=.005) & (p*r<0)).sum()),
                    shared_model_unchanged=True, restart_equal=True)
+    if joint:
+        summary.update(experiment=2203, replay_of=2003, tag=tag)
     print(json.dumps(summary,allow_nan=False,ensure_ascii=True),flush=True)
 
 
 if __name__ == "__main__":
     if not __debug__ or len(sys.argv)!=2:
-        raise SystemExit("Pass a 2.0.0 / 2.0.1 desktop directory; never a user profile.")
+        raise SystemExit("Pass a 2.0.0 / 2.0.1 / 2.2.0 desktop directory; never a user profile.")
     with ExitStack() as stack:
         stack.enter_context(patch("socket.socket.connect",side_effect=fail))
         sys.path.insert(0, str(Path(sys.argv[1]).resolve(strict=True)/"engine"))
