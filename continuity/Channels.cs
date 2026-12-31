@@ -24,6 +24,10 @@ public partial class MainWindow
 
     private void OpenPilot(bool resume){
         if(verify!=null||closing)return;
+        if(!Updates.IsPreview&&FindWindow("TkTopLevel","Dorothy  /  多渠道创作 · 2.2")!=IntPtr.Zero){
+            Alert("请先正常退出 2.2 专号面板，再从这里打开新版。旧队列不会自动重发。",true);
+            return;
+        }
         var panel=FindWindow("TkTopLevel","Dorothy  /  多渠道创作 · 2.4"+(Updates.IsPreview?" · 独立验收":""));
         if(panel!=IntPtr.Zero){
             if(!resume){ShowWindowAsync(panel,9);SetForegroundWindow(panel);}
@@ -77,7 +81,17 @@ public partial class MainWindow
     private async Task PumpChannels(){
         if(verify!=null||closing||busy||!loaded)return;
         try{
-            bool active=DateTime.UtcNow-File.GetLastWriteTimeUtc(Path.Combine(Pilot,"v5f.active"))<TimeSpan.FromSeconds(12);
+            var beat=new FileInfo(Path.Combine(Pilot,"v5f.active"));
+            var age=DateTime.UtcNow-beat.LastWriteTimeUtc;
+            bool active=beat.Exists&&age>=TimeSpan.Zero&&age<TimeSpan.FromSeconds(12);
+            if(active&&beat.Length!=37){ // dm24: followed by the 32-character lease
+                ChannelsButton.Content="请重启旧版专号面板";
+                if(DateTime.UtcNow-lastWarning>TimeSpan.FromMinutes(1)){
+                    lastWarning=DateTime.UtcNow;
+                    Alert("检测到旧版渠道。请正常退出旧值守面板，再打开 2.4 专号面板。",true);
+                }
+                return;
+            }
             ChannelsButton.Content=active?"专号值守中  ·  2.4":"专号与创作  ·  2.4";
             if(!active||!File.Exists(Path.Combine(Pilot,"v5f.ready"))||HasDraft||dirty||uncertain!=null)return;
             await Run(async()=>{
@@ -88,7 +102,7 @@ public partial class MainWindow
                     if(page==7)await LoadAtlas(atlasOffset,atlasFocus);
                     if(page==5)await ShowRelationships(true);
                 }
-                else if(answer.S("sync") is "uncertain" or "reconcile" or "review" or "fault" or "withheld"){
+                else if(answer.S("sync") is "uncertain" or "reconcile" or "review" or "fault" or "withheld" or "blocked"){
                     if(DateTime.UtcNow-lastWarning>TimeSpan.FromMinutes(1)){
                         lastWarning=DateTime.UtcNow;
                         Alert("渠道发送未完成或回执待核对。请打开值守面板，勿重复发送。",true);

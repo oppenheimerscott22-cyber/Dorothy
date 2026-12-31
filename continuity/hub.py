@@ -23,6 +23,7 @@ from providers import vault
 
 DAY = 86400
 PREVIEW_ONLY = False
+QUEUE_PREFIX = "dm24:"
 
 
 class Paused(ValueError):
@@ -213,6 +214,49 @@ def screen(kind, title, text):
     return text[:1200]
 
 
+@dataclass(frozen=True, repr=False)
+class Mailbox:
+    """Only suppression and delivery receipts follow the verified endpoints.
+
+    A local contact change must not transfer any mail, permissions or feedback.
+    The public browser account is a separate namespace from the DM app owner.
+    """
+    channel: str
+    binding: tuple
+    handle: str
+    account: object
+    peer: str
+    scope: str
+    recipient: str
+    legacy: str
+
+    def receipt(self, key, thread, mid):
+        return digest(key, "private-event-24", self.recipient, thread, mid)
+
+    def prior(self, key, thread, mid, binding=None, handle=None):
+        tail = (mid,) if self.channel == "qq" else (thread, mid)
+        return digest(key, self.channel, binding or self.binding, handle or self.handle, self.peer, *tail)
+
+
+def mailboxes(key, config):
+    if not config.get("uid") or not config.get("contact"):
+        return {}
+    binding = config["uid"], config["contact"]
+    boxes = {}
+    for name, handle, peer in (("qq", config.get("qq"), config.get("peer")),
+                               ("dy_dm", config.get("douyin"), config.get("dy_peer"))):
+        if not handle or not peer:
+            continue
+        account = handle
+        if name == "dy_dm" and config.get("dy_owner"):
+            account = ("dy-dm-24", config.get("dy_client", ""), config["dy_owner"])
+        legacy = digest(key, name, binding, handle, peer)
+        scope = digest(key, name, binding, account, peer)
+        recipient = digest(key, "recipient-24", name, account, peer)
+        boxes[name] = Mailbox(name, binding, handle, account, peer, scope, recipient, legacy)
+    return boxes
+
+
 class Ledger:
     """Single local writer. No projections of private messages into the public shelf."""
     def __init__(self, folder, key, now=time.time):
@@ -226,6 +270,9 @@ class Ledger:
             db.executescript("""
             CREATE TABLE IF NOT EXISTS receipt(id TEXT PRIMARY KEY, ts INTEGER NOT NULL);
             CREATE TABLE IF NOT EXISTS quiet(scope TEXT PRIMARY KEY);
+            CREATE TABLE IF NOT EXISTS adopted(scope TEXT PRIMARY KEY);
+            CREATE TABLE IF NOT EXISTS prior_route(
+              recipient TEXT PRIMARY KEY, expires INTEGER NOT NULL, sealed BLOB NOT NULL);
             CREATE INDEX IF NOT EXISTS expiry ON receipt(ts);
             CREATE TABLE IF NOT EXISTS observation(
               id TEXT PRIMARY KEY, scope TEXT, kind TEXT, ts INTEGER, source_time INTEGER,
@@ -243,7 +290,18 @@ class Ledger:
                id TEXT PRIMARY KEY, scope TEXT NOT NULL, kind TEXT NOT NULL,
                operation TEXT NOT NULL, started INTEGER NOT NULL);
             CREATE INDEX IF NOT EXISTS dispatch_scope ON dispatch_index(scope);
+            CREATE TABLE IF NOT EXISTS dispatch_peer(
+              id TEXT PRIMARY KEY, recipient TEXT NOT NULL);
+            CREATE TRIGGER IF NOT EXISTS dispatch_clear AFTER DELETE ON dispatch_index
+              BEGIN DELETE FROM dispatch_peer WHERE id=old.id; END;
             """)
+            # Only a v2.2 ledger can have pre-upgrade in-flight events. Keep
+            # their lookup window fixed across restarts; never log identifiers.
+            db.execute("begin immediate")
+            if not db.execute("select 1 from sqlite_master where type='table' and name='prior_window'").fetchone():
+                db.execute("create table prior_window(until_ts integer)")
+                db.execute("insert into prior_window select min(max(ts),?)+330 from receipt having count(*)>0",
+                           (int(self.now()),))
         self.prune()
 
     @contextmanager
@@ -260,6 +318,8 @@ class Ledger:
             if db.execute("select 1 from sqlite_master where type='table' and name='creative_text'").fetchone():
                 db.execute("delete from creative_text where expires<=?", (now,))
             db.execute("delete from receipt where ts<=?", (now - 30 * DAY,))
+            db.execute("delete from prior_route where expires<=?", (now,))
+            db.execute("delete from prior_window where until_ts<=?", (now,))
             db.execute("delete from counter where day<?", (now // DAY - 30,))
             db.execute("delete from budget where ts<=?", (now - DAY,))
             db.execute("delete from delivery where ts<=? and id not in (select id from dispatch_index)",
@@ -271,9 +331,61 @@ class Ledger:
             db.execute("""update delivery set packet=null,status='expired'
                          where ts<? and status='ready'""",(now-300,))
 
-    def silenced(self, scope):
+    def adopt_routes(self, config, *, saved=False):
+        """Read the *saved* binding before a rebind. Never infer unknown peers.
+
+        Legacy keys have no reverse mapping. Only the original locally sealed
+        settings, not a fresh binding, may carry over encrypted temporary mail.
+        Never recover an old send permission or reactivate an old packet.
+        """
+        boxes = mailboxes(self.key, config)
+        if not boxes and not saved:
+            return boxes
         with self.transaction() as db:
-            return bool(db.execute("select 1 from quiet where scope=?", (scope,)).fetchone())
+            # Only the very first locally sealed pre-upgrade configuration can
+            # attest to a legacy owner. Later settings (even with the same
+            # display name) may refer to a different app or account.
+            if saved:
+                first = db.execute("insert or ignore into adopted values('sealed-config-24')").rowcount
+                saved = bool(first and config.get("consent")=="V5F" and "mail_protocol" not in config)
+            window = db.execute("select until_ts from prior_window where until_ts>?", (self.now(),)).fetchone()
+            for box in boxes.values():
+                if db.execute("select 1 from adopted where scope=?", (box.legacy,)).fetchone():
+                    continue
+                if window and saved:
+                    # A v2.2 receipt contains the old local binding in its MAC.
+                    # Keep only that lookup tuple sealed, for <=330 seconds.
+                    sealed = vault(json.dumps([box.binding, box.handle]).encode())
+                    db.execute("insert or ignore into prior_route values(?,?,?)",
+                               (box.recipient, window[0], sealed))
+                muted = self.silenced(box.legacy, db=db)
+                if muted:
+                    db.execute("insert or ignore into quiet values(?)", (box.recipient,))
+                if not saved:
+                    if muted:
+                        db.execute("insert or ignore into adopted values(?)", (box.legacy,))
+                    continue
+                db.execute("""insert or ignore into dispatch_peer select id,? from dispatch_index
+                              where scope=?""", (box.recipient,box.legacy))
+                if box.scope != box.legacy:
+                    db.execute("update dispatch_index set scope=? where scope=?", (box.scope, box.legacy))
+                    db.execute("update observation set scope=? where scope=?", (box.scope,box.legacy))
+                    db.execute("""insert into counter select ?,day,reason,n from counter where scope=?
+                                  on conflict(scope,day,reason) do update set n=n+excluded.n""",
+                               (box.scope, box.legacy))
+                    db.execute("delete from counter where scope=?", (box.legacy,))
+                if box.account != box.handle and db.execute(
+                        "select 1 from sqlite_master where type='table' and name='operations'").fetchone():
+                    db.execute("update operations set owner=? where op='dy.reply' and owner=?",
+                               (digest(self.key, "account", box.account), digest(self.key, "account", box.handle)))
+                db.execute("insert or ignore into adopted values(?)", (box.legacy,))
+        return boxes
+
+    def silenced(self, scope, recipient=None, *, db=None):
+        if db is None:
+            with self.transaction() as db:
+                return self.silenced(scope, recipient, db=db)
+        return bool(db.execute("select 1 from quiet where scope in (?,?)", (scope,recipient)).fetchone())
 
     def reserve(self, account):
         # Persist *before* opening a page, including on crash/expired login.
@@ -287,7 +399,7 @@ class Ledger:
             db.execute("insert into budget values(?,?)", (tag, now))
             return True
 
-    def record(self, scope, kind, receipt, title, text, ts, *, route=None):
+    def record(self, scope, kind, receipt, title, text, ts, *, route=None, source=None):
         from quality import classify
         now = int(self.now())
         private = kind in ("qq", "抖音私信")
@@ -299,10 +411,25 @@ class Ledger:
                 db.execute("""insert into counter values(?,?,?,1)
                   on conflict(scope,day,reason) do update set n=n+1""", (scope, now//DAY, reason))
                 return reason
+            ids = [receipt]
+            recipient = None
+            if source is not None:
+                box, thread, mid = source
+                require(private and box.scope == scope and box.receipt(self.key, thread, mid) == receipt)
+                recipient = box.recipient
+                ids.append(box.prior(self.key, thread, mid))
+                prior = db.execute("select sealed from prior_route where recipient=? and expires>?",
+                                   (recipient, now)).fetchone()
+                if prior:
+                    ids.append(box.prior(self.key, thread, mid, *json.loads(vault(prior[0], False))))
             if private and isinstance(text, str) and 0<len(text)<=2000 and quiet(text):
                 db.execute("insert or ignore into quiet values(?)", (scope,))
-            if db.execute("select 1 from receipt where id=?", (receipt,)).fetchone():
+                if recipient:
+                    db.execute("insert or ignore into quiet values(?)", (recipient,))
+            if any(db.execute("select 1 from receipt where id=?", (i,)).fetchone() for i in ids):
                 return count("重复")
+            if route and private and self.silenced(scope, recipient, db=db):
+                route = None
             # Bound receipt memory even during a flood. No raw text in denial records.
             used = db.execute("select coalesce(sum(n),0) from counter where scope=? and day=?",
                               (scope, now//DAY)).fetchone()[0]
@@ -380,6 +507,7 @@ class Hub:
         self.qq = config.get("qq", "")
         self.peer = config.get("peer", "")
         self.dy = config.get("douyin", "")
+        self.dy_owner = config.get("dy_owner", "")
         self.dy_peer = config.get("dy_peer", "")
         self.lease = config.get("lease","")
         self.alive = self.ledger.path.parent/"v5f.active"
@@ -395,13 +523,19 @@ class Hub:
         self.stop = threading.Event()
         if self.qq:
             require(self.peer and self.qq != self.peer)
-            self.scopes["qq"] = digest(ledger.key, "qq", self.binding, self.qq, self.peer)
         if self.dy:
             self.scopes["dy"] = digest(ledger.key, "dy", self.binding[0], self.dy)
-            if self.dy_peer:
-                self.scopes["dy_dm"] = digest(ledger.key, "dy_dm", self.binding, self.dy, self.dy_peer)
-        require(self.scopes)
+        require(self.qq or self.dy)
         self.check()
+        self.boxes = ledger.adopt_routes(config)
+        self.scopes.update((name, box.scope) for name, box in self.boxes.items())
+
+    def silenced(self, channel, *, db=None):
+        box = self.boxes[channel]
+        return self.ledger.silenced(box.scope, box.recipient, db=db)
+
+    def reply_account(self, channel):
+        return self.boxes["qq" if channel == "qq" else "dy_dm"].account
 
     def check(self):
         require(not self.stop.is_set())
@@ -424,7 +558,7 @@ class Hub:
         if self._last_beat and now-self._last_beat < 2:
             return
         with tempfile.NamedTemporaryFile(dir=self.alive.parent,delete=False) as f:
-            f.write(self.lease.encode("ascii"))
+            f.write((QUEUE_PREFIX+self.lease).encode("ascii"))
         try:
             os.replace(f.name,self.alive)
         finally:
@@ -442,7 +576,7 @@ class Hub:
 
     def disarm(self):
         self.stop.set()
-        if self.alive.is_file() and self.alive.read_text("ascii")==self.lease:
+        if self.alive.is_file() and self.alive.read_text("ascii")==QUEUE_PREFIX+self.lease:
             self.alive.unlink(missing_ok=True)
             self.alive.with_suffix(".ready").unlink(missing_ok=True)
         with self.ledger.transaction() as db:
@@ -454,6 +588,13 @@ class Hub:
                   join dispatch_index i using(id) where i.scope in (?,?)
                   and d.status in ('claimed','uncertain','reconcile')
                   order by d.ts,d.id""",(self.scopes.get("qq"),self.scopes.get("dy_dm"))))
+
+    def holds(self, db):
+        # Cross-binding callers may see a blocked route, never the previous
+        # profile's receipts or timestamps, and cannot dismiss them.
+        return {kind for (kind,) in db.execute("""select distinct kind from dispatch_index i
+                join dispatch_peer p using(id) where p.recipient in (?,?)""",
+                tuple(self.boxes[k].recipient if k in self.boxes else None for k in ("qq","dy_dm")))}
 
     def review_items(self):
         # No message text or contact information, including after a restart or
@@ -479,24 +620,27 @@ class Hub:
         with self.ledger.transaction() as db:
             stats=dict(db.execute("select status,count(*) from delivery where lease=? group by status",
                                   (self.lease,)))
-            review=len(self._review(db))
+            items=self._review(db)
+            review=len(items)
+            other=self.holds(db)-{kind for _,kind,_ in items}
             stopped=[label for name,label in (("qq","QQ"),("dy_dm","抖音"))
-                     if name in self.scopes and db.execute(
-                        "select 1 from quiet where scope=?",(self.scopes[name],)).fetchone()]
+                     if name in self.boxes and self.silenced(name, db=db)]
         summary=("待同步 %d · 已结算 %d · 待核对 %d · 未发 %d" %
                 (stats.get("ready",0),stats.get("settled",0),review,
                  sum(stats.get(k,0) for k in ("blocked","paused","expired","withheld","stopped"))))
         if stopped:
             summary+="\n"+"、".join(stopped)+"：对方已要求停止接收，已暂停该会话的自动回复。"
+        if other:
+            summary+="\n同一专号会话尚有未核对的发送，请切回原个体和联系人核对。"
         return summary
 
     def route(self,channel,peer,event,ts,conversation=""):
         if not self.lease or channel not in self.permissions or not self.allowed():
             return None
-        scope = self.scopes["qq" if channel=="qq" else "dy_dm"]
+        scope = self.boxes["qq" if channel=="qq" else "dy_dm"].recipient
         with self.ledger.transaction() as db:
-            if db.execute("""select 1 from dispatch_index join delivery using(id)
-                 where scope=? and (status!='claimed' or started<=?)""",
+            if db.execute("""select 1 from dispatch_index join dispatch_peer using(id) join delivery using(id)
+                 where recipient=? and (status!='claimed' or started<=?)""",
                  (scope,self.ledger.now()-180)).fetchone():
                 return None
         return self.binding,self.lease,[channel,self.qq if channel=="qq" else self.dy,peer,event,ts,conversation]
@@ -505,9 +649,10 @@ class Hub:
         # Sleeping Dorothy may receive sealed mail, but never opens it or takes an action.
         require(self.qq and peer == self.peer)
         self.check()
-        rid = digest(self.ledger.key, "qq", self.binding, self.qq, peer, event)
+        box = self.boxes["qq"]
+        rid = box.receipt(self.ledger.key, "", event)
         return self.ledger.record(self.scopes["qq"], "qq", rid, "", text, ts,
-                                  route=self.route("qq",peer,event,ts))
+                                  route=self.route("qq",peer,event,ts), source=(box,"",event))
 
     def observed(self, video, title, subs):
         require(self.dy and self.allowed() and re.fullmatch("[0-9]{15,22}", video))
@@ -520,9 +665,11 @@ class Hub:
         """For a trusted host *after* platform authentication and owner verification."""
         require(self.dy and self.dy_peer and peer == self.dy_peer and conversation and event)
         self.check()
-        rid = digest(self.ledger.key, "dy_dm", self.binding, self.dy, peer, conversation, event)
+        box = self.boxes["dy_dm"]
+        rid = box.receipt(self.ledger.key, conversation, event)
         return self.ledger.record(self.scopes["dy_dm"], "抖音私信", rid, "", text, ts,
-                                  route=self.route("dy",peer,event,ts,conversation))
+                                  route=self.route("dy",peer,event,ts,conversation),
+                                  source=(box,conversation,event))
 
     def mail(self, channel, peer, conversation, event, ts):
         receipt = self.mail_receipt(channel, peer, conversation, event, ts)
@@ -532,8 +679,10 @@ class Hub:
         """No arbitrary send target: resolve an accepted, unexpired private event."""
         self.check()
         scope = self.scopes[channel]
-        parts = (self.qq, peer, event) if channel == "qq" else (self.dy, peer, conversation, event)
-        rid = digest(self.ledger.key, channel, self.binding, *parts)
+        box = self.boxes[channel]
+        if peer != box.peer or (channel == "qq" and conversation):
+            return None
+        rid = box.receipt(self.ledger.key, conversation, event)
         with self.ledger.transaction() as db:
             row = db.execute("""select payload,ts from observation where scope=? and id=?
                     and source_time=? and expires>?""", (scope, rid, ts, self.ledger.now())).fetchone()

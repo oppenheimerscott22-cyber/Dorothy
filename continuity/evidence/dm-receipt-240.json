@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "settled": 4,
+  "uncertain": 2,
+  "mockDM": 5,
+  "mockQQ": 1,
+  "privateFeedback": 1,
+  "externalCalls": 0,
+  "renamed": true,
+  "invalidGrants": 12,
+  "legacyHeartbeatRejected": true
+}

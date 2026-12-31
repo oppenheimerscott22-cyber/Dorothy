@@ -72,9 +72,19 @@ def desktop():
             assert 0<lo<1 and 0<hi<1 and math.isclose(draw,(lo+hi)/2)
             assert (hi-lo)*sign>0 and trial["switched"] and (lo<draw)!=(hi<draw)
     quiet = read("quiet-240")
-    assert quiet["synthetic"] and quiet["externalCalls"]==0 and quiet["messages"]==13
+    assert quiet["synthetic"] and quiet["externalCalls"]==0 and quiet["messages"]==17
+    assert quiet["renamed"] and quiet["rebindings"]==2 and quiet["draftsAfterRebinding"]==0
     assert quiet["turns"]==quiet["qqMock"]+quiet["dyMock"]==5 and quiet["private"]==2
     assert quiet["queuedBlocked"] and quiet["draftCancelled"] and quiet["persistedRoutes"]==2
+    dm = read("dm-receipt-240")
+    assert dm["synthetic"] and dm["externalCalls"]==0 and dm["renamed"]
+    assert dm["mockQQ"]==1 and dm["mockDM"]==5 and dm["privateFeedback"]==1
+    assert dm["settled"]==4 and dm["uncertain"]==2 and dm["invalidGrants"]==12
+    assert dm["legacyHeartbeatRejected"]
+    mem = read("memory-controls-240")
+    assert mem["ok"] and mem["cross_profile"] and mem["cross_peer"] and mem["sleep_backup_restore"]
+    assert mem["direct_rejections"]==40 and mem["pipe_requests"]==16 and mem["pipe_rejections"]==7
+    assert mem["pairs_before_after"]==[[2,2,2],[2,2,2]]
     y = read("desktop-2403")
     assert (y["replay_of"],y["days"],y["fork"],y["tag"]) == (2003,365,180,"v2.4.0")
     assert (y["eligible"],y["kept"],y["opposite"]) == (24,23,18)

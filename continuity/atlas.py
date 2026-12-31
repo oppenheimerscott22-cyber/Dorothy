@@ -191,7 +191,11 @@ class Index:
                 if channel is not None:
                     continue
                 if edit[1]:
-                    if type(target) is not int or target!=int(edit[1]) or not 0<target<i:
+                    if (type(target) is not int or target!=int(edit[1]) or not 0<target<i
+                            or target not in self.nodes or target in self.retired):
+                        # A numbered edit is evidence *about its target*, not
+                        # an independent fact. Hide the orphaned branch until
+                        # its missing source is restored, without splicing it.
                         continue
                 elif type(by_field) is not int or by_field!=1:
                     continue
@@ -206,6 +210,8 @@ class Index:
             if not terms:
                 continue
             slot=fact(content)
+            if edit and not edit[1] and (not slot or not self.heads.get(slot[0])):
+                continue
             pattern=re.sub(r"\d+","#",content)
             n=Node(i,t,bool(pin),bool(wake),channel,terms,fingerprint(content),
                    fingerprint(pattern),skeleton(pattern),slot,bool(edit),
@@ -608,6 +614,18 @@ class Atlas:
                     return self.index
         idx=Index()
         idx.extend(db.execute(SELECT,(0,)))
+        # Exclusion invalidates learning, not privacy. Only consult the
+        # current peer's linkage metadata, never the excluded utterances.
+        # Covers a withdrawn desktop evaluation and a withdrawn numbered
+        # correction. No older source becomes newly eligible for sharing.
+        for i,source,target in db.execute("""
+                select id,json_extract(meta,'$.v22.source'),json_extract(meta,'$.atlasRevises')
+                from current_events where kind='turn' and excluded=1
+                and json_extract(meta,'$.channel') is null"""):
+            if type(source) is int and source == i-1 and source in idx.nodes:
+                idx.local_only.add(source)
+            if type(target) is int and 0<target<i and target in idx.nodes:
+                idx.local_only.add(target)
         self.key,self.db,self.index,self.changes,self.version=key,db,idx,changes,version
         return idx
 

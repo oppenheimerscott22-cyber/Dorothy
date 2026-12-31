@@ -47,6 +47,165 @@ class HubTest(TestCase):
     def incoming(self, text="今天好累", i="1"):
         return self.h.incoming("10002",i,text,self.now)
 
+    def private(self, **options):
+        cfg = dict(self.config,dy_client="app-test",dy_owner=self.grant.owner,
+                   lease="2"*32,consent="V5F",qq_reply=True,dy_reply=True)
+        cfg.update(options)
+        return cfg
+
+    def old_ledger(self, saved):
+        """A schema and MACs from before dm24, with no new metadata."""
+        folder = self.root/"old"
+        folder.mkdir()
+        key = self.ledger.key
+        with closing(sqlite3.connect(folder/"observations.db")) as db, db:
+            db.executescript("""
+                create table receipt(id text primary key,ts integer not null);
+                create table quiet(scope text primary key);
+                create table counter(scope text,day integer,reason text,n integer,primary key(scope,day,reason));
+                create table observation(id text primary key,scope text,kind text,ts integer,source_time integer,
+                                         expires integer,payload blob);
+                create table operations(k text primary key,owner text,op text,ts integer,status text,proof text);
+            """)
+            for ch, k in (("qq","qq"),("dy_dm","抖音私信")):
+                pair = (saved["qq"],saved["peer"]) if ch=="qq" else (saved["douyin"],saved["dy_peer"])
+                parts = (ch,(saved["uid"],saved["contact"]),*pair)
+                extra = () if ch=="qq" else ("thread",)
+                scope = hub.digest(key,*parts)
+                rid = hub.digest(key,*parts,*extra,"mid")
+                db.execute("insert into receipt values(?,?)",(rid,self.now))
+                db.execute("insert into observation values(?,?,?,?,?,?,?)",
+                           (rid,scope,k,self.now,self.now,self.now+7*hub.DAY,hub.vault(NOTE.encode())))
+                db.execute("insert into counter values(?,?,?,1)",(scope,self.now//hub.DAY,"暂存"))
+                db.execute("insert into quiet values(?)",(scope,))
+            db.execute("insert into operations values(?,?,?,?,'ack',null)",
+                       (hub.digest(key,"action",saved["douyin"],"dy.reply",(saved["dy_peer"],"mid")),
+                        hub.digest(key,"account",saved["douyin"]),"dy.reply",self.now))
+        return hub.Ledger(folder,key,lambda:self.now)
+
+    def test_v22_saved_binding_migration_is_atomic_scoped_and_one_time(self):
+        saved = self.private()
+        book = self.old_ledger(saved)
+        for _ in range(2):
+            book.adopt_routes(saved,saved=True)
+        old = hub.Hub(self.root,book,saved)
+        self.assertEqual(len(old.recent()[0]),2)
+        self.assertEqual(old.recent()[1],{"暂存":2})
+        self.assertTrue(old.silenced("dy_dm") and old.silenced("qq"))
+        with book.transaction() as db:
+            self.assertEqual(db.execute("select owner from operations").fetchone(),
+                             (hub.digest(book.key,"account",old.reply_account("dy")),))
+        other = hub.Hub(self.root,book,self.private(dy_owner="other_owner"))
+        self.assertFalse(other.silenced("dy_dm"))
+        self.assertEqual([r[1] for r in other.recent()[0]],["qq"])
+        book.forget(old.scopes.values())
+        self.change("update contacts set active=1-active")
+        current=hub.Hub(self.root,book,self.private(contact=2,douyin="changed"))
+        self.now+=60
+        self.assertTrue(current.silenced("qq") and current.silenced("dy_dm"))
+        self.assertEqual(current.incoming(current.peer,"mid",NOTE,self.now-60),"重复")
+        self.assertEqual(current.verified_dm(current.dy_peer,"thread","mid",NOTE,self.now-60),"重复")
+        with book.transaction() as db:
+            self.assertEqual(db.execute("select count(*) from observation").fetchone(),(0,))
+        self.now+=300
+        book.prune()
+        with book.transaction() as db:
+            self.assertEqual(db.execute("select count(*) from prior_route").fetchone(),(0,))
+        self.assertNotIn(NOTE.encode(),book.path.read_bytes())
+        self.assertNotIn(saved["dy_peer"].encode(),book.path.read_bytes())
+
+    def test_earlier_unknown_handle_does_not_inherit_a_strangers_mail(self):
+        book = self.old_ledger(self.private())
+        book.adopt_routes(dict(self.config,douyin="",dy_peer="",consent="V5F"),saved=True)
+        fresh = self.private(dy_owner="new_owner",dy_client="different_app")
+        for cfg in (fresh,dict(fresh,mail_protocol="dm24")):
+            book.adopt_routes(cfg,saved=True)
+            current=hub.Hub(self.root,book,cfg)
+            self.assertEqual([r[1] for r in current.recent()[0]],["qq"])
+        self.now+=8*hub.DAY
+        book.prune()
+        with book.transaction() as db:
+            self.assertEqual(db.execute("select count(*) from observation").fetchone(),(0,))
+
+    def test_recipient_policy_survives_rebinding_without_leaking_mail(self):
+        import desk_sync
+        one=hub.Hub(self.root,self.ledger,self.private())
+        self.assertEqual(one.incoming(one.peer,"one","月亮快升起来了",self.now),"暂存")
+        self.assertEqual(one.verified_dm(one.dy_peer,"chat","m1",NOTE,self.now),"暂存")
+        for renamed in ("test","renamed"):
+            gate=hub.Hub(self.root,self.ledger,self.private(douyin=renamed))
+            self.assertEqual(gate.verified_dm(one.dy_peer,"chat","m1",NOTE,self.now),"重复")
+        one.disarm()
+        self.now+=60
+        self.change("update contacts set active=1-active")
+        other=hub.Hub(self.root,self.ledger,self.private(douyin="renamed",contact=2,lease="4"*32))
+        self.assertEqual(other.recent()[0],[])
+        self.assertIsNone(other.mail("dy_dm",one.dy_peer,"chat","m1",self.now-60))
+        self.assertEqual(other.incoming(one.peer,"one","月亮快升起来了",self.now-60),"重复")
+        self.assertEqual(other.verified_dm(one.dy_peer,"chat","m1",NOTE,self.now-60),"重复")
+        for endpoint in ("qq","dy_dm"):
+            self.assertFalse(other.silenced(endpoint))
+        self.assertEqual(other.verified_dm(one.dy_peer,"chat","m2","请别再给我发消息。",self.now),"隔离")
+        other.disarm()
+        self.change("update contacts set active=1-active")
+        gate=hub.Hub(self.root,self.ledger,self.private())
+        self.assertTrue(gate.silenced("dy_dm"))
+        self.assertFalse(gate.silenced("qq"))
+        self.assertEqual(gate.verified_dm(one.dy_peer,"next","m3","今晚山顶可以看星星",self.now),"暂存")
+        self.s.hub=gate
+        self.assertEqual(desk_sync.take(self.s),(None,"idle"))
+        with patch("operations.post") as post,self.assertRaises(ValueError):
+            self.s.reply(ops.Event("dy",gate.dy,gate.dy_peer,"m3",self.now,"next"),"夜景真好。")
+        post.assert_not_called()
+        for field in ("dy_owner","dy_client","dy_peer"):
+            unrelated=hub.Hub(self.root,self.ledger,self.private(**{field:"other_" + field}))
+            self.assertFalse(unrelated.silenced("dy_dm"))
+            self.assertEqual([r[1] for r in unrelated.recent()[0]],["qq"])
+
+    def test_renaming_owner_preserves_budget_and_unresolved_receipts_are_private(self):
+        import desk_sync
+        from dataclasses import replace
+        one=hub.Hub(self.root,self.ledger,self.private())
+        self.s.hub=one
+        one.verified_dm(one.dy_peer,"thread","first","我在松林里散步",self.now)
+        with patch("operations.post",return_value={"msg_id":"ack"}):
+            self.s.reply(ops.Event("dy",one.dy,one.dy_peer,"first",self.now,"thread"),"沿路看到了什么？")
+        one.disarm()
+        self.s.hub=two=hub.Hub(self.root,self.ledger,self.private(douyin="other_name",lease="3"*32))
+        two.verified_dm(two.dy_peer,"thread","second","林中有几株兰花",self.now)
+        self.assertEqual(desk_sync.take(self.s),(None,"spacing"))
+        self.now+=6
+        (rid,event),status = desk_sync.take(self.s)
+        self.assertEqual(status,"claimed")
+        self.s.grant=replace(self.grant,handle=two.dy,owner="different_owner")
+        with patch("operations.post") as post,self.assertRaises(ValueError):
+            self.s.reply(event,"花是什么颜色？")
+        post.assert_not_called()
+        self.s.grant=replace(self.grant,handle=two.dy)
+        with patch("operations.post",side_effect=TimeoutError),self.assertRaises(ops.Uncertain):
+            self.s.reply(event,"花是什么颜色？")
+        with self.ledger.transaction() as db:
+            db.execute("update delivery set status='uncertain' where id=?",(rid,))
+        items = two.review_items()
+        self.assertEqual(len(items),1)
+        two.disarm()
+        self.change("update contacts set active=1-active")
+        self.s.hub=other=hub.Hub(self.root,self.ledger,self.private(contact=2,lease="4"*32))
+        self.assertEqual(other.review_items(),())
+        self.assertIn("切回原个体",other.summary())
+        with self.assertRaises(hub.Paused):
+            other.dismiss(items)
+        other.verified_dm(other.dy_peer,"thread","third","山下有片池塘",self.now)
+        self.assertEqual(desk_sync.take(self.s),(None,"review"))
+        self.change("update contacts set active=1-active")
+        gate=hub.Hub(self.root,self.ledger,self.private())
+        self.assertEqual(gate.review_items(),items)
+        gate.dismiss(items)
+        with self.ledger.transaction() as db:
+            self.assertFalse(gate.holds(db))
+            self.assertEqual(db.execute("select status from operations where status!='ack'").fetchall(),
+                             [("dismissed",)])
+
     def test_summary_identifies_only_current_silenced_routes(self):
         self.assertNotIn("停止接收",self.h.summary())
         with self.ledger.transaction() as db:

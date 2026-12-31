@@ -90,6 +90,23 @@ def run(folder):
         assert d.wait is None and show() == cold
         m, _ = talk(miss)
         assert m["creditKind"] == "same" and m["v22"] == {"source":1}
+        # Excluding the right side invalidates learning, never expands the
+        # cloud payload. Check the actual two local paths under forced sharing.
+        payloads = []
+        def capture_pair(db,prompt,raw,*args,**kw):
+            payloads.append(json.loads(raw))
+            raise language.Offline("isolated sharing probe")
+        with d.db:
+            d.db.execute("update preferences set enabled=1,share=1")
+        with patch.object(language,"complete",side_effect=capture_pair):
+            for kind in (None, "exclude", "include"):
+                if kind:
+                    edit(2,kind)
+                count = len(payloads)
+                talk("写一段关于春天的介绍。",cancel=True)
+                assert len(payloads)>count and not any(p.get("recent") for p in payloads)
+                assert not any(t in json.dumps(payloads,ensure_ascii=False) for t in (first,miss,"海边灯塔"))
+        d.handle(dict(op="off"))
         pending = show()
         assert pending["mirror"]["open"] == 1 and pending["pairs"] == 0
         for recall in ("我刚才说了什么", "我们聊到哪了", "继续刚才的话题"):

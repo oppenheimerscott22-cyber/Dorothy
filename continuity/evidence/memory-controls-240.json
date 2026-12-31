@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "direct_rejections": 40,
+  "pipe_requests": 16,
+  "pipe_rejections": 7,
+  "pairs_before_after": [
+    [
+      2,
+      2,
+      2
+    ],
+    [
+      2,
+      2,
+      2
+    ]
+  ],
+  "cross_profile": true,
+  "cross_peer": true,
+  "sleep_backup_restore": true
+}

@@ -236,6 +236,34 @@ class AtlasTests(TestCase):
         self.db.execute("update events set excluded=0 where id=3")
         self.assertNotIn("清泉街",self.idx.lookup(self.db,"书店",self.now).exact)
 
+    def test_middle_retraction_hides_orphans_and_restores_chain(self):
+        self.add("书店在沿江路")
+        self.add("更正 #1：书店在清泉街",1,meta={"atlasRevises":1})
+        self.add("更正 #2：书店搬到临海路了",3,meta={"atlasRevises":2})
+        self.add("更正 #3：书店搬到柳桥了",4,meta={"atlasRevises":3})
+        self.db.execute("update events set excluded=1 where id=2")
+        self.assertEqual(set(self.idx.nodes),{1})
+        self.assertEqual(self.idx.local_only,{1})
+        self.assertIn("沿江路",self.idx.lookup(self.db,"书店",self.now).exact)
+        self.db.execute("update events set excluded=0 where id=2")
+        self.assertEqual(self.idx.retired,{1:2,2:3,3:4})
+        self.assertIn("柳桥",self.idx.lookup(self.db,"书店",self.now).exact)
+        self.db.execute("update events set excluded=1 where id=1")
+        self.assertFalse(self.idx.nodes)
+
+    def test_withdrawn_pair_blocks_sharing_without_hiding_local_recall(self):
+        self.add("我想把海边灯塔的外墙画成深蓝色。")
+        self.add("你把我的意思听反了。",meta={"v22":{"source":1}})
+        self.add("我看见石桥上的一只雨燕。")
+        self.add("另一位的记录",peer=2,meta={"v22":{"source":3}})
+        for flag in (0,1,0):
+            self.db.execute("update events set excluded=1 where peer=2")
+            self.db.execute("update events set excluded=? where id=2",(flag,))
+            self.assertIn(1,self.idx.local_only)
+            self.assertNotIn(3,self.idx.local_only)
+            self.assertIn("深蓝色",self.idx.lookup(self.db,"灯塔",self.now).exact)
+            self.assertEqual(2 in self.idx.nodes,not flag)
+
     def test_repeated_field_and_many_alternatives_resolve_incrementally(self):
         for n in range(60):
             self.add("我的项目代号是木棉",n)

@@ -88,18 +88,22 @@ def prepare(folder):
 
 
 def verify(folder, ui):
-    portable.test(folder,ui,min_checks=200)
+    portable.test(folder,ui,min_checks=203)
     py=folder/"runtime"/"python.exe"
     run=portable.run
     run(py,"-I","-B","-X","utf8",folder/"engine"/"panel.py","--self-test",cwd=folder)
     run(py,"-I","-B","-X","utf8",folder/"engine"/"env_center.py","--self-test",cwd=folder)
     if ui:
+        # Validate the assembled learning path, not only the checkout.
+        run(sys.executable,"-I","-B","-X","utf8",HERE/"verify_240.py",folder)
         run(py,"-I","-B","-X","utf8",HERE/"run_v5f.py",folder)
         run(py,"-I","-B","-X","utf8",HERE/"run_atlas.py",folder)
         run(py,"-I","-B","-X","utf8",HERE/"run_growth.py",folder)
         run(py,"-I","-B","-X","utf8",HERE/"run_joint.py",folder)
         run(py,"-I","-B","-X","utf8",HERE/"run_situated.py",folder)
         run(py,"-I","-B","-X","utf8",HERE/"run_quiet240.py",folder)
+        run(py,"-I","-B","-X","utf8",HERE/"run_dm_receipt240.py",folder)
+        run(py,"-I","-B","-X","utf8",HERE/"run_memory_controls.py",folder)
         run(sys.executable,"-I","-B","-X","utf8",HERE/"verify_legacy.py",folder,"--focused")
         run(sys.executable,"-I","-B","-X","utf8",HERE/"run_ipc_v5f.py",folder)
     assert not (folder/"local").exists()

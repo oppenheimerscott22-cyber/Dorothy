@@ -46,7 +46,7 @@ def run(app):
         key = os.urandom(32)
         config = dict(root=str(root), consent="V5F", uid=d.store.uid, contact=1, key=key.hex(),
                       qq="10001", peer="10002", qq_api=18478, qq_token="synthetic_only",
-                      douyin="sample", dy_owner="sample_owner", dy_peer="sample_peer",
+                      douyin="sample", dy_client="sample_app", dy_owner="sample_owner", dy_peer="sample_peer",
                       dy_token="synthetic_only", dy_expiry=4102444800, qq_reply=True, dy_reply=True,
                       qq_context="V2.4", dy_context="V2.4")
         def start():
@@ -56,7 +56,7 @@ def run(app):
             return gate
         gate = start()
         def flags():
-            return tuple(gate.ledger.silenced(gate.scopes[k]) for k in ("qq", "dy_dm"))
+            return tuple(gate.silenced(k) for k in ("qq", "dy_dm"))
         def context():
             return d.handle(dict(op="growth", action="show", uid=d.store.uid, peer=1))["state"]["adaptation"]
         def poll(expect):
@@ -99,7 +99,7 @@ def run(app):
         gate = start()
         assert flags() == (True,False)
         receive("qq","小池塘里的睡莲开花了。")
-        poll("paused")
+        poll("idle")
         receive("dy","花圃外的木栏杆刚刷了油漆。")
         poll("settled")
         before = context()
@@ -114,17 +114,42 @@ def run(app):
             poll("withheld")
         assert context() == before and flags() == (True,True)
         assert (qq.call_count, dy.call_count, d.store.turns) == (2,3,5)
+        turns = d.store.turns
+        gate.disarm()
+        # A renamed account and a fresh lease are not a new recipient.
+        config["douyin"] = "renamed"
+        gate = start()
+        assert flags() == (True,True)
+        assert "QQ、抖音" in gate.summary()
         gate.disarm()
         gate.ledger.forget(gate.scopes.values())
         now[0] += 40*hub.DAY
         gate = start()
         assert flags() == (True,True)
         gate.disarm()
+        for new_person in (False,True):
+            if new_person:
+                d.handle(dict(op="create",name="空档案"))
+                config.update(uid=d.store.uid,contact=1)
+            else:
+                d.handle(dict(op="contact",kind="add",name="空联系人"))
+                config.update(contact=2)
+            gate = start()
+            assert flags()==(True,True) and not gate.recent()[0]
+            prev = d.store.turns
+            with patch.object(d,"begin",side_effect=blocked) as draft:
+                receive("qq","湖边的垂柳发芽了。")
+                receive("dy","窗台上的薄荷又长高了一点。")
+                poll("idle")
+                assert not d.wait and d.store.turns==prev and (qq.call_count,dy.call_count)==(2,3)
+                draft.assert_not_called()
+            gate.disarm()
         offline.assert_not_called()
         cloud.assert_not_called()
-        return dict(synthetic=True, messages=mid, turns=d.store.turns, qqMock=qq.call_count,
+        return dict(synthetic=True, messages=mid, turns=turns, qqMock=qq.call_count,
                     dyMock=dy.call_count, private=before["context"]["private"],
-                    queuedBlocked=True, draftCancelled=True, persistedRoutes=2, externalCalls=0)
+                    queuedBlocked=True, draftCancelled=True, persistedRoutes=2, externalCalls=0,
+                    renamed=True, rebindings=2, draftsAfterRebinding=0)
 
 
 if __name__ == "__main__":

@@ -133,6 +133,33 @@ def desktop(src):
     shutil.copyfile(HERE/"PersonalGrowth.cs", src/"PersonalGrowth.cs")
     shutil.copyfile(HERE/"SelfReflection.cs", src/"SelfReflection.cs")
     shutil.copyfile(HERE/"ContextGrowth.cs", src/"ContextGrowth.cs")
+    # Pause/resume deliberately do not increment the turn version. Also bind
+    # the rendered adaptation object, so a detached button cannot change a
+    # newer panel even after switching back to the same profile and peer.
+    personal = src/"PersonalGrowth.cs"
+    patch(personal, '        var toggle=Add(actions,Btn(paused?"恢复个人适配":"暂停个人适配",async(_,_)=>await ChangeLearning(paused?"resume":"pause")));',
+          '''        var displayed=ViewedOwner;
+        int displayedVersion=state.I("version");
+        Task ChangeDisplayedLearning(string action){
+            if(page!=2||!CanEditMemory(displayed)||state.I("version")!=displayedVersion||
+               !ReferenceEquals(data,state["adaptation"]))return Task.CompletedTask;
+            return ChangeLearning(action);
+        }
+        var toggle=Add(actions,Btn(paused?"恢复个人适配":"暂停个人适配",async(_,_)=>await ChangeDisplayedLearning(paused?"resume":"pause")));''')
+    patch(personal, 'Btn("重新积累",async(_,_)=>await ChangeLearning("restart"))',
+          'Btn("重新积累",async(_,_)=>await ChangeDisplayedLearning("restart"))')
+    paused = '        Expect(Read().B("paused")&&state.I("turns")==turns&&state.I("version")==version,"pause is not an extra turn");'
+    patch(personal, paused, paused+'''
+        var staleToggle=Control("PersonalToggle");
+        await Navigate(routeOrder[1]);
+        bool sawHistory=page==1&&Timeline.Children.Count>1;
+        await Navigate(routeOrder[7]);
+        bool sawAtlas=page==7&&atlasData!=null;
+        await Navigate(routeOrder[2]);
+        staleToggle.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Expect(sawHistory&&sawAtlas&&page==2&&!busy&&Read().B("paused")&&
+               state.I("version")==version&&state.I("turns")==turns,
+               "history, atlas and growth shortcut routes preserve pause and ignore detached controls");''')
     patch(src/"MainWindow.xaml.cs", '2=>"只描述已经发生的变化",',
           '2=>"查看自我判断、目标与学习证据",')
     patch(src/"MainWindow.xaml.cs", "        if(i==2)Visualize();",

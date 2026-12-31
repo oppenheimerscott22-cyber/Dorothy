@@ -1,6 +1,6 @@
 {
   "synthetic": true,
-  "messages": 13,
+  "messages": 17,
   "turns": 5,
   "qqMock": 2,
   "dyMock": 3,
@@ -8,5 +8,8 @@
   "queuedBlocked": true,
   "draftCancelled": true,
   "persistedRoutes": 2,
-  "externalCalls": 0
+  "externalCalls": 0,
+  "renamed": true,
+  "rebindings": 2,
+  "draftsAfterRebinding": 0
 }

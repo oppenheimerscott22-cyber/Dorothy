@@ -338,7 +338,7 @@ def _permitted(active, cfg):
     try:
         live=active.alive
         prefs=root/"preferences.dpapi"
-        if (prefs.resolve()!=prefs or live.resolve()!=live or live.read_text("ascii")!=active.lease
+        if (prefs.resolve()!=prefs or live.resolve()!=live or live.read_text("ascii")!=hub.QUEUE_PREFIX+active.lease
                 or not 0<=time.time()-live.stat().st_mtime<12):
             return False
         current=json.loads(hub.vault(prefs.read_bytes(),False))

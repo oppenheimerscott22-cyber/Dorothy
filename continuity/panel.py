@@ -61,6 +61,7 @@ class Panel:
         self.saved = json.loads(hub.vault(self.file.read_bytes(), False))
         self.key = bytes.fromhex(self.saved["key"])
         self.ledger = hub.Ledger(folder, self.key)
+        self.ledger.adopt_routes(self.saved, saved=True)
         self.live = self.server = self.dm_server = self.worker = self.current = None
         self.degraded = False
         self.next_pulse = 0
@@ -571,6 +572,7 @@ class Panel:
                 return
             # The consent dialog runs a nested Tk event loop: re-check the desktop before binding.
             hub.require(self.ready().binding == current.binding)
+            data["mail_protocol"] = "dm24"
             active = hub.Hub(self.local, self.ledger, data)
             self.live = active
             if active.qq:
@@ -872,7 +874,7 @@ def self_test(root):
         assert panel.saved["root"] == str(base / "local") and len(panel.saved["lease"]) == 32
         assert "qq_token" not in panel.saved and not panel.saved["qq_reply"]
         assert not panel.live.context_routes and not any(x.get() for x in panel.context_flags.values())
-        assert panel.live.alive.read_text("ascii") == panel.saved["lease"]
+        assert panel.live.alive.read_text("ascii") == hub.QUEUE_PREFIX + panel.saved["lease"]
         with patch.object(hub, "desktop_rows", return_value=[(1, 1, "虚构原话")]):
             panel.history()
         assert "虚构原话" in panel.out.get("1.0", "end")

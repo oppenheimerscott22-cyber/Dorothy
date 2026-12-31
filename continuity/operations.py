@@ -109,6 +109,45 @@ def _publication_post(path, grant, kind, payload):
                                          path, grant)
 
 
+def _dm_receipt(raw, owner, payload):
+    """Only settle an unambiguous single-recipient reply.
+
+    The legacy receipt needs only data.error_code and a top-level msg_id.
+    Optional details cannot overrule a failure or name a different route.
+    The request's msg_id identifies the incoming message, not the new reply.
+    """
+    packet = json.loads(raw.decode("utf8"), object_pairs_hook=_unique, parse_constant=lambda _: check(False))
+    request = json.loads(payload, object_pairs_hook=_unique)
+    check(isinstance(packet, dict) and isinstance(request, dict))
+    data = packet.get("data")
+    check(isinstance(data, dict) and "error_code" in data)
+    mid = _asset(packet.get("msg_id"))
+    target = {"open_id": owner, "from_user_id": owner, "to_user_id": request.get("to_user_id"),
+              "conversation_id": request.get("conversation_id"),
+              "conversation_short_id": request.get("conversation_id"), "msg_id": mid}
+
+    def verify(row):
+        check(isinstance(row, dict))
+        for name in ("err_no", "err_code", "error_code", "sub_error_code"):
+            if name in row:
+                check(str(row[name]) == "0")
+        for name in ("all_send_success", "send_success", "success"):
+            if name in row:
+                check(row[name] is True)
+        for name in target.keys() & row.keys():
+            check(target[name] and row[name] == target[name])
+
+    for row in (packet, data, packet.get("extra", {})):
+        verify(row)
+        if "send_msg_status_list" in row:
+            statuses = row["send_msg_status_list"]
+            check(isinstance(statuses, list) and len(statuses) == 1)
+            status = statuses[0]
+            verify(status)
+            check("error_code" in status and "send_msg_status_list" not in status)
+    return packet
+
+
 def post(path, grant, kind, payload):
     if path in (_UPLOAD, _CREATE, _USER):
         return _publication_post(path, grant, kind, payload)
@@ -120,16 +159,7 @@ def post(path, grant, kind, payload):
             check(response.status == 200)
             raw = response.read(65537)
             check(len(raw) <= 65536)
-            packet = json.loads(raw)
-            data = packet["data"]
-            check(str(data.get("error_code")) == "0" and str(packet.get("extra",{}).get("error_code",0))=="0")
-            if path.startswith("/im/send/msg/"):
-                check(packet.get("all_send_success",True) is True)
-                check(str(packet.get("extra",{}).get("sub_error_code",0))=="0")
-                if "send_msg_status_list" in packet:
-                    statuses=packet["send_msg_status_list"]
-                    check(isinstance(statuses,list) and len(statuses)==1 and str(statuses[0]["error_code"])=="0")
-            return packet
+            return _dm_receipt(raw, grant.owner, payload)
 
 
 @dataclass(frozen=True, repr=False)
@@ -142,9 +172,11 @@ class Grant:
     expires: float
 
     def valid(self, account, scope):
-        return (self.handle == account and bool(account) and self.expires > time.time()+60
-                and scope in self.scopes and bool(re.fullmatch(r"[\w-]{6,160}",self.owner))
-                and bool(re.fullmatch(r"[!-~]{10,4096}", self.token)))
+        return (self.handle == account and bool(account) and type(self.expires) in (int,float)
+                and time.time()+60 < self.expires < 253402300800
+                and scope in self.scopes and isinstance(self.owner,str)
+                and bool(re.fullmatch(r"[\w-]{6,160}",self.owner))
+                and isinstance(self.token,str) and bool(re.fullmatch(r"[!-~]{10,4096}", self.token)))
 
 
 @dataclass(frozen=True, repr=False)
@@ -193,14 +225,18 @@ class Session:
         def allowed():
             return self._allowed(op,account) and extra()
         check(allowed())
-        key = hub.digest(ledger.key, "action", account, op, event)
-        owner = hub.digest(ledger.key, "account", account)
+        identity = self.hub.reply_account(op.split(".")[0]) if op.endswith(".reply") else account
+        key = hub.digest(ledger.key, "action", identity, op, event)
+        owner = hub.digest(ledger.key, "account", identity)
         now = int(ledger.now())
         with ledger.transaction() as db:
             db.execute("""create table if not exists operations(
                 k text primary key,owner text,op text,ts integer,status text,proof text)""")
             # Crash, lost network or ambiguous response: fail closed even on restart.
             check(available(db,owner,op,key,now))
+            if identity != account:
+                legacy = hub.digest(ledger.key, "action", account, op, event)
+                check(not db.execute("select 1 from operations where k=? and owner=?", (legacy,owner)).fetchone())
             db.execute("insert into operations values(?,?,?,?,'pending',null)",(key,owner,op,now))
         try:
             check(allowed())
@@ -220,6 +256,20 @@ class Session:
                        ("already" if result=="already" else "ack",hub.digest(ledger.key,result),key))
         return result
 
+    def reply_permitted(self, event):
+        if event.channel not in ("qq","dy"):
+            return False
+        is_qq = event.channel == "qq"
+        account = self.hub.qq if is_qq else self.hub.dy
+        if (event.account != account or event.peer != (self.hub.peer if is_qq else self.hub.dy_peer)
+                or not self._allowed(event.channel+".reply",account)):
+            return False
+        if is_qq:
+            return not event.conversation
+        return bool(self.grant and self.grant.valid(account,"im.direct_message") and event.conversation
+                    and event.peer == self.dy_peer and event.peer != self.grant.owner
+                    and (not self.hub.dy_owner or self.hub.dy_owner == self.grant.owner))
+
     def reply(self, event, text):
         check(event.channel in ("qq","dy") and 0 < len(text) <= 500 and event.mid and event.peer)
         check(not hub.inbox._risk(text) and not hub.body.command(text))
@@ -232,12 +282,9 @@ class Session:
                 return False
             channel = "qq" if is_qq else "dy_dm"
             if (not self.hub.mail(channel,event.peer,event.conversation,event.mid,event.at)
-                    or self.hub.ledger.silenced(self.hub.scopes[channel])):
+                    or self.hub.silenced(channel)):
                 return False
-            if is_qq:
-                return True
-            return bool(self.grant and self.grant.valid(account,"im.direct_message") and event.conversation
-                        and event.peer != self.grant.owner)
+            return self.reply_permitted(event)
         def send(allowed):
             if is_qq:
                 return qq_actions.send(self.qq_port,self.qq_token,account,event.peer,text,allowed)
