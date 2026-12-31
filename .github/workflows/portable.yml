@@ -44,6 +44,10 @@ jobs:
         run: python -I -B -X utf8 continuity/verify_experience_net.py holdout
       - name: Cross-check 2.4 evidence, historical counterexample and weighted estimates
         run: python -I -B -X utf8 continuity/verify_240.py
+      - name: Check the isolated R6404 experiment (no retraining or holdout generation)
+        run: python -I -B -X utf8 research/v6a/abstain/test_6404.py
+      - name: Confirm the R6404 validation decision against its locked design
+        run: python -I -B -X utf8 research/v6a/abstain/audit.py
       - name: Exercise five years of synthetic memory and retraction
         run: python -I -B -X utf8 continuity/benchmark_atlas.py --rows 10000
       - name: Verify personal checkpoint restore, exclusion and replay

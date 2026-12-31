@@ -1,6 +1,6 @@
 # Windows 便携版构建与更新
 
-**当前分支：2.4.0，尚未对外发布。** 在 Windows x64 上准备 CPython 3.14.7（含 Tk 9）、.NET 10 SDK、Visual Studio x64 CRT、Node 和 Git LFS。下列两种方式使用同一个[集成构建器](../continuity/build_v5f.py)，不会直接安装、标记版本、上传或改写旧基线。
+**Windows x64 · 2.4.0** 在 Windows x64 上准备 CPython 3.14.7（含 Tk 9）、.NET 10 SDK、Visual Studio x64 CRT、Node 和 Git LFS。下列两种方式使用同一个[集成构建器](../continuity/build_v5f.py)，不会直接安装、标记版本、上传或改写旧基线。
 
 ### 独立验收，推荐先用这一项
 
@@ -20,7 +20,7 @@ py -3.14 -I -B -X utf8 continuity\verify_240.py .\dist-preview\Dorothy
 
 在根目录运行 `py -3.14 -I -B -X utf8 continuity/build_v5f.py release`，产物为 `dist/Dorothy-2.4.0-windows-x64.zip` 和校验文件。此命令只构建和验证文件。标准包使用正常更新和数据路径，不能当作隔离验收包。参阅[专号使用说明](../continuity/README.md)、[版本说明](release-2.4.0.md)与[现有发行工作流](../.github/workflows/portable.yml)。
 
-维护者执行仓库测试时，先在构建用 Python 中运行 `py -3.14 -I -B -m pip --isolated install --require-hashes --only-binary=:all: --no-deps -r packaging/test-numeric.txt`。发行包独立携带 NumPy。2.4 的构建门槛包含重新解压、至少 200 项界面检查、各面板、个人适配、情境与反馈闭环、五组兼容检查、模拟 IPC 和同包模拟升级。[完整实验](../continuity/SITUATED.md)和[旧版兼容验收](../continuity/verify_upgrade.py)与日常构建分开。使用真实旧程序测试时传入旧版和新版的程序目录，档案由脚本在临时目录中从头创建。
+维护者执行仓库测试时，先在构建用 Python 中运行 `py -3.14 -I -B -m pip --isolated install --require-hashes --only-binary=:all: --no-deps -r packaging/test-numeric.txt`。发行包独立携带 NumPy。2.4 的构建门槛包含重新解压、至少 203 项界面检查、各面板、个人适配、情境与反馈闭环、五组兼容检查、模拟 IPC 和同包模拟升级。[完整实验](../continuity/SITUATED.md)和[旧版兼容验收](../continuity/verify_upgrade.py)与日常构建分开。使用真实旧程序测试时传入旧版和新版的程序目录，档案由脚本在临时目录中从头创建。
 
 ### 已发布标准版的更新（不适用于验收版）
 

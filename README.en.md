@@ -1,14 +1,16 @@
 # Dorothy
 
-**[Download Windows x64 portable ZIP · v2.2.0](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v2.2.0/Dorothy-2.2.0-windows-x64.zip)** · [Release notes and SHA-256](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v2.2.0)
+**[Download Windows x64 portable ZIP · v2.4.0](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v2.4.0/Dorothy-2.4.0-windows-x64.zip)** · [Release notes and SHA-256](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v2.4.0)
 
-## 2.4.0 preview · Context, reassessment and sleep
+## 2.4.0 · Context, reassessment and sleep
 
-The download above remains **2.2.0**. This branch combines 2.3 and 2.4. The independent preview starts empty, uses a separate profile and channel directory, and does not take automatic updates. Build it with [the Windows instructions](packaging/README.md). Never install a preview over an existing app.
+This release combines 2.3 and 2.4. Close the old channel panel before updating, and keep the entire `local` folder. The regular ZIP includes the runtime and the frozen shared model. An optional [isolated preview build](packaging/README.md) uses separate data and never upgrades an installed copy.
 
 Press **Ctrl+3**. Dorothy can distinguish two topics when the same contact gives consistently opposite feedback, test an earlier conclusion on 12 later observations and compare two bodily predictions after waking. A topic replaces, rather than stacks with, the pooled signal. Private feedback needs separate opt-in per channel. The same seven layers make one decision. No persona, value or preferred action is supplied.
 
-In synthetic desktop comparisons the topic changed the selected response at a controlled draw. Sleep corrections reduced prediction error by 3.20% on 89 affected pairs but only 0.062% across all 1,560 eligible pairs. These are not measurements of human satisfaction. None of the three V6A experiments qualified for the app. [Methods and results](continuity/SITUATED.md) · [V6A research](research/v6a/README.md)
+In synthetic desktop comparisons the topic changed the selected response at a controlled draw. Sleep corrections reduced prediction error by 3.20% on 89 affected pairs but only 0.062% across all 1,560 eligible pairs. These are not measurements of human satisfaction. None of the four V6A experiments qualified for the app. [Methods and results](continuity/SITUATED.md) · [V6A research](research/v6a/README.md)
+
+Memory edits are locked until Dorothy wakes up. Withdrawing an evaluation does not expose its private source to a cloud service. A private recipient's opt-out survives local rebinding and an account rename. Conflicting delivery receipts require review in the original profile rather than an automatic retry.
 
 **2.2.0 · Experience learning, self-assessment and short-term goals** (2.1 + 2.2). Press **Ctrl+3** to inspect a correction, a later attempt to check the same topic, and the evidence for its result. The desktop can answer “你怎么看自己？” and “你现在有什么目标？” locally. Silence is not a verdict. Withdrawing a source removes dependent claims, not the conversation.
 

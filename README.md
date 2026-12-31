@@ -4,15 +4,15 @@
 
 **从经历中学习的本地桌面伙伴 · A local-first desktop companion that learns from experience**
 
-### [下载 Windows x64 免安装版 · v2.2.0](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v2.2.0/Dorothy-2.2.0-windows-x64.zip)
+### [下载 Windows x64 免安装版 · v2.4.0](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v2.4.0/Dorothy-2.4.0-windows-x64.zip)
 
-[发布说明与 SHA-256](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v2.2.0) · [专号值守与记忆](continuity/README.md) · [便携版构建与验收](packaging/README.md)
+[发布说明与 SHA-256](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v2.4.0) · [专号值守与记忆](continuity/README.md) · [便携版构建与验收](packaging/README.md)
 
 ![Windows](https://img.shields.io/badge/Windows-x64-0078D4)
 ![Python](https://img.shields.io/badge/Python-3.14-3776AB)
 ![WPF](https://img.shields.io/badge/WPF-.NET%2010-512BD4)
 ![CPU](https://img.shields.io/badge/inference-CPU-13795b)
-![Version](https://img.shields.io/badge/desktop-2.2.0-173b37)
+![Version](https://img.shields.io/badge/desktop-2.4.0-173b37)
 [![MIT](https://img.shields.io/badge/license-MIT-13795b)](LICENSE)
 
 简体中文 · [English](README.en.md) · [更新记录](CHANGELOG.md) · [报告问题](../../issues/new/choose)
@@ -23,9 +23,9 @@
 
 便携版默认每天向 GitHub 检查一次正式版，后台下载并核对 SHA-256，正常退出、下次启动时备份并试读档案，成功后切换。点击「版本与更新」可关闭自动检查。更新请求不发送聊天或记忆。
 
-## 2.3 + 2.4 联合验收 · 同一个人，不同话题
+## 2.3 + 2.4 联合更新 · 同一个人，不同话题
 
-**有时我想让你听我说，有时我想听你的建议。你能从相处中分辨吗？** 在 2.4.0 验收版按 **Ctrl+3**，打开「情境与巩固」，也可以直接问「你在不同情况下会怎么回应？」「我们相处久了有什么变化？」「你睡醒后学到了什么？」。
+**有时我想让你听我说，有时我想听你的建议。你能从相处中分辨吗？** 在 2.4.0 按 **Ctrl+3**，打开「情境与巩固」，也可以直接问「你在不同情况下会怎么回应？」「我们相处久了有什么变化？」「你睡醒后学到了什么？」。
 
 ![Dorothy 2.4.0 · 合成档案，证据不足时保留原判断](continuity/context-preview.png)
 
@@ -33,9 +33,9 @@
 - **回头核对。** 先记录判断，再用之后 12 条新的桌面反馈检验。相处史能显示支持、反转、证据不足和到期搁置，不把沉默当成不喜欢。
 - **睡醒再验证。** 醒来整理回访时的精力、负荷预测偏差。只有新观测胜过原来的两种预测才采用修正，既不改身体，也不额外抽取动作。
 
-**进度：独立验收，页首下载仍指向 2.2.0。** 验收版从空白档案开始，不读取已安装版的渠道设置，不自动更新。40,202,627 个共享参数和每个对象 2,270 个可学习参数均不变。受控实验显示话题可以改变选择，但睡醒修正对全部合格回访的平均收益仅约 0.062%。这些不是对真人相处质量的测量。
+**沿用原个体，也可以新建一个空白个体。** 从 2.2 升级时先正常关闭旧值守面板。睡眠时经历只读，撤回评价后原话仍留在本地。改显示号或换联系人不会重置对方的拒收。40,202,627 个共享参数和每个对象 2,270 个可学习参数均不变。受控实验显示话题可以改变选择，但睡醒修正对全部合格回访的平均收益仅约 0.062%。这些不是对真人相处质量的测量。
 
-[实验结果与复验](continuity/SITUATED.md) · [中文反馈](continuity/LANGUAGE230.md) · [睡醒修正](continuity/CONSOLIDATION.md) · [三轮未接入的 V6A 研究](research/v6a/README.md) · [独立验收版构建](packaging/README.md)
+[实验结果与复验](continuity/SITUATED.md) · [中文反馈](continuity/LANGUAGE230.md) · [睡醒修正](continuity/CONSOLIDATION.md) · [四轮未接入的 V6A 研究](research/v6a/README.md) · [独立验收版构建](packaging/README.md)
 
 ## 2.1 + 2.2 联合更新 · 经历学习、自我认知与自主目标
 
@@ -63,7 +63,7 @@
 
 **1.8 · [环境管理中心](continuity/README.md#环境管理中心)**：与 1.9 合并发行。可查 Edge、FFmpeg、ComfyUI Desktop 版本，逐项确认升级或修复，选择新装位置、校验 H3 权重，设置本机制片时段和空闲门槛。只聊天无需安装这些工具。
 
-**公开创作**：打开「专号与创作 · 2.2」，可分别开启观看、生成评论、自主选题与制作、公开发布。她从过滤后的字幕和公开经历里找素材，不再从候选句里选评论，也不再等你挑一条 MP4。由本地决定是否行动；文字交给已开启的语言服务，制片另需本机 ComfyUI MiniMax H3 和 FFmpeg。默认关闭，旧权限不自动升级。真实账号仍需单独联调。详见[使用说明](continuity/README.md)。
+**公开创作**：打开「专号与创作 · 2.4」，可分别开启观看、生成评论、自主选题与制作、公开发布。她从过滤后的字幕和公开经历里找素材，不再从候选句里选评论，也不再等你挑一条 MP4。由本地决定是否行动；文字交给已开启的语言服务，制片另需本机 ComfyUI MiniMax H3 和 FFmpeg。默认关闭，旧权限不自动升级。真实账号仍需单独联调。详见[使用说明](continuity/README.md)。
 
 已有「版本与更新」的版本请优先使用内置更新，正常退出后重新打开。没有内置更新时，先备份并退出，将新版解压到全新目录。首次运行前，把旧版完整的 local 文件夹复制到新版 Dorothy.exe 旁边（不是 local/local），保留原目录。请使用同一 Windows 账户。以后始终启动最外层 Dorothy.exe。
 

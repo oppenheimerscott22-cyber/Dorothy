@@ -31,7 +31,9 @@
 
 - QQ 和抖音各自要求先授权回复、再单独选择参加情境学习。旧配置不加入。同一个体和同一个已核对联系人可共享统计；**一次反馈归因必须发生在同一平台、专号、会话和连续授权中**。桌面核对目标、相处复核和个人统计回答不开放给专号。
 - [投递与回执](bridge.py)取平台时间和本机收到时间的较早值，拒绝在回复之前已排队的评价。新私信的归因还要满足 5 分钟内进入处理、紧邻上一条已送达回复且在 24 小时内。发送途中授权撤销时不再新增对应的评价。关闭开关不删除历史；单条可在「经历」排除。
-- [拒收处理](hub.py)区分直接拒收与转述。明确拒收持续暂停该会话的自动回复；可疑引用只拦当前消息。面板会提示已暂停。13 条合成输入经真实本地队列、桌面与模拟平台，完成 5 次模拟投递、2 条有效私信反馈，验证了提前排队、草稿取消及两路静默持久化，外部请求为零。[记录](evidence/quiet-240.json)
+- [拒收处理](hub.py)区分直接拒收与转述。明确拒收持续暂停该收件人的自动回复；可疑引用只拦当前消息。17 条合成输入经真实队列、桌面与模拟平台，5 次模拟投递、2 条有效私信反馈。改显示号、清暂存、经过 40 天、换联系人和换档案后静默仍生效；最后两次换绑没有创建草稿。[记录](evidence/quiet-240.json)
+- [回执复核](run_dm_receipt240.py)：6 次模拟发送中 4 次结算，2 次出现矛盾字段或重复键，停在待核对；不重发、不产生评价，另一个渠道正常。12 组无效授权与 2.2 旧心跳走独立校验。只用测试替身，真实平台账号未参与。[记录](evidence/dm-receipt-240.json)
+- [经历编辑](run_memory_controls.py)：睡眠、切换联系人和同号备份副本下，40 次无效直调和 7 次无效 IPC 写入被拦截。唤醒后仍核对操作归属。撤回评价后只查当前对象的来源编号，不读取已排除的文字，不把被评价的原话交回云端。编号更正依赖有效前序，缺失时后续更正不自动变成独立事实。[记录](evidence/memory-controls-240.json)
 - 另一次固定模板质量演练有 16,000 条输入，7,800 条噪声没有进入对话和视频暂存层，1,822 条有效短内容没有被隔离或拦截。模板命中率不代表未来真实私信的检出率。
 
 ### 桌面对照 2402
@@ -97,7 +99,9 @@
 
 ## V6A 与桌面分开验收
 
-[首轮](../research/v6a/README.md)独立留出改善 2.17043%；[第二轮](../research/v6a/gate/README.md)独立留出改善 4.98918%，没有达到原先 5% 的最低要求；[第三轮](../research/v6a/residual/README.md)验证改善 4.90413%，按协议停止，没有留出分数。数据、对照和阶段不同，不能串成同一条提升曲线。实验权重和语料均不进入桌面 ZIP。
+[首轮](../research/v6a/README.md)独立留出改善 2.17043%；[第二轮](../research/v6a/gate/README.md)独立留出改善 4.98918%，没有达到原先 5% 的最低要求；[第三轮](../research/v6a/residual/README.md)验证改善 4.90413%；[第四轮](../research/v6a/abstain/README.md)验证改善 1.073%，且噪声环境退化 0.182%。后两轮按协议停止，没有留出分数。数据、对照和阶段不同，不能串成同一条提升曲线。实验权重和语料均不进入桌面 ZIP。
+
+发布前按相同协议重放 2404 和 2405，验证隐私过滤及睡眠编辑保护不改变原实验。仅更新实际运行过的 atlas.py 和打包 core.py 指纹，其他汇总字段逐项一致。这是同一批合成案例的复验，不是新的独立留出。
 
 ## 本地复验
 
@@ -111,6 +115,8 @@ py -3.14 -I -B -X utf8 continuity\verify_situated.py locked
 py -3.14 -I -B -X utf8 continuity\test_consolidation.py --experiment holdout
 & $py -I -B -X utf8 continuity\run_situated.py $app
 & $py -I -B -X utf8 continuity\run_quiet240.py $app
+& $py -I -B -X utf8 continuity\run_dm_receipt240.py $app
+& $py -I -B -X utf8 continuity\run_memory_controls.py $app
 & $py -I -B -X utf8 continuity\run_long_view.py $app
 & $py -I -B -X utf8 continuity\run_sleep_desktop.py $app --workers 3
 & $py -I -B -X utf8 continuity\year_desktop.py $app
