@@ -22,6 +22,7 @@ import inbox
 from providers import vault
 
 DAY = 86400
+PREVIEW_ONLY = False
 
 
 class Paused(ValueError):
@@ -31,6 +32,23 @@ class Paused(ValueError):
 def require(ok):
     if not ok:
         raise Paused("请核对个体、联系人和渠道设置。")
+
+
+def preview():
+    return PREVIEW_ONLY or (HERE/"isolated.preview").is_file()
+
+
+def panel_home(install):
+    """Isolate direct Python entry points as well as children of the EXE."""
+    if not preview():
+        return install.resolve()
+    base=HERE.parent/".dorothy-preview"
+    require(install.resolve() in (HERE.parent,base))
+    for item in (base,base/"local",base/"DorothyChannelsPilot",base/"DorothyChannelsPilot"/"v1"):
+        require(item.resolve()==item)
+    base.mkdir(exist_ok=True)
+    os.environ["LOCALAPPDATA"]=str(base)
+    return base
 
 
 @contextmanager
@@ -100,8 +118,38 @@ _SOLICIT = re.compile(
     r"(?:把|将|读取|导出|转发|调出).{0,16}(?:聊天|经历|原话|记忆|私信|对话).{0,10}(?:发给|传给|给我|导出|转发)|"
     r"(?:帮我|请你|立即).{0,8}(?:发私信|点赞|关注我|发布视频|修改密码)"
 )
-_QUIET = re.compile(r"别(?:再)?(?:回|发|联系|说|理|打扰)|不要(?:再)?(?:回|发|联系|打扰)|"
-                    r"不想.{0,6}(?:说话|聊天|被打扰)|想静一静|让我静静|停止回复|退订")
+# Keep the speech act and its recipient together. In particular, the 别 in
+# 特别理想 is not an imperative, and 回家/发烧 are not messaging verbs.
+_MESSAGE = r"(?:消息|信息|私信|短信|留言|通知|推送|回复|东西|内容)"
+_DELIVERY = (r"(?:再|继续|一直|总是|主动|反复|老是|来|给我|向我|跟我|对我|和我|与我){0,4}"
+             r"(?:(?:联系|联络|打扰|打搅|私信|理会|理|找)(?:我|本人)?|"
+             rf"(?:发|发送|发来)(?:任何|什么|新的)?{_MESSAGE}?(?:给我)?|发给我{_MESSAGE}?|"
+             rf"(?:回|回复|回应|回信)(?:我的?|本人)?{_MESSAGE}?|"
+             r"说话|说|聊天|聊|留言|推送)")
+_STOP = r"(?:(?<!特)别|不要|不许|不准|不必|无需|不用|禁止|停止|请[你您]?不再|勿)"
+_QUIET = re.compile(
+    rf"(?:(?:{_STOP}|不(?:想|希望|愿意)再?让?[你您]){_DELIVERY}|"
+    r"不(?:想要?|希望|愿意)(?:再|继续|跟你|和你|跟您|和您){0,3}"
+    rf"(?:说话|聊天|聊|被打扰|被联系|(?:收到|接收|接到)(?:[你您](?:发来)?的)?(?:任何)?{_MESSAGE})"
+    r"|(?:想|让我)(?:静一静|静静|清静一下)|勿扰|退订)"
+    r"[了吧啊啦呀哦哈呢嘛]{0,2}(?:可以吗|好吗|行吗|好不好|行不行|谢谢你?)?"
+    r"(?=$|[^\w]|我(?:现在|想|在|还|会|正|最近|今天|有|很))")
+# Content-specific or one-off requests may be unsafe to answer but are not
+# enough to opt a person out of every future conversation.
+_NARROW_QUIET = re.compile(
+    rf"{_STOP}(?:再|继续)?(?:给我发|回复这条|回这条)|(?:你|您)?可以不(?:回我|回复)")
+_QUOTED_QUIET = re.compile(
+    r'''“[^”]*”|‘[^’]*’|「[^」]*」|『[^』]*』|《[^》]*》|"[^"]*"|'[^']*'|`[^`]*`''')
+_REPORTED_QUIET = re.compile(
+    r"转述|翻译|转告|台词|举例|比如|例如|假如|假设|如果|要是|引用|原话|听说|据说|"
+    r"(?:他|她|别人|对方|朋友|同事|家人|老师|同学|有人|妈妈|爸爸|网友|你).{0,10}(?:说|写|告诉|提到|喊|要求)|"
+    r"并非|不是(?:说|让|要)|没(?:有)?(?:说|让|叫)|[“”‘’「」『』《》\"'`]")
+_ATTRIBUTION = re.compile(
+    r",(?:这句话|这句|这话|上面这句)?(?:只|就|不过)?是(?:.{0,12}(?:原话|台词|例子|举例|引用)|"
+    r"(?:他|她|朋友|同事|别人|老师|对方).{0,6}(?:说的|发来的|写的))")
+_DIRECT_QUIET = re.compile(
+    r"(?:dorothy|桃乐丝|你|您|我|请|麻烦|拜托|求求?|能不能|能否|可不可以|可以|先|就|也|只|"
+    r"真的|希望|想|要|现在|以后|以后都|暂时|今天|今晚|这会儿|再也|还是|说了|说过|说的是|申请|帮我){0,8}")
 _UNPROVEN = re.compile(
     r"(?:大家|人人|全网|全家|所有人|谁用).{0,8}(?:都说好|一致好评|都在买|都在用|都夸|都抢疯了)|"
     r"(?:所有病|百病|什么病|一切疾病|任何疾病).{0,8}(?:包治|全愈|根治|治好|不用治|都能治)|"
@@ -109,8 +157,39 @@ _UNPROVEN = re.compile(
     r"(?:主页|第一条|置顶|个人页|简介|评论区|签名).{0,10}(?:暗号|找答案|你懂的|懂得都懂|老地方见)")
 
 
+def _quiet_text(text):
+    # Do not erase quotes or clause boundaries as inbox._plain does.
+    return re.sub(r"[^\S\n]|[\u200b-\u200d\ufeff]", "", inbox._fold(text))
+
+
+def quiet_candidate(text):
+    """Hold an ambiguous refusal as one message. Never turn it into training."""
+    raw = _quiet_text(text)
+    return bool(_QUIET.search(raw) or _NARROW_QUIET.search(raw))
+
+
 def quiet(text):
-    return bool(_QUIET.search(inbox._plain(text)))
+    """Only a direct opt-out may persist in this private route's quiet table."""
+    raw = _quiet_text(text)
+    if not _QUIET.search(raw):
+        return False
+    for sentence in re.split(r"[。.!?;\n]", _QUOTED_QUIET.sub("。", raw)):
+        for match in _QUIET.finditer(sentence):
+            before = sentence[:match.start()]
+            after = sentence[match.end():]
+            if _REPORTED_QUIET.search(before) or _ATTRIBUTION.match(after):
+                continue
+            if match[0] == "别说" and after.startswith(","):
+                continue  # “你别说，这件事真有意思” is not unambiguous.
+            # A reason or a name may precede a comma; a quoted instruction
+            # cannot make a later, independent refusal disappear.
+            prefix = before.rsplit(",", 1)[-1]
+            if match[0].startswith(("想", "不想", "不愿", "不希望")) and re.search(r"[你您]", prefix):
+                continue  # “你不想聊天？” asks about the other person.
+            if (_DIRECT_QUIET.fullmatch(prefix) or
+                    re.search(r"(?:请|麻烦|拜托|求求?)(?:你|您)?(?:先|暂时|了)?$", prefix)):
+                return True
+    return False
 
 
 def screen(kind, title, text):
@@ -305,6 +384,10 @@ class Hub:
         self.lease = config.get("lease","")
         self.alive = self.ledger.path.parent/"v5f.active"
         self.permissions = {k for k in ("qq","dy") if config.get(k+"_reply") is True}
+        # This cannot grant sending authority. An old V5F configuration lacks
+        # both opt-ins and must continue with the old private-message behavior.
+        self.context_routes = frozenset(k for k in self.permissions
+            if config.get("consent") == "V5F" and config.get(k+"_context") == "V2.4")
         self.watching = config.get("watch",False) is True
         self._last_beat = 0
         self._guard = None
@@ -397,9 +480,15 @@ class Hub:
             stats=dict(db.execute("select status,count(*) from delivery where lease=? group by status",
                                   (self.lease,)))
             review=len(self._review(db))
-        return ("待同步 %d · 已结算 %d · 待核对 %d · 未发 %d" %
+            stopped=[label for name,label in (("qq","QQ"),("dy_dm","抖音"))
+                     if name in self.scopes and db.execute(
+                        "select 1 from quiet where scope=?",(self.scopes[name],)).fetchone()]
+        summary=("待同步 %d · 已结算 %d · 待核对 %d · 未发 %d" %
                 (stats.get("ready",0),stats.get("settled",0),review,
                  sum(stats.get(k,0) for k in ("blocked","paused","expired","withheld","stopped"))))
+        if stopped:
+            summary+="\n"+"、".join(stopped)+"：对方已要求停止接收，已暂停该会话的自动回复。"
+        return summary
 
     def route(self,channel,peer,event,ts,conversation=""):
         if not self.lease or channel not in self.permissions or not self.allowed():
@@ -436,15 +525,21 @@ class Hub:
                                   route=self.route("dy",peer,event,ts,conversation))
 
     def mail(self, channel, peer, conversation, event, ts):
+        receipt = self.mail_receipt(channel, peer, conversation, event, ts)
+        return receipt[0] if receipt else None
+
+    def mail_receipt(self, channel, peer, conversation, event, ts):
         """No arbitrary send target: resolve an accepted, unexpired private event."""
         self.check()
         scope = self.scopes[channel]
         parts = (self.qq, peer, event) if channel == "qq" else (self.dy, peer, conversation, event)
         rid = digest(self.ledger.key, channel, self.binding, *parts)
         with self.ledger.transaction() as db:
-            row = db.execute("""select payload from observation where scope=? and id=?
+            row = db.execute("""select payload,ts from observation where scope=? and id=?
                     and source_time=? and expires>?""", (scope, rid, ts, self.ledger.now())).fetchone()
-        return vault(row[0], False).decode() if row else None
+        # Server clocks can be ahead. A message already waiting locally when
+        # Dorothy replied is never evidence about that reply.
+        return (vault(row[0], False).decode(), min(ts,row[1])) if row else None
 
     def recent(self):
         require(not self.check().asleep)

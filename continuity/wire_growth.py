@@ -48,7 +48,9 @@ def engine(root):
             final,base,erase=growth.policy(table,signal,u,final,base,erase)
         chosen=int(u>=final[0])""")
     patch(root/"profile_archive.py", "        if 'creditKind' in m:",
-          """        if 'v22' in m:
+          """        from situated import valid_extras
+        _check(valid_extras(m,text))
+        if 'v22' in m:
             from reflection import valid_record
             _check(valid_record(m['v22'],i,text,m))
         if 'v2' in m:
@@ -78,10 +80,10 @@ def engine(root):
             state.update(people=s.people()""")
     patch(core, "        exact=(memory.exact or encounter.wording",
           """        direct,source=self.growth.direct(self.atlas,s,encounter.active_id(self.db),
-                                         text,body.at,channel_local)
+                                         text,body.at,channel_local,linked_feedback)
         exact=(memory.exact or direct or encounter.wording""")
     patch(core, "        allowed=(0,1) if requested is None else (requested,)",
-          """        receipt_reply=bool(source and 'source' in source)
+          """        receipt_reply=bool(source and ('source' in source or 'feedback24' in source))
         if receipt_reply:
             # Both choices have exactly the same local acknowledgement.
             # It is neither a forced task nor evidence for a motor.
@@ -92,11 +94,9 @@ def engine(root):
     patch(core, "            evidence='fixed'", "            evidence='same' if receipt_reply else 'fixed'")
     patch(core, "            with decisions.for_policy(self.db,s.person) as policy:",
           """            with (self.growth.bind(s,self.atlas.index,encounter.active_id(self.db),
-                                   before,text,requested is None and not receipt_reply,channel_local) as probe,
-                  decisions.for_policy(self.db,s.person) as policy):""")
-    patch(core, "                contrast={} if requested is None else None",
-          """                checking=self.growth.planning(probe,text,body,local_only)
-                contrast={} if requested is None else None""")
+                                   before,text,requested is None and not receipt_reply,channel_local,linked_feedback) as probe,
+                  decisions.for_policy(self.db,s.person) as policy):
+                checking=self.growth.planning(probe,text,body,local_only)""")
     patch(core, "if (channel_local or local_only or memory.no_cloud) else assist(",
           "if (checking or channel_local or local_only or memory.no_cloud) else assist(")
     patch(core, "                        if observed and evidence=='local':audit.update(formRead=observed)",
@@ -132,6 +132,7 @@ def engine(root):
 def desktop(src):
     shutil.copyfile(HERE/"PersonalGrowth.cs", src/"PersonalGrowth.cs")
     shutil.copyfile(HERE/"SelfReflection.cs", src/"SelfReflection.cs")
+    shutil.copyfile(HERE/"ContextGrowth.cs", src/"ContextGrowth.cs")
     patch(src/"MainWindow.xaml.cs", '2=>"只描述已经发生的变化",',
           '2=>"查看自我判断、目标与学习证据",')
     patch(src/"MainWindow.xaml.cs", "        if(i==2)Visualize();",
@@ -139,9 +140,11 @@ def desktop(src):
             new{op="growth",action="show",uid=current,peer})));""")
     patch(src/"Growth.cs", "        var habit=new StackPanel();",
           """        SelfPanel(state.O("adaptation"),b.B("asleep"));
+        ContextPanel(state.O("adaptation"),b.B("asleep"));
         PersonalPanel(state.O("adaptation"),b.B("asleep"));
         var habit=new StackPanel();""")
     patch(src/"Verification.cs", "        await VerifyAtlasJourney();",
           """        await VerifyAtlasJourney();
         await VerifyPersonalGrowth();
-        await VerifySelfReflection();""")
+        await VerifySelfReflection();
+        await VerifyContextGrowth();""")

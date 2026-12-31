@@ -200,10 +200,24 @@ def run(folder):
         assert "draft" not in d.begin(target)
         assert inspect() == learned
         d.handle(dict(op="care",kind="wake"))
-        assert inspect() == learned
+        # This is the first wake in this trace. It must seal the already
+        # measured residuals exactly once, not change any prior fit, add a
+        # sample, or approve its own correction.
+        awake = inspect()
+        if (folder/"version.txt").read_text("ascii").strip() in {"v2.0.0","v2.0.1","v2.2.0"}:
+            assert awake == learned
+        else:
+            before, after = learned["consolidation"], awake["consolidation"]
+            assert before["cycles"] == before["consolidated"] == 0
+            assert before["pending"] == before["pairs"] > 0
+            assert after["cycles"] == 1 and after["pending"] == 0
+            assert after["consolidated"] == after["pairs"] == before["pairs"]
+            assert after["days"] > 0 and after["lastWake"] > last
+            assert not after["born"] and not after["active"] and after["strength"] == 0
+            assert awake == {**learned, "consolidation": after}
         d.close()
         d = begin()
-        assert inspect() == learned
+        assert inspect() == awake
         assert d.growth.view.saved==0, "discarded prefix unexpectedly retained"
         assert parameters(model) == identity
         uid = d.store.uid

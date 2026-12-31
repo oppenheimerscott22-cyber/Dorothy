@@ -31,6 +31,9 @@ def check(app):
 
     with tempfile.TemporaryDirectory(prefix="V5F-IPC-") as d, ExitStack() as stack:
         base=Path(d).resolve()
+        if (app/"engine"/"isolated.preview").is_file():
+            base=base/".dorothy-preview"
+            base.mkdir()
         local=base/"local"
         cache=base/"DorothyChannelsPilot"/"v1"
         env={**os.environ, "LOCALAPPDATA":str(base)}

@@ -92,6 +92,32 @@ class QQTest(unittest.TestCase):
         self.assertEqual(self.request(), 204)
         self.assertEqual(len(self.accepted), 1)
 
+    def test_early_reject_does_not_wait_for_body_or_block_next_message(self):
+        client = HTTPConnection(*self.server.server_address, timeout=1)
+        try:
+            client.putrequest("POST", "/")
+            client.putheader("Content-Type", "application/json")
+            client.putheader("Content-Length", str(qq.MAX_BYTES))
+            client.endheaders()
+            # Missing signature, no body. The server must reject on headers
+            # alone. Keep this socket open until the next request completes.
+            with client.sock.makefile("rb") as stream:
+                self.assertIn(b" 403 ", stream.readline(512))
+                self.assertEqual(self.accepted, [])
+                self.assertEqual(self.request(), 204)
+                self.assertEqual(len(self.accepted), 1)
+        finally:
+            client.close()
+
+    def test_rejections_delivered_with_in_flight_body(self):
+        for _ in range(12):
+            self.assertEqual(self.request(extra={"X-Self-ID": "10009"}), 403)
+            self.assertEqual(self.request(key=None, body=b"z"*qq.MAX_BYTES), 403)
+            self.assertEqual(self.request(extra={"Content-Type": "text/plain"}), 400)
+            self.assertEqual(self.request(path="/api"), 404)
+            self.assertEqual(self.request(method="GET"), 501)
+        self.assertEqual(self.accepted, [])
+
     def test_no_open_configuration(self):
         for peers, key in (([], KEY), (["10001"], KEY), (["*"], KEY), (["10002"], b"")):
             with self.assertRaises(ValueError):

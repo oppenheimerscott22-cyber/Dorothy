@@ -1,0 +1,139 @@
+{
+  "experiment": 2406,
+  "synthetic": true,
+  "tag": "v2.4.0",
+  "confirmed": 192,
+  "forked": true,
+  "sharedUnchanged": true,
+  "externalCalls": 0,
+  "trials": [
+    {
+      "motor": 0,
+      "state": "supported",
+      "discovery": 12,
+      "followup": 12,
+      "days": 8,
+      "windows": [
+        12,
+        12,
+        0,
+        0
+      ],
+      "retracted": true,
+      "restart": true,
+      "localAnswer": true
+    },
+    {
+      "motor": 0,
+      "state": "reversed",
+      "discovery": 12,
+      "followup": 12,
+      "days": 8,
+      "windows": [
+        12,
+        12,
+        0,
+        0
+      ],
+      "retracted": true,
+      "restart": true,
+      "localAnswer": true
+    },
+    {
+      "motor": 0,
+      "state": "uncertain",
+      "discovery": 12,
+      "followup": 12,
+      "days": 8,
+      "windows": [
+        12,
+        12,
+        0,
+        0
+      ],
+      "retracted": true,
+      "restart": true,
+      "localAnswer": true
+    },
+    {
+      "motor": 0,
+      "state": "elapsed",
+      "discovery": 12,
+      "followup": 0,
+      "days": 4,
+      "windows": [
+        0,
+        0,
+        12,
+        0
+      ],
+      "retracted": false,
+      "restart": true,
+      "localAnswer": true
+    },
+    {
+      "motor": 1,
+      "state": "supported",
+      "discovery": 12,
+      "followup": 12,
+      "days": 8,
+      "windows": [
+        12,
+        12,
+        0,
+        0
+      ],
+      "retracted": true,
+      "restart": true,
+      "localAnswer": true
+    },
+    {
+      "motor": 1,
+      "state": "reversed",
+      "discovery": 12,
+      "followup": 12,
+      "days": 8,
+      "windows": [
+        12,
+        12,
+        0,
+        0
+      ],
+      "retracted": true,
+      "restart": true,
+      "localAnswer": true
+    },
+    {
+      "motor": 1,
+      "state": "uncertain",
+      "discovery": 12,
+      "followup": 12,
+      "days": 8,
+      "windows": [
+        12,
+        12,
+        0,
+        0
+      ],
+      "retracted": true,
+      "restart": true,
+      "localAnswer": true
+    },
+    {
+      "motor": 1,
+      "state": "elapsed",
+      "discovery": 12,
+      "followup": 0,
+      "days": 4,
+      "windows": [
+        0,
+        0,
+        12,
+        0
+      ],
+      "retracted": false,
+      "restart": true,
+      "localAnswer": true
+    }
+  ]
+}

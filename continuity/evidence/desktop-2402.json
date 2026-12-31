@@ -1,0 +1,66 @@
+{
+  "experiment": 2402,
+  "synthetic": true,
+  "tag": "v2.4.0",
+  "cases": [
+    {
+      "routes": "desktop",
+      "feedback": 24,
+      "private": 0,
+      "tests": [
+        {
+          "topic": "风铃声",
+          "control": 0.5463130930142118,
+          "actual": 0.6120137654701684,
+          "draw": 0.5791634292421901,
+          "switched": true
+        },
+        {
+          "topic": "水彩画",
+          "control": 0.5541600185389931,
+          "actual": 0.48687636132919476,
+          "draw": 0.5205181899340939,
+          "switched": true
+        }
+      ],
+      "restart": true,
+      "retracted": true,
+      "restored": true,
+      "pause": true,
+      "archive": true,
+      "repairPrecedesScene": true
+    },
+    {
+      "routes": "mixed",
+      "feedback": 24,
+      "private": 16,
+      "tests": [
+        {
+          "topic": "风铃声",
+          "control": 0.5449715667402233,
+          "actual": 0.6107280842462524,
+          "draw": 0.5778498254932378,
+          "switched": true
+        },
+        {
+          "topic": "水彩画",
+          "control": 0.5527104385050994,
+          "actual": 0.48541116001691287,
+          "draw": 0.5190607992610061,
+          "switched": true
+        }
+      ],
+      "restart": true,
+      "retracted": true,
+      "restored": true,
+      "pause": true,
+      "archive": true,
+      "futureClockIgnored": true,
+      "newThreadIsolated": true,
+      "grantReset": true,
+      "grantWithdrawn": true,
+      "routeDisabled": true
+    }
+  ],
+  "sharedUnchanged": true
+}

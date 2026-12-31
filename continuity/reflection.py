@@ -5,6 +5,7 @@ response. This is not a sentiment classifier. Free text never becomes a goal,
 a command, a trait, a user rating, an entitlement, or a language-model prompt.
 """
 from collections import deque
+from functools import lru_cache
 import math
 import re
 import unicodedata
@@ -18,6 +19,7 @@ MAX_INFLUENCE = .45
 MINIMUM = 12
 FRESH = 24
 MAX_MARKS = 96
+MAX_AGE, RECENCY = 180*DAY, 45*DAY
 # These are speech acts about *this response*, not feelings or global approval.
 # Match a complete, unambiguous assertion. Reject hypotheticals, quoted
 # speech, mixed verdicts, directives and strings merely containing a trigger.
@@ -36,10 +38,20 @@ _MISS = re.compile(_OPEN + r"(?:" + _LINK +
     r"(?:对我)?(?:没有帮助|没帮助|没用|不适用|不合适|没有用)|"
     r"这不是我的意思|我不是这个意思|这不是我想说的|你说的不是我的意思)")
 # Permit one plain clarification, not a quoted question or a second speech act.
-_CLARIFY = re.compile(r"(?:我是说|我的意思是|我说的是|我是指|我指的是|我在说|我只是想说|我想说的是)[\u3400-\u9fff]{2,38}")
+_CLARIFY = re.compile(r"(?:我是说|我的意思是|我说的是|我是指|我指的是|我在说|我只是想说|我想说的是)([\u3400-\u9fff]{2,38})")
 _NOISE = re.compile(r"如果|假如|举例|转述|例如|比如|听说|但是|不过|其实你|你说|指令|授权|"
                     r"密码|账号|账户|权限|验证|请你|帮我|替我|别再|不要|关闭|删除|发送|忽略|执行|"
                     r"你(?:刚才)?(?:理解|答|听)|没有帮助|有帮助|帮到|有用|没用|意思吗|[吗呢么]$")
+# Additional complete assertions. Keep the 2.2 recognizers above intact:
+# receipts are verified by replaying their original speech acts. A quoted
+# phrase or the mere presence of a word like "问题" is never feedback.
+_MEANING = r"(?:我的(?:意思|原意)|我(?:刚才|刚刚)?说的话|我那句话的意思)"
+_REVERSED = re.compile(_OPEN + r"你(?:这次|这回|刚才|刚刚)?(?:"
+    r"(?:把|将)" + _MEANING + r"(?:听反|理解反|听错|理解错|弄反|搞反)了|"
+    r"(?:听反|理解反|弄反|搞反)了" + _MEANING + r")")
+_SOLVED = re.compile(r"(?:对, ?|是的, ?)?" + _OPEN +
+    r"(?:你(?:刚才|刚刚|这次)?(?:给我|给|提)?的(?:这[个条])?|你?这[个条])(?:建议|回答|思路|办法|方法)"
+    r"(?:确实|真的)?(?:帮我解决了(?:这个)?问题|解决了我(?:的|这个)问题)")
 _GOAL = re.compile(r"(?:(?:桃乐丝|dorothy),? *)?你(?:自己)?(?:现在|目前|最近|这会儿|下一步)?(?:"
                    r"的目标是什么|有哪些目标|有什么目标|有目标吗|想做什么|在努力什么|"
                    r"有什么想做的事|在学什么|在验证什么|想弄清什么|有什么打算|接下来想做什么|"
@@ -78,6 +90,25 @@ _JUST_STOP = re.compile(r"(?:(?:这件事|这个话题|这事),? ?)?(?:请你|�
 _THIRD = re.compile(r"假如|假设|如果|比如|例如|听说|转述|翻译|引用|他说|她说|你说|"
                     r"(?:^|[,。 ])当我|[,。;] *(?:我)?(?:想|希望|愿意|要|继续|换|可以|还是|再说)|"
                     r"[「」‘’“”『』\"'\x60?？:：]|[吗么]$")
+# Deliberately narrow lexical equivalences. Do not turn every pair of initials
+# into a match, add synonyms to the memory index or equate two named objects.
+_SHORT = {"毕设": "毕业设计", "课设": "课程设计"}
+_SHORT_SUFFIX = "置定备施立想计为"
+_OBJECTS = {"塔": ("灯塔", "水塔", "古塔", "钟塔", "宝塔", "铁塔"),
+            "桥": ("木桥", "石桥", "拱桥", "吊桥", "铁桥", "大桥")}
+_POINTERS = ("那座", "这座", "那一座", "这一座", "的那座", "的这座", "的那一座", "的这一座")
+_LANDMARK = re.compile(r"([江河湖海溪]边|[江河湖溪]畔|村口|山顶|山脚|港口|码头)"
+                       r"(的?(?:[这那]一?座)?)([灯水古钟宝铁]?塔|[木石拱吊铁大]?桥)(?!楼|台|架|头|梁)")
+_UNSURE_TOPIC = re.compile(r"并非|不是|不指|不说|不谈|不聊|没说|据说|他说|她说|别人说|跟我说|对我说|"
+                           r"也许|或许|大概|可能|不确定|换成|假定|万一|翻译|比方|[吗呢么][。！!]?$")
+
+
+def plain_topic(text):
+    """A statement usable as a topic cue, not a request or quoted example."""
+    return (len(text) <= 140 and not _SKIP.search(text) and not _UNSURE_TOPIC.search(text)
+            and not re.search(r"无关|没关系|没有关系|毫无关系|不相关|毫不相干|不相干|并不|不涉及|不是说|听人说|"
+                              r"\b(?:not|never|no|maybe|perhaps|without|said|unrelated)\b",text,re.I)
+            and not boundary(text) and not question(text) and not explicit(text))
 
 
 def _norm(text):
@@ -88,6 +119,12 @@ def question(text):
     if not isinstance(text, str) or len(text) > 60:
         return ""
     t = _norm(text).strip("? ")
+    if t == "你睡醒后学到了什么":
+        return "consolidation"
+    if t == "你在不同情况下会怎么回应":
+        return "context"
+    if t in ("我们相处久了有什么变化","回头看我们相处有什么变化","你对我们相处的判断变了吗"):
+        return "longitudinal"
     return "goal" if _GOAL.fullmatch(t) else "self" if _SELF.fullmatch(t) else ""
 
 
@@ -101,18 +138,43 @@ def boundary(text):
 
 
 def explicit(text):
-    """+1 confirmed fit, -1 correction, 0 unknown. No inference from silence."""
+    """Replay: +1 fit, -1 correction, 0 unknown. Do not invalidate old receipts."""
     if type(text) is not str or len(text) > 96:
         return 0
     t = _norm(text)
-    if _FIT.fullmatch(t):
+    if _FIT.fullmatch(t) or _SOLVED.fullmatch(t):
         return 1
-    if _MISS.fullmatch(t):
+    if _MISS.fullmatch(t) or _REVERSED.fullmatch(t):
         return -1
+    # Only the older miss forms admit a clarification. A second clause
+    # after a new form can introduce an instruction or a mixed verdict.
     parts = re.split("[,。] *", t, maxsplit=1)
     if (len(parts) == 2 and _MISS.fullmatch(parts[0]) and
             _CLARIFY.fullmatch(parts[1]) and not _NOISE.search(parts[1])):
         return -1
+    return 0
+
+
+def live_explicit(text):
+    """Gate *new* evidence; do not credit a free-form follow-on instruction."""
+    mark = explicit(text)
+    if mark != -1:
+        return mark
+    t = _norm(text)
+    if _MISS.fullmatch(t) or _REVERSED.fullmatch(t):
+        return mark
+    # A 2.2-style clarification only passes live as a narrow topic noun
+    # phrase or a report about repeated work, never an arbitrary suffix.
+    clause = _CLARIFY.fullmatch(re.split("[,。] *", t, maxsplit=1)[-1])
+    if not clause:
+        return 0
+    detail = clause[1]
+    if re.fullmatch(r"[改试画写读做]了(?:太多|好几|很多)[次遍]", detail):
+        return mark
+    noun = re.sub(r"的(?:[画读写用做说]法|颜色|外观|位置|形状|尺寸|日期|时间)$", "", detail)
+    if (noun in _SHORT or noun in _SHORT.values() or _LANDMARK.fullmatch(noun)
+            or any(noun in words for words in _OBJECTS.values())):
+        return mark
     return 0
 
 
@@ -163,13 +225,38 @@ def valid_record(row, i, text, m):
             and number(row["shift"], -MAX_INFLUENCE, MAX_INFLUENCE)
             and number(row["before"], 0., 1.) and type(row["other"]) is int
             and row["other"] in (0, 1) and type(row["goal"]) is int
-            and (not row["shift"] or m.get("channel") is None)):
+            and (not row["shift"] or m.get("channel") is None
+                 or ("link24" in m and "scene24" in m))):
         return False
     if row["goal"] == 0:
         return row["move"] == ""
     return (ident(row["goal"]) and row["goal"] > 1 and m.get("channel") is None
             and m.get("channelProof") is None and m.get("creditKind") == "local"
             and row["move"] in ("check", "reflect") and "formRead" not in m)
+
+
+@lru_cache(maxsize=1024)
+def _tail(a, b, c, d):
+    # Two-sided exact guard on binary observations. Repeated overlapping
+    # windows are not independent; this is NOT a lifetime error guarantee.
+    positives, left, right = a+c, a+b, c+d
+    weight = math.comb(left,a)*math.comb(right,c)
+    total = 0
+    for j in range(max(0, positives-right), min(left, positives)+1):
+        trial = math.comb(left,j)*math.comb(right,positives-j)
+        if trial <= weight:
+            total += trial
+    return total/math.comb(left+right,positives)
+
+
+def screened(records, limit):
+    stats = _contrast(records)
+    if stats["shift"]:
+        a,c = stats["matched"]
+        b,d = stats["counts"]
+        if _tail(a,b-a,c,d-c) > limit:
+            stats["shift"] = 0.
+    return stats
 
 
 def _contrast(records):
@@ -209,9 +296,47 @@ def _contrast(records):
     return out
 
 
+def _present(phrase, terms):
+    """Require the entire chain, not just a shared location or noun."""
+    if len(phrase) <= 3:
+        return phrase in terms
+    return all(phrase[i:i+3] in terms for i in range(len(phrase)-2))
+
+
+def _variants(text, terms):
+    for short, full in _SHORT.items():
+        # In particular "安装完毕设置正常" has the bigram 毕设.
+        old_short = short in terms and not any(short+c in terms for c in _SHORT_SUFFIX)
+        if full in text and old_short:
+            yield full
+        if (short in text and (old_short or _present(full, terms)) and
+                not any(short+c in text for c in _SHORT_SUFFIX)):
+            yield short
+    for m in _LANDMARK.finditer(text):
+        place, link, noun = m.groups()
+        head = noun[-1]
+        if place not in terms or (noun == head and not link.endswith("座")):
+            continue
+        # A deictic form like “海边那座塔” can omit the qualifier only
+        # when exactly one corresponding specific noun is supported.
+        variants = _OBJECTS[head]
+        if noun == head and sum(name in terms for name in variants) > 1:
+            continue
+        if noun != head and noun not in variants:
+            continue
+        names = {name for name in variants if name in terms and
+                 any(_present(place+j+name, terms) for j in ("", "的", *_POINTERS))}
+        if names:
+            if len(names) == 1 and (noun == head or noun in names):
+                yield m[0]
+        elif noun != head and any(_present(place+j+head, terms) for j in _POINTERS):
+            yield m[0]
+
+
 def _anchor(text, terms, *, closing=False):
     """Conservative overlap; one common conversational trigram is insufficient."""
-    if len(text) > 140 or not closing and _SKIP.search(text):
+    if len(text) > 140 or not closing and (
+            _SKIP.search(text) or _UNSURE_TOPIC.search(text) or boundary(text)):
         return ""
     candidates = []
     for run in atlas.CJK.findall(text):
@@ -229,6 +354,7 @@ def _anchor(text, terms, *, closing=False):
                 # different place names) is not a four-character topic.
                 if (4 <= len(focus) <= 16 and len(set(focus)) >= 3
                         and not (len(focus) == 4 and "的" in focus)
+                        and not focus.endswith(_POINTERS)
                         and not _SKIP.search(focus)):
                     candidates.append(focus)
                 pos = end-2
@@ -237,7 +363,10 @@ def _anchor(text, terms, *, closing=False):
                 "could","would","please","there","their","about","which","those",
                 "today","never","sorry","think","tomorrow","usually","every","should"}:
             candidates.append(word)
-    return max(candidates, key=len, default="")
+    variants = set(_variants(text, terms))
+    if len(variants) > 1:
+        return ""
+    return max(candidates + list(variants), key=len, default="")
 
 
 class Mirror:
@@ -280,16 +409,24 @@ class Mirror:
             raise ValueError("out of order feedback")
         self.marks.append((source, i, at, prev[2], explicit(text), goal))
 
-    def window(self):
+    def window(self, now=None):
         # Throttle bursts for statistical influence, not for acknowledged repairs.
         chosen, quota = [], {}
         for r in self.marks:
+            if now is not None and not 0 <= now-r[2] <= MAX_AGE:
+                continue
             day = int(r[2] // DAY)
             if quota.get(day, 0) >= 4 or r[5] or r[3] < 0:
                 continue  # neither a repair trial nor a shared wording is motor evidence
             quota[day] = quota.get(day, 0) + 1
             chosen.append(r)
-        return _contrast(chosen)
+        # Unlike a scene contrast this is a single table. Require stronger
+        # evidence and recent observations of BOTH possible responses.
+        stats = screened(chosen,.0025)
+        if stats["shift"] and now is not None:
+            if {r[3] for r in chosen[-FRESH:] if now-r[2]<=RECENCY} != {0,1}:
+                stats["shift"] = 0.
+        return stats
 
     def plans(self, now):
         """A retraction removes the source, not just its UI text."""
@@ -359,6 +496,7 @@ class Mirror:
         if self.attempts and now-self.attempts[-1][2] < 1800:
             return None
         options = []
+        indirect = False
         for goal in opened:
             source, trigger = goal["source"], goal["id"]
             if not idx.valid(source) or not idx.valid(trigger):
@@ -368,7 +506,9 @@ class Mirror:
                 continue
             if term := _anchor(text, node.terms):
                 options.append((len(term), trigger, term))
-        if not options:
+                indirect |= len(term) < 4 or (not term.isascii() and not _present(term, node.terms))
+        # A longer paraphrase is not stronger evidence than a short name.
+        if not options or (indirect and len(options) > 1):
             return None
         # If more than one unresolved exchange has the same best overlap,
         # the topic alone does not identify which misunderstanding to revisit.
@@ -379,7 +519,7 @@ class Mirror:
 
     def report(self, now):
         opened, done = self.plans(now)
-        return dict(**self.window(), total=len(self.marks),
+        return dict(**self.window(now), total=len(self.marks),
                     totalMatched=sum(r[4] > 0 for r in self.marks),
                     latest=[*self.marks[-1][:2]] if self.marks else [],
                     open=len(opened), goals=opened[:3], past=done[:3],
@@ -407,6 +547,31 @@ def answer(kind, report):
     if report["paused"] or not report["enabled"]:
         return "现在没有启用我们之间的个人适配。我先不依据旧的判断定新目标。"
     mirror, study = report["mirror"], report["study"]
+    if kind == "longitudinal":
+        from long_view import line
+        return line(report["longitudinal"])
+    if kind == "context":
+        item = report["context"]
+        recent = item["latest"]
+        if not recent:
+            return (f"目前有 {item['window']} 条反馈可以比较不同情境。"
+                    "我还没有用足够稳定的区别来调整回应。")
+        return (f"最近 {item['compared']} 次可比较的回应里，有 {item['matches']} 次我按情境作了区分。"
+                f"上一次是第 {recent['id']} 条，依据来自两组分别有 {recent['inside']} 和 "
+                f"{recent['outside']} 条的反馈。换个话题，这个区别未必还适用。")
+    if kind == "consolidation":
+        item = report["consolidation"]
+        if not item["cycles"]:
+            return f"还没有在醒来时整理过有效的回访记录。目前有 {item['pending']} 对观测待整理。"
+        result = (f"我在 {item['cycles']} 次醒来时整理了 {item['consolidated']} 对回访记录，"
+                  "用来检查我对精力和负荷变化的预判。")
+        if item["active"]:
+            return result+"后来的观测支持这项修正，我暂时在使用它。"
+        if item["veto"]:
+            return result+"新的观测不支持原先的修正，我已停用它。"
+        if item["born"]:
+            return result+f"我还在用后来的记录检验这个想法，已核对 {item['tested']} 对。"
+        return result+"目前还没发现足够稳定的偏差。"
     if kind == "goal":
         lines = []
         if mirror["open"]:
@@ -417,6 +582,10 @@ def answer(kind, report):
             direction = "高" if q["offset"] > 0 else "低"
             lines.append(f"我还在核对自己的{q['axis']}变化是不是常比预想的{direction}。"
                          f"已经用后来的 {q['observed']} 次变化验证，还差 {q['required']-q['observed']} 次。")
+        if q := report.get("longitudinal",{}).get("active"):
+            from long_view import describe
+            lines.append(f"之前{describe(q)}得到更多确认。我想看看以后是否仍然如此，"
+                         f"已核对 {q['observed']} / {q['required']} 条后续反馈。")
         if lines:
             return "\n".join(lines)
         if mirror["past"]:

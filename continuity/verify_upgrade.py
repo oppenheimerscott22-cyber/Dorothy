@@ -1,4 +1,4 @@
-"""Check an actual 2.0.1 -> 2.2.0 upgrade using two packaged interpreters.
+"""Check an actual 2.0.1/2.2.0 -> 2.4.0 upgrade using two packaged interpreters.
 
 Pass two trusted portable program folders. No profile path is accepted. All
 receipts, backup material and pause controls are synthetic and disposable.
@@ -76,29 +76,40 @@ def exercise(app, tmp, seed):
                     long = rng.randrange(2)
                     speak(sentence(i, long), rng.random())
                     now[0] += 90 if long else 18000
-                # An old utterance that looks like a mark is NOT a 2.2 feedback receipt.
-                speak("你刚才理解错了。")
+                # One real 2.2 mark survives. New wording must not rewrite
+                # an ordinary old message as a second feedback event.
+                joint = (app/"version.txt").read_text("ascii").strip()=="v2.2.0"
+                if joint:
+                    speak("院子里那盏橙色的玻璃灯亮起来了。")
+                    speak("你刚才理解错了。")
+                    speak("你把我的意思听反了。")
+                else:
+                    speak("你刚才理解错了。")
                 state = show("pause")
                 assert state["pairs"] >= 48 and state["norm"] > 0 and state["paused"]
-                assert "network" not in state
+                assert ("network" in state)==joint
+                if joint:
+                    assert state["mirror"]["total"]==state["mirror"]["open"]==1
                 record = dict(clock=now[0], old=state, checkpoint=checkpoint(d), journal=digest(d))
                 file.write_text(json.dumps(record, allow_nan=False), "utf8")
                 return
 
             state = show()
             assert saved["checkpoint"] == checkpoint(d) and saved["journal"] == digest(d)
-            assert state["paused"] and d.store.turns == 61
+            inherited=int("network" in saved["old"])
+            assert state["paused"] and d.store.turns == 61+2*inherited
             assert all(state[k] == v for k,v in saved["old"].items())
             assert state["network"]["pairs"] == state["pairs"] and state["network"]["norm"] > 0.
-            assert state["mirror"]["total"] == 0 and not state["mirror"]["open"]
-            assert d.growth.view.saved == 0  # the old cache is not a v2.2 checkpoint
+            assert state["mirror"]["total"] == state["mirror"]["open"] == inherited
+            assert state["context"]["private"]==0 and not state["consolidation"]["active"]
+            assert d.growth.view.saved == 0  # incompatible cache rebuilt from the journal
             speak("这只是一次暂停期间的问候。")
             assert show("resume")["network"] == state["network"]
             speak("清晨我打开了窗台旁的木盒。")
             assert checkpoint(d) != saved["checkpoint"]
             speak("你刚才理解错了。")
             revised = show()
-            assert revised["mirror"]["total"] == revised["mirror"]["open"] == 1
+            assert revised["mirror"]["total"] == revised["mirror"]["open"] == 1+inherited
             assert revised["network"] == state["network"]
             d.close()
             d = open_test()
@@ -112,7 +123,9 @@ def exercise(app, tmp, seed):
 
 def run(old, new):
     with tempfile.TemporaryDirectory(prefix="Dorothy-version-pair-") as directory:
-        for app, tag, seed in ((old,"v2.0.1",True),(new,"v2.2.0",False)):
+        previous=(old/"version.txt").read_text("ascii").strip()
+        assert previous in ("v2.0.1","v2.2.0")
+        for app, tag, seed in ((old,previous,True),(new,"v2.4.0",False)):
             assert (app/"version.txt").read_text("ascii").strip() == tag
             # Distinct processes; neither engine can be imported from the checkout.
             code = ("import sys; from pathlib import Path; sys.path.insert(0,sys.argv[1]); "
@@ -127,5 +140,5 @@ def run(old, new):
 
 if __name__=="__main__":
     if not __debug__ or len(sys.argv)!=3:
-        raise SystemExit("Pass v2.0.1 and v2.2.0 application directories (not profiles)")
+        raise SystemExit("Pass a v2.0.1 or v2.2.0 and a v2.4.0 application directory (not profiles)")
     run(*(Path(p).resolve(strict=True) for p in sys.argv[1:]))

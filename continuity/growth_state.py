@@ -14,8 +14,10 @@ import struct
 import numpy as np
 from experience_net import ExperienceNet
 from self_study import Study
+from consolidation import Consolidation
+from situated import valid_extras
 
-FORMAT = "v2.2/2201.2"
+FORMAT = "v2.4/2404.1"
 FIRST, STRIDE, MAX_ROWS, MAX_BYTES = 16, 128, 500_000, 800_000
 ARRAYS = ("gram", "cross", "weights", "skip", "hidden", "loss", "mass", "means", "m2")
 FIELDS = ("count", "counts", "days", "last_day", "segment", "breaks", "contrary", "watch", "trace")
@@ -35,7 +37,7 @@ def drop(db, peer):
 
 def stamp(digest, row, visible):
     i, t, text, raw = row
-    text, raw = text.encode('utf8'), raw.encode('utf8')
+    text, raw = text.encode('utf8'), (b"\0wake" if raw is None else raw.encode('utf8'))
     digest.update(struct.pack("<Qd?II",i,t,visible,len(text),len(raw)))
     digest.update(text)
     digest.update(raw)
@@ -64,7 +66,7 @@ def payload(book):
               flags=_binary(np.packbits(np.frombuffer(book.flags, dtype=np.uint8)).tobytes()),
               rows=book.scanned, daily=book.daily, latest=book.latest, legacy=book.legacy,
               runs=list(book.runs), errors=list(book.errors), net=book.net.dump(),
-              study=book.study.dump(), unordered=book.out_of_order)
+              study=book.study.dump(), rest=book.sleep.dump(), unordered=book.out_of_order)
     return encode(data)
 
 
@@ -142,15 +144,16 @@ def _restore(db, book, scope, sql):
     if not r:
         return False
     end,body,signature=r
-    _check(type(end) is int and scope[2]<end<=book.index.last_id)
+    _check(type(end) is int and scope[2]<end<=db.execute("select max(id) from events").fetchone()[0])
     # Regenerate the fingerprint from authoritative rows, not stored copies.
     # A changed admission mask anywhere before the cutoff invalidates the fit.
     query=sql.replace("order by id", "and id<=? order by id")
     prefix=hashlib.sha256()
     count=0
     for row in db.execute(query,(scope[2],end)):
-        stamp(prefix,row,book.allowed(row[0]))
-        count+=1
+        is_turn=row[3] is not None
+        stamp(prefix,row,is_turn and book.allowed(row[0]))
+        count+=int(is_turn)
     _check(count<=MAX_ROWS and signature==_finger(scope,end,prefix,body))
     data=json.loads(body)
     _check(count==data["rows"] and _natural(data["daily"],24))
@@ -159,17 +162,26 @@ def _restore(db, book, scope, sql):
     bits=np.unpackbits(np.frombuffer(packed,dtype=np.uint8),count=count)
     # Restore de-duplication sets from the verified index only. No strings,
     # speaker IDs or channel credentials are kept inside a learned snapshot.
-    for j,row in enumerate(db.execute(query,(scope[2],end))):
+    j=-1
+    for row in db.execute(query,(scope[2],end)):
         i,at,text,raw=row
+        book.cursor=i
+        if raw is None:
+            continue  # already represented in rest, no turn or admission bit
+        j+=1
         # Reconstruct explicit feedback and trials from the verified receipts
         # only. There is no serialized goal, phrase or extra journal to trust.
-        marked = '"v22":' in raw
+        marked = '"v22"' in raw or '"feedback24"' in raw
         m = json.loads(raw) if marked or bits[j] else None
-        if marked and book.allowed(i) and "v22" in m:
-            if not book.special(i,at,text,m) and bits[j]:
-                book.mirror.act(i, at, m)
+        if marked and book.allowed(i):
+            _check(valid_extras(m,text))
+            if "feedback24" in m:
+                _check(not bits[j])
+                book.feedback(i,at,text,m)
+            elif "v22" in m:
+                _check(not book.special(i,at,text,m) or not bits[j])
         if bits[j]:
-            _check(book.allowed(i))
+            _check(book.allowed(i) and valid_extras(m,text))
             node=book.index.nodes[i]
             _check(node.pattern not in book.seen)
             book.seen.add(node.pattern)
@@ -177,9 +189,10 @@ def _restore(db, book, scope, sql):
                 proof=m["channelProof"]
                 _check(proof not in book.proofs)
                 book.proofs.add(proof)
+            book.mirror.act(i,at,m)
+            book.context.action(i,at,m)
             if i==end:
                 book.prev=book.frame(i,at,text,m)
-        book.cursor=i
     _check(book.cursor==end)
     book.clean=len(book.seen)
     book.flags=bytearray(bits.tobytes())
@@ -196,6 +209,8 @@ def _restore(db, book, scope, sql):
     book.net=ExperienceNet.restore(data["net"])
     _check(book.net.count==book.saved-book.legacy-book.out_of_order)
     book.study=Study.restore(data["study"],end,book.net.count)
+    book.sleep=Consolidation.restore(data["rest"],end)
+    _check(book.sleep.count<=book.net.count)
     book.daily=data["daily"]
     _check(len(data["runs"])<=64 and len(data["errors"])<=64)
     for run in data["runs"]:

@@ -25,6 +25,9 @@ TestResults/
 *.tmp
 .portable-cache/
 .dorothy-updates/
+.dorothy-preview/
+dist-preview/
+*.preview
 dist/
 *.dpapi
 v5f.active

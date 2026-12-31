@@ -2,6 +2,7 @@
 import hmac
 import json
 import re
+import socket
 import threading
 import time
 import unicodedata
@@ -98,6 +99,25 @@ def serve(port: int, account: str, peers: list[str], secret: bytes,
             self.send_header("Connection", "close")
             self.send_header("Content-Length", "0")
             self.end_headers()
+            if status >= 400:
+                # A Windows close with an unread request body can reset the
+                # connection before the client sees the rejection. Send the
+                # response first. Discard at most one event, for at most 50 ms;
+                # never parse it, wait on a declared length or call accept().
+                try:
+                    self.wfile.flush()
+                    self.connection.shutdown(socket.SHUT_WR)
+                    deadline = time.monotonic() + 0.05
+                    remaining = MAX_BYTES
+                    while remaining and (wait := deadline - time.monotonic()) > 0:
+                        self.connection.settimeout(wait)
+                        block = self.connection.recv(min(remaining, 8192))
+                        if not block:
+                            break
+                        remaining -= len(block)
+                except OSError:
+                    # Already disconnected. The decision was made above.
+                    return
 
         def send_error(self, code, message=None, explain=None):
             self._empty(code)

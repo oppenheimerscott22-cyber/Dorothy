@@ -11,8 +11,19 @@ def patch(file, old, new):
 def wire(src):
     shutil.copyfile(Path(__file__).with_name('Updates.cs'),src/'Updates.cs')
     app=src/'App.xaml.cs'
+    # A partial extraction below another install must not climb into the
+    # ancestor's executable, model, configuration or personal profile.
+    patch(app,'''            for(var p=new DirectoryInfo(AppContext.BaseDirectory);p!=null;p=p.Parent)
+                if(File.Exists(Path.Combine(p.FullName,"engine","ipc.py"))) return p.FullName;''',
+          '''            var home=Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory);
+            if(File.Exists(Path.Combine(home,"engine","ipc.py")) &&
+               File.Exists(Path.Combine(home,"runtime","python.exe")) &&
+               File.Exists(Path.Combine(home,"model","V4F","full.npz")) &&
+               File.Exists(Path.Combine(home,"version.txt"))) return home;''')
     patch(app,'protected override void OnStartup','protected override async void OnStartup')
-    patch(app,'check??Root','check??Updates.Home')
+    patch(app,"            string data=Path.Combine(check??Root,",
+          "            _=Root;\n            string data=Path.Combine(check??Root,")
+    patch(app,'check??Root','check??Updates.DataRoot')
     patch(app,'            var main=new MainWindow(data,check);','''            if(check==null && await Updates.Prepare() is string next){
                 var start=new ProcessStartInfo(Path.Combine(next,"Dorothy.exe")){
                     WorkingDirectory=next,UseShellExecute=false};

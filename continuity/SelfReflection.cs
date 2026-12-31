@@ -89,7 +89,7 @@ public partial class MainWindow
         Subhead("哪些回应得到了明确反馈");
         string Ratio(int k)=>m.A("matched")[k]!.GetValue<int>()+" / "+m.A("counts")[k]!.GetValue<int>();
         Paragraph(details,$"确认次数 / 有效反馈　倾听 {Ratio(0)}　给出思路 {Ratio(1)}　跨 {m.I("days")} 天。",5,"Ink",13);
-        Paragraph(details,"只采纳桌面明确反馈。最近最多 96 条中，每日最多 4 条可区分回应进入比较，取最近 24 条。至少 12 条、跨 3 天，前后两段方向一致且后段预测更准，才小幅调整。共同措辞和目标核对不记给某种方式。",4,"Dim",13);
+        Paragraph(details,"这里的总体倾向只采纳桌面明确反馈。最近最多 96 条中，每日最多 4 条可区分回应进入比较，取最近 24 条。至少 12 条、跨 3 天，前后两段方向一致且后段预测更准，才小幅调整。共同措辞和目标核对不记给某种方式。",4,"Dim",13);
         Paragraph(details,$"最近 {m.I("compared")} 次可核对的选择中，明确反馈影响了 {m.I("applied")} 次概率，其中 {m.I("flips")} 次改变了实际选择。",4,"Accent",13);
         if(open>0||past!=null){
             Subhead($"待核对 {open} 项　·　已尝试 {m.I("checked")} 项　·　得到确认 {m.I("completed")} 项");

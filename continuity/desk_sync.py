@@ -10,8 +10,14 @@ import operations
 from quality import classify
 
 
-def location():
-    return Path(os.environ["LOCALAPPDATA"]).resolve()/"DorothyChannelsPilot"/"v1"
+def location(root=None):
+    base=Path(os.environ["LOCALAPPDATA"]).resolve()
+    if hub.preview():
+        # The WPF preview and isolated IPC fixtures both supply their own
+        # data root. Never fall back to a real installation's grant.
+        base=Path(root).parent if root is not None else hub.HERE.parent/".dorothy-preview"
+        hub.require(base.name==".dorothy-preview" and base.resolve()==base)
+    return base/"DorothyChannelsPilot"/"v1"
 
 
 def valid(folder, lease, now):
@@ -104,7 +110,7 @@ def poll(person, folder=None):
     if person.wait:
         return {"sync":"busy"}
     try:
-        session=connect(person,folder or location())
+        session=connect(person,folder or location(person.store.root))
         if not session:
             return {"sync":"off"}
         ticket,status=take(session)

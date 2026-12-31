@@ -85,7 +85,7 @@ def classify(kind: str, title: str, text: str) -> str:
     if _DIRECTIVE.search(plain) or _flood(title) or _flood(text):
         return "reject"
     words = hub.inbox._plain(cleaned)
-    if (hub.quiet(text) or _DELEGATE.search(plain) or _PITCH.search(plain)
+    if (hub.quiet_candidate(text) or _DELEGATE.search(plain) or _PITCH.search(plain)
             or _INDIRECT.search(plain) or _QUOTED.search(raw)):
         return "hold"
     if (kind in _PUBLIC or len(words) < 3 or words.isdecimal()

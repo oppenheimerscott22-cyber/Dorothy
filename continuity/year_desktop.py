@@ -1,4 +1,4 @@
-"""Experiments 2003 and 2203: one simulated year per desktop-engine branch.
+"""Experiments 2003, 2203 and 2403: a simulated year per desktop-engine branch.
 
 Input: a portable installation, read only for imports and model files. The
 temporary root is created by the test. Never import a person's local folder.
@@ -58,9 +58,13 @@ def measure(folder):
     from local_cpu import open_model
     assert Path(core.__file__).parent == folder/"engine" and ipc.model_assets()["personal"]
     tag = (folder/"version.txt").read_text("ascii").strip()
-    assert tag in ("v2.0.0","v2.0.1","v2.2.0")
-    joint = tag == "v2.2.0"
-    networks = {}
+    assert tag in ("v2.0.0","v2.0.1","v2.2.0","v2.4.0")
+    current = tag=="v2.4.0"
+    joint = current or tag=="v2.2.0"
+    networks,consolidations = {},{}
+    if current:
+        from consolidation import Consolidation
+        sleep_read=Consolidation.read
     if joint:
         from experience_net import ExperienceNet
         read = ExperienceNet.read
@@ -80,7 +84,11 @@ def measure(folder):
     def turn(d, i, cue, u):
         # Diagnostic only. Capture the actual V2 forecast that was available
         # BEFORE the first response. Do not predict again or modify its return.
-        captured = []
+        captured,finals = [],[]
+        def observe_sleep(s, value):
+            result=sleep_read(s,value)
+            finals.append(result.delta)
+            return result
         def observe(net, x, reference):
             value = read(net, x, reference)
             captured.append((reference.delta, value.delta))
@@ -88,6 +96,8 @@ def measure(folder):
         with ExitStack() as hooks:
             if joint and i % 2 == 0:
                 hooks.enter_context(patch.object(ExperienceNet, "read", observe))
+                if current:
+                    hooks.enter_context(patch.object(Consolidation, "read", observe_sleep))
             draft = d.begin(sentence(i, cue), uniform=u)["draft"]
         audit = d.wait["meta"]
         d.confirm(draft["token"], core.checksum(draft["reply"]))
@@ -96,6 +106,13 @@ def measure(folder):
             assert len(captured) == 2
             old, used = captured[0]
             prior = np.array(audit["v2"]["base"])
+            if current:
+                assert len(finals)==2
+                if "sleep24" in audit:
+                    assert np.array_equal(audit["sleep24"]["reference"],used)
+                else:
+                    assert np.array_equal(used,finals[0])
+                used=finals[0]
             assert np.allclose(prior+used, audit["expected"], atol=1.e-6)
             return audit, prior+old
         return audit, None
@@ -109,7 +126,7 @@ def measure(folder):
         d = open_book(root)
         uses = flips = lag = 0
         net_uses = modified = 0
-        scored = []
+        scored,rested = [],[]
         try:
             assert not d.settings()["enable"] and d.store.turns == begin*2
             if begin:
@@ -130,6 +147,10 @@ def measure(folder):
                     outcome = np.asarray(b["sensors"])[[1,3]] - a["post"]
                     scored.append([float(np.mean((outcome-v)**2)) for v in
                                    (alternative, a["expected"])])
+                if current and "sleep24" in a:
+                    outcome=np.asarray(b["sensors"])[[1,3]]-a["post"]
+                    original=np.asarray(a["v2"]["base"])+a["sleep24"]["reference"]
+                    rested.append([float(np.mean((outcome-v)**2)) for v in (original,a["expected"])])
                 for record in (a,b):
                     audit = record["v2"]
                     if joint and "h" in audit:
@@ -156,6 +177,10 @@ def measure(folder):
             if joint:
                 networks[arm, branch] = deepcopy(d.growth.view.net)
                 assert state["mirror"]["total"] == 0 and state["network"]["pairs"] == h.count
+            if current:
+                consolidations[arm,branch]=deepcopy(d.growth.view.sleep)
+                assert state["consolidation"]["pairs"]==h.count
+                assert state["consolidation"]["consolidated"]+state["consolidation"]["pending"]==h.count
             assert d.db.execute("pragma quick_check").fetchall() == [("ok",)]
             if not begin:
                 first[arm] = key(d)
@@ -178,6 +203,10 @@ def measure(folder):
                                                        if scored else []),
                                studies=state["study"]["finished"],
                                supported=state["study"]["supported"])
+        if current:
+            results[-1].update(cycles=state["consolidation"]["cycles"],
+                               sleep_pairs=len(rested), awake_and_used_mse=(
+                                   np.mean(rested,axis=0).round(10).tolist() if rested else []))
         print(f"verified {arm} {branch} at {end}: {h.count} pairs",file=sys.stderr,flush=True)
 
     with tempfile.TemporaryDirectory(prefix="Dorothy-2003-") as tmp:
@@ -204,6 +233,8 @@ def measure(folder):
                         context.enter_context(patch.object(d.growth.view, "heads", h))
                         if joint:
                             context.enter_context(patch.object(d.growth.view, "net", networks[k]))
+                        if current:
+                            context.enter_context(patch.object(d.growth.view, "sleep", consolidations[k]))
                         draft = d.begin(sentence(2*FINAL+i,(i//2)%2), uniform=.45)["draft"]
                         m = d.wait["meta"]
                         d.cancel(draft["token"])
@@ -236,13 +267,13 @@ def measure(folder):
                    opposite=int((eligible & (np.abs(r)>=.005) & (p*r<0)).sum()),
                    shared_model_unchanged=True, restart_equal=True)
     if joint:
-        summary.update(experiment=2203, replay_of=2003, tag=tag)
+        summary.update(experiment=2403 if current else 2203, replay_of=2003, tag=tag)
     print(json.dumps(summary,allow_nan=False,ensure_ascii=True),flush=True)
 
 
 if __name__ == "__main__":
     if not __debug__ or len(sys.argv)!=2:
-        raise SystemExit("Pass a 2.0.0 / 2.0.1 / 2.2.0 desktop directory; never a user profile.")
+        raise SystemExit("Pass a 2.0.0 / 2.0.1 / 2.2.0 / 2.4.0 desktop directory; never a user profile.")
     with ExitStack() as stack:
         stack.enter_context(patch("socket.socket.connect",side_effect=fail))
         sys.path.insert(0, str(Path(sys.argv[1]).resolve(strict=True)/"engine"))

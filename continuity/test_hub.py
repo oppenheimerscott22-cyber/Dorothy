@@ -47,6 +47,47 @@ class HubTest(TestCase):
     def incoming(self, text="今天好累", i="1"):
         return self.h.incoming("10002",i,text,self.now)
 
+    def test_summary_identifies_only_current_silenced_routes(self):
+        self.assertNotIn("停止接收",self.h.summary())
+        with self.ledger.transaction() as db:
+            db.execute("insert into quiet values(?)",(self.h.scopes["dy_dm"],))
+            db.execute("insert into quiet values(?)",("other-peer",))
+        self.assertIn("抖音：对方已要求停止接收",self.h.summary())
+        self.assertNotIn("QQ",self.h.summary())
+        self.assertNotIn("other-peer",self.h.summary())
+
+    def test_preview_direct_python_entry_points_ignore_installed_grants(self):
+        import desk_sync,os
+        app=self.root/"clean"
+        engine=app/"engine"
+        engine.mkdir(parents=True)
+        normal=self.root/"windows-profile"
+        with patch.object(hub,"HERE",engine), patch.dict(os.environ,LOCALAPPDATA=str(normal)):
+            self.assertEqual(desk_sync.location(),normal/"DorothyChannelsPilot"/"v1")
+            self.assertEqual(hub.panel_home(app),app)
+            (engine/"isolated.preview").write_text("test")
+            owner=app/".dorothy-preview"
+            with self.assertRaises(hub.Paused):
+                hub.panel_home(normal)
+            with self.assertRaises(hub.Paused):
+                desk_sync.location(normal/"local")
+            self.assertEqual(desk_sync.location(),owner/"DorothyChannelsPilot"/"v1")
+            self.assertEqual(hub.panel_home(app),owner)
+            self.assertEqual(hub.panel_home(owner),owner)
+            self.assertEqual(os.environ["LOCALAPPDATA"],str(owner))
+            self.assertEqual(desk_sync.location(owner/"local"),owner/"DorothyChannelsPilot"/"v1")
+            self.assertFalse(normal.exists())
+
+    def test_preview_only_build_does_not_depend_on_marker(self):
+        import desk_sync,os
+        engine=self.root/"standalone"/"engine"
+        engine.mkdir(parents=True)
+        with patch.object(hub,"HERE",engine), patch.object(hub,"PREVIEW_ONLY",True), patch.dict(os.environ,LOCALAPPDATA=str(self.root)):
+            self.assertTrue(hub.preview())
+            base=hub.panel_home(engine.parent)
+            self.assertEqual(base,engine.parent/".dorothy-preview")
+            self.assertEqual(desk_sync.location(),base/"DorothyChannelsPilot"/"v1")
+
     def observe(self, text=NOTE, i=VIDEO):
         return self.h.observed(i,"",text)
 

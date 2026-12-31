@@ -9,7 +9,8 @@ namespace Dorothy;
 public partial class MainWindow
 {
     private static readonly string Pilot=Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"DorothyChannelsPilot","v1");
+        Updates.IsPreview?Updates.PreviewData:Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        "DorothyChannelsPilot","v1");
     private readonly DispatcherTimer courier=new(){Interval=TimeSpan.FromSeconds(3)};
     private bool courierReady;
     private DateTime lastWarning=DateTime.MinValue;
@@ -23,7 +24,7 @@ public partial class MainWindow
 
     private void OpenPilot(bool resume){
         if(verify!=null||closing)return;
-        var panel=FindWindow("TkTopLevel","Dorothy  /  多渠道创作 · 2.2");
+        var panel=FindWindow("TkTopLevel","Dorothy  /  多渠道创作 · 2.4"+(Updates.IsPreview?" · 独立验收":""));
         if(panel!=IntPtr.Zero){
             if(!resume){ShowWindowAsync(panel,9);SetForegroundWindow(panel);}
             return;
@@ -35,18 +36,18 @@ public partial class MainWindow
                 WorkingDirectory=path,UseShellExecute=false,CreateNoWindow=true};
             var entry=Path.Combine(path,"engine","panel.py");
             if(!File.Exists(start.FileName)||!File.Exists(entry))throw new FileNotFoundException();
-            foreach(var arg in new[]{"-I","-B","-X","utf8",entry,Updates.Home})
+            foreach(var arg in new[]{"-I","-B","-X","utf8",entry,Updates.DataRoot})
                 start.ArgumentList.Add(arg);
             if(resume)start.ArgumentList.Add("--resume");
             Process.Start(start)?.Dispose();
-        }catch(Exception){Alert("专号面板未能启动，请检查 2.2 安装包是否解压完整。",true);}
+        }catch(Exception){Alert("专号面板未能启动，请检查 2.4 安装包是否解压完整。",true);}
     }
 
     private void ChannelsClick(object sender,RoutedEventArgs e)=>OpenPilot(false);
 
     private void EnvironmentClick(object sender,RoutedEventArgs e){
         if(verify!=null||closing)return;
-        var existing=FindWindow("TkTopLevel","Dorothy  /  环境管理中心");
+        var existing=FindWindow("TkTopLevel","Dorothy  /  环境管理中心"+(Updates.IsPreview?" · 独立验收":""));
         if(existing!=IntPtr.Zero){
             ShowWindowAsync(existing,9);
             SetForegroundWindow(existing);
@@ -58,7 +59,7 @@ public partial class MainWindow
             if(!File.Exists(entry))throw new FileNotFoundException();
             var start=new ProcessStartInfo(Path.Combine(path,"runtime","pythonw.exe")){
                 WorkingDirectory=path,UseShellExecute=false,CreateNoWindow=true};
-            foreach(var arg in new[]{"-I","-B","-X","utf8",entry,Updates.Home})
+            foreach(var arg in new[]{"-I","-B","-X","utf8",entry,Updates.DataRoot})
                 start.ArgumentList.Add(arg);
             Process.Start(start)?.Dispose();
         }catch(Exception){Alert("环境管理中心未能启动，请检查解压目录是否完整。",true);}
@@ -77,7 +78,7 @@ public partial class MainWindow
         if(verify!=null||closing||busy||!loaded)return;
         try{
             bool active=DateTime.UtcNow-File.GetLastWriteTimeUtc(Path.Combine(Pilot,"v5f.active"))<TimeSpan.FromSeconds(12);
-            ChannelsButton.Content=active?"专号值守中  ·  2.2":"专号与创作  ·  2.2";
+            ChannelsButton.Content=active?"专号值守中  ·  2.4":"专号与创作  ·  2.4";
             if(!active||!File.Exists(Path.Combine(Pilot,"v5f.ready"))||HasDraft||dirty||uncertain!=null)return;
             await Run(async()=>{
                 var answer=await engine.Ask(new{op="channel_tick"});

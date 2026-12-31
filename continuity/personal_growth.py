@@ -16,7 +16,10 @@ import action_evidence
 import atlas
 import growth_state
 import reflection
+import situated
+from consolidation import Consolidation
 from experience_net import ExperienceNet
+from long_view import Reassessment
 from self_study import Study
 from plasticity import (Heads, design, encode_hidden, vector, with_lag, MAX_LOGIT)
 from providers import must
@@ -27,8 +30,12 @@ MAX_PER_DAY = 24
 MAX_GAP = 7 * 86400
 SKIP = {"skip": True}
 OFF = {"off": True}
-QUERY = """select id,ts,utterance,meta from current_events
-           where kind='turn' and excluded=0 and id>? order by id"""
+# A wake belongs to the shared body. Expose only its id/time to this
+# contact's projection, never another contact's utterance or action.
+QUERY = """select id,ts,utterance,meta from (
+           select id,ts,utterance,meta from current_events where kind='turn' and excluded=0
+           union all select id,ts,'',null from events where kind='wake'
+           ) where id>? order by id"""
 
 
 def controls(raw):
@@ -83,7 +90,10 @@ class Projection:
         self.heads = Heads()
         self.net = ExperienceNet()
         self.study = Study()
+        self.long_view = Reassessment()
         self.mirror = reflection.Mirror()
+        self.sleep = Consolidation()
+        self.context = situated.Context()
         self.out_of_order = 0
         self.prev = None
         self.seen = set()
@@ -107,7 +117,14 @@ class Projection:
         return (i, at, vector(m["post"], 2, 0.),
                 vector(v["base"] if v else m["expected"], 2, -16., 16.),
                 vector(m["expected"], 2, -17., 17.), vector(m["sensors"], 12, 0.),
-                text, v["h"] if v else None, m["chosen"])
+                text, v["h"] if v else None, m["chosen"], m.get("sleep24",{}).get("reference"))
+
+    def feedback(self, i, at, text, m):
+        """Do not splice a retracted, unconfirmed or duplicate private receipt."""
+        proof = m["channelProof"]
+        if proof not in self.proofs and clean_input(text):
+            self.proofs.add(proof)
+            self.context.feedback(i,at,text,m,self.index)
 
     def special(self, i, at, text, m):
         """Identical path during full replay and verified checkpoint restore."""
@@ -137,6 +154,7 @@ class Projection:
         if (_valid(when, 0., at) and reflection.can_attribute(prior, self.index, i, when)
                 and clean_input(text)):
             self.mirror.observe(prior, i, at, text)
+            self.long_view.observe(self.mirror.marks[-1])
         return True
 
     def extend(self, rows):
@@ -144,6 +162,10 @@ class Projection:
             i, at, text, raw = row
             prior, self.prev = self.prev, None
             self.cursor = i
+            if raw is None:
+                growth_state.stamp(self.digest,row,False)
+                self.sleep.wake(i)
+                continue
             self.scanned += 1
             idx = self.index
             allow = self.allowed(i)
@@ -153,6 +175,11 @@ class Projection:
                 continue
             node = idx.nodes[i]
             m = json.loads(raw)
+            if not situated.valid_extras(m,text):
+                continue
+            if "feedback24" in m:
+                self.feedback(i,at,text,m)
+                continue
             if "v22" in m and self.special(i, at, text, m):
                 continue
             if node.pattern in self.seen:
@@ -179,6 +206,7 @@ class Projection:
             self.seen.add(node.pattern)
             self.clean += 1
             self.mirror.act(i, at, m)
+            self.context.action(i,at,m)
             if v:
                 self.runs.append(dict(id=i, baseline=v["without"], p=m["prob"][0],
                                       beforeLag=v["beforeLag"],
@@ -208,6 +236,11 @@ class Projection:
                 else:
                     self.net.learn(x, prior[3], outcome, prior[8], day, self.heads.read(x))
                     self.study.observe(prior[0], i, day, outcome-prior[4])
+                    # Never compare a sleep correction to itself. The stored
+                    # control is the forecast made on that turn without it.
+                    reference = prior[4]-prior[3] if prior[9] is None else np.asarray(prior[9])
+                    if np.max(np.abs(reference)) <= .20001:
+                        self.sleep.observe(prior[0],i,day,outcome-prior[3],reference)
             self.heads.learn(x, prior[3], outcome, prior[8], day)
             self.daily += 1
             self.latest = [prior[0], i]
@@ -221,6 +254,8 @@ class Projection:
         last = next((r for r in reversed(rows) if r["used"]), None)
         error = np.mean(self.errors, axis=0).tolist() if self.errors else []
         return dict(**self.heads.report(), paused=paused, floor=floor, enabled=active,
+                    context=self.context.report(self.mirror,now,self.index), consolidation=self.sleep.report(),
+                    longitudinal=self.long_view.report(now),
                     network=self.net.report(), mirror=self.mirror.report(now),
                     study=self.study.report(), outOfOrder=self.out_of_order,
                     seen=self.scanned, clean=self.clean, legacy=self.legacy, latest=self.latest,
@@ -235,12 +270,19 @@ class Probe:
     Both the factual and the already-existing slow-memory ablation pass
     through the same weights. The second pass is not a training sample.
     """
-    def __init__(self, book, sensors, text, unit, desktop):
+    def __init__(self, book, sensors, text, unit, desktop, *, linked=False, now=0.):
         self.heads = book.heads
         self.net = book.net
         self.book = book
         self.desktop = desktop
-        self.influence = book.mirror.window()["shift"] if desktop else 0.
+        self.influence = book.mirror.window(now)["shift"] if desktop else 0.
+        self.scene = None
+        if desktop or linked:
+            selected = book.context.select(book.mirror,book.index,text,now)
+            if selected is not None:
+                # Replace the pooled estimate, never count both estimates.
+                self.influence,self.scene = selected
+        self.sleep_audit = None
         self.proposal = None
         self.intent = None
         self.sensors = sensors
@@ -257,8 +299,11 @@ class Probe:
         h = encode_hidden(hidden[0].detach().cpu().numpy())
         x = design(self.sensors, base, self.sketch, h)
         old = self.heads.read(x)
-        out = self.net.read(x, old)
-        self.reads.append((out, base, variance, h, old))
+        awake = self.net.read(x, old)
+        out = self.book.sleep.read(awake)
+        if not self.reads and out is not awake and self.book.sleep.strength():
+            self.sleep_audit = dict(weight=self.book.sleep.strength(),reference=awake.delta.tolist())
+        self.reads.append((out, base, variance, h, old, awake))
         if not out.strength:
             return mean
         # Inside the neural mixer, upstream of motor.inverse/policy. Keep the
@@ -270,7 +315,7 @@ class Probe:
         import motor
         if len(self.reads) != 2 or self.audit is not None:
             raise ValueError('missing or duplicate personal policy')
-        out, base, variance, h, old = self.reads[0]
+        out, base, variance, h, old, awake = self.reads[0]
         if out.strength:
             # One deterministic decoder read of the unchanged 1.9 forecast.
             # No second network forward, sampling, settlement, service or text.
@@ -292,7 +337,7 @@ class Probe:
         total = max(-MAX_LOGIT, min(MAX_LOGIT, out.shift+self.influence))
         # Explicit fit evidence is downstream of the bodily association.
         # Preserve its original baseline and the one draw for attribution.
-        self.intent = dict(net=self.net.strength(), change=float(np.linalg.norm(out.delta-old.delta)),
+        self.intent = dict(net=self.net.strength(), change=float(np.linalg.norm(awake.delta-old.delta)),
                            shift=total-out.shift, before=float(before[0]),
                            other=int(u >= before[0]), goal=0, move="")
         erased_shift = max(-MAX_LOGIT, min(MAX_LOGIT, self.reads[1][0].shift+self.influence))
@@ -332,9 +377,11 @@ class Growth:
         if (key != self.key or not old or old.index is not idx
                 or old.revision != idx.revision):
             old = growth_state.load(db, lambda: Projection(idx, floor), key, QUERY)
-        if idx.last_id > old.cursor:
+        high = db.execute("select coalesce(max(id),0) from events").fetchone()[0]
+        if high > getattr(old, "seen_through", old.cursor):
             try:
                 old.extend(db.execute(QUERY, (old.cursor,)))
+                old.seen_through = high
             except Exception:
                 self.clear()
                 raise
@@ -365,7 +412,7 @@ class Growth:
         return projected.summary(paused, floor, store.active,
                                  max(now, getattr(getattr(store, "body", None), "at", 0.)))
 
-    def direct(self, memory, store, peer, text, at, channel):
+    def direct(self, memory, store, peer, text, at, channel, linked=False):
         """A narrow local skill. Never forward a self-report, mark or goal."""
         if reflection.boundary(text):
             target = 0
@@ -381,8 +428,22 @@ class Growth:
             if channel:
                 return "个人学习记录只在桌面的「生长」页查看。", 0
             return reflection.answer(kind, self.summary(memory, store, peer)), 0
-        mark = reflection.explicit(text)
-        if not mark or channel or not clean_input(text):
+        mark = reflection.live_explicit(text)
+        if not mark and reflection.explicit(text):
+            # The full sentence contains additional instructions or an
+            # unclear qualification. Neither a label nor a free training pair.
+            return "我先不把这句话当成对上次回答的判断。", 0
+        if (mark and channel and linked and store.active and not self.settings(store,peer)[0]
+                and clean_input(text)):
+            # Only the bridge can attach a route after checking consent.
+            # The pending action is matched after delivery, never on a draft.
+            return reflection.observation_reply(mark), {"feedback24":True}
+        if mark and channel:
+            # A route without this grant must not turn a correction into an
+            # ordinary free action, a new bodily pair or a desktop goal.
+            line = "谢谢你说明。" if mark > 0 else "我先不沿用刚才的理解。"
+            return line, {"source":0}
+        if not mark or not clean_input(text):
             return None, 0
         source = 0
         if store.active and not self.settings(store, peer)[0]:
@@ -411,6 +472,12 @@ class Growth:
                 or dialogue._NOT_SO.search(t) or dialogue._private(t) or dialogue._correction(text)):
             return False
         probe.proposal = probe.book.mirror.propose(probe.book.index, text, body.at, probe.book.seen)
+        if probe.proposal:
+            # A one-off repair is not a comparison of ordinary response
+            # styles. Resolve that collision BEFORE the one policy draw.
+            if probe.intent is not None:
+                raise ValueError("late repair arbitration")
+            probe.influence,probe.scene = 0.,None
         return probe.proposal is not None
 
     @staticmethod
@@ -427,7 +494,7 @@ class Growth:
         return line
 
     @contextmanager
-    def bind(self, store, idx, peer, before, text, voluntary, channel=False):
+    def bind(self, store, idx, peer, before, text, voluntary, channel=False, linked=False):
         paused, _ = self.settings(store, peer)
         if paused or not store.active:
             yield OFF
@@ -440,7 +507,8 @@ class Growth:
         if hasattr(mixer, 'personal_v2') or person.session.mask_slow or person.direct:
             raise ValueError("unexpected active growth projection")
         book = self.sync(store.db, store, idx, peer)
-        probe = Probe(book, before, text, person.session.shared.unit, not channel)
+        probe = Probe(book, before, text, person.session.shared.unit, not channel,
+                      linked=linked, now=max(store.clock(),store.body.at))
         mixer.personal_v2 = probe
         try:
             yield probe
@@ -453,11 +521,17 @@ class Growth:
             audit["v2"] = probe.record(audit) if action_evidence.eligible(audit) else SKIP
             if "h" in audit["v2"]:
                 audit["v22"] = dict(probe.intent)
+                if probe.scene:
+                    audit["scene24"] = probe.scene
+                if probe.sleep_audit:
+                    audit["sleep24"] = probe.sleep_audit
             elif probe.desktop:
                 audit["v22"] = {"common": True}
         else:
             audit["v2"] = probe
-            if source and any(source.values()) and probe == SKIP:
+            if source and source.get("feedback24") and probe == SKIP:
+                audit["feedback24"] = True
+            elif source and any(source.values()) and probe == SKIP:
                 audit["v22"] = source
 
     def action(self, store, peer, q):

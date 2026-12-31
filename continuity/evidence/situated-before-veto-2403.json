@@ -1,0 +1,1060 @@
+{
+  "experiment": 2403,
+  "split": "confirmation",
+  "worlds": 256,
+  "ids": [
+    10000,
+    10255
+  ],
+  "protocol": [
+    "Synthetic eligible desktop feedback only. Metric: explicit influence sign, not final motor or replies.",
+    "legacyPooled = 2.2 contrast; pooled = Mirror.window(now); scene = Context.select alone.",
+    "Desktop = Probe.influence with pooled fallback. No score for abstaining; wrong and missing differ.",
+    "Paired seeds and texts. Each full UTC date has four marks. 12 dates unless named otherwise.",
+    "Matched: same motor order for both cues. Random: independent order in each cue on each date.",
+    "Clock-only law: swap the time blocks of two future prompts after complete time/topic confounding.",
+    "Clock_arms: outcome depends solely on time; both cues in each block, but distinct motor per cue.",
+    "Clock_partial: first 3 days paired with no net contrast, then clock_arms for the next 9 days.",
+    "Clock_alias: hour alone drives the labels inside each 3-hour match; not causally identifiable.",
+    "Recent: one day after a >45-day gap, with or without a recent sample of A motor 1.",
+    "Latency: marks after reversal (4/day), horizon 48. Quantiles among observed; censored counts separate.",
+    "Null at 6 and 12 days: shared histories, fixed balanced partition, iid fair outcomes, contrast only.",
+    "Any-day null: full lexical selector, two prompts at 85 daily looks, count each trajectory once.",
+    "Zero observed activations do not establish zero population risk. No real-world causal inference."
+  ],
+  "cases": {
+    "opposed_5d": {
+      "queries": 512,
+      "legacyPooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "scene": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "desktop": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      }
+    },
+    "matched_5d": {
+      "queries": 512,
+      "legacyPooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "scene": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "desktop": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      }
+    },
+    "opposed_6d": {
+      "queries": 512,
+      "legacyPooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "scene": {
+        "uses": 362,
+        "abstentions": 150,
+        "correct": 362,
+        "wrong": 0
+      },
+      "desktop": {
+        "uses": 362,
+        "abstentions": 150,
+        "correct": 362,
+        "wrong": 0
+      }
+    },
+    "matched_6d": {
+      "queries": 512,
+      "legacyPooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "scene": {
+        "uses": 512,
+        "abstentions": 0,
+        "correct": 512,
+        "wrong": 0
+      },
+      "desktop": {
+        "uses": 512,
+        "abstentions": 0,
+        "correct": 512,
+        "wrong": 0
+      }
+    },
+    "opposed_12d": {
+      "queries": 512,
+      "legacyPooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "scene": {
+        "uses": 502,
+        "abstentions": 10,
+        "correct": 502,
+        "wrong": 0
+      },
+      "desktop": {
+        "uses": 502,
+        "abstentions": 10,
+        "correct": 502,
+        "wrong": 0
+      }
+    },
+    "matched_12d": {
+      "queries": 512,
+      "legacyPooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "scene": {
+        "uses": 512,
+        "abstentions": 0,
+        "correct": 512,
+        "wrong": 0
+      },
+      "desktop": {
+        "uses": 512,
+        "abstentions": 0,
+        "correct": 512,
+        "wrong": 0
+      }
+    },
+    "opposed_10pct_flip": {
+      "queries": 512,
+      "legacyPooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "scene": {
+        "uses": 432,
+        "abstentions": 80,
+        "correct": 432,
+        "wrong": 0
+      },
+      "desktop": {
+        "uses": 432,
+        "abstentions": 80,
+        "correct": 432,
+        "wrong": 0
+      }
+    },
+    "same_10pct_flip": {
+      "queries": 512,
+      "legacyPooled": {
+        "uses": 470,
+        "abstentions": 42,
+        "correct": 470,
+        "wrong": 0
+      },
+      "pooled": {
+        "uses": 404,
+        "abstentions": 108,
+        "correct": 404,
+        "wrong": 0
+      },
+      "scene": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "desktop": {
+        "uses": 404,
+        "abstentions": 108,
+        "correct": 404,
+        "wrong": 0
+      }
+    },
+    "opposed_25pct_flip": {
+      "queries": 512,
+      "legacyPooled": {
+        "uses": 8,
+        "abstentions": 504,
+        "correct": 4,
+        "wrong": 4
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "scene": {
+        "uses": 92,
+        "abstentions": 420,
+        "correct": 92,
+        "wrong": 0
+      },
+      "desktop": {
+        "uses": 92,
+        "abstentions": 420,
+        "correct": 92,
+        "wrong": 0
+      }
+    },
+    "same_25pct_flip": {
+      "queries": 512,
+      "legacyPooled": {
+        "uses": 250,
+        "abstentions": 262,
+        "correct": 250,
+        "wrong": 0
+      },
+      "pooled": {
+        "uses": 56,
+        "abstentions": 456,
+        "correct": 56,
+        "wrong": 0
+      },
+      "scene": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "desktop": {
+        "uses": 56,
+        "abstentions": 456,
+        "correct": 56,
+        "wrong": 0
+      }
+    },
+    "shared_0d": {
+      "queries": 512,
+      "legacyPooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "scene": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "desktop": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      }
+    },
+    "shared_2d": {
+      "queries": 512,
+      "legacyPooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "scene": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "desktop": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      }
+    },
+    "shared_3d": {
+      "queries": 512,
+      "legacyPooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "scene": {
+        "uses": 512,
+        "abstentions": 0,
+        "correct": 512,
+        "wrong": 0
+      },
+      "desktop": {
+        "uses": 512,
+        "abstentions": 0,
+        "correct": 512,
+        "wrong": 0
+      }
+    },
+    "same": {
+      "queries": 512,
+      "legacyPooled": {
+        "uses": 512,
+        "abstentions": 0,
+        "correct": 512,
+        "wrong": 0
+      },
+      "pooled": {
+        "uses": 512,
+        "abstentions": 0,
+        "correct": 512,
+        "wrong": 0
+      },
+      "scene": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "desktop": {
+        "uses": 512,
+        "abstentions": 0,
+        "correct": 512,
+        "wrong": 0
+      }
+    },
+    "same_stale_46d": {
+      "queries": 512,
+      "legacyPooled": {
+        "uses": 512,
+        "abstentions": 0,
+        "correct": 512,
+        "wrong": 0
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "scene": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "desktop": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      }
+    },
+    "same_expired_181d": {
+      "queries": 512,
+      "legacyPooled": {
+        "uses": 512,
+        "abstentions": 0,
+        "correct": 512,
+        "wrong": 0
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "scene": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "desktop": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      }
+    },
+    "one_arm": {
+      "queries": 512,
+      "legacyPooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "scene": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "desktop": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      }
+    },
+    "three_singleton": {
+      "queries": 256,
+      "legacyPooled": {
+        "uses": 0,
+        "abstentions": 256,
+        "correct": 0,
+        "wrong": 0
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 256,
+        "correct": 0,
+        "wrong": 0
+      },
+      "scene": {
+        "uses": 256,
+        "abstentions": 0,
+        "correct": 256,
+        "wrong": 0
+      },
+      "desktop": {
+        "uses": 256,
+        "abstentions": 0,
+        "correct": 256,
+        "wrong": 0
+      }
+    },
+    "three_mixed_rest": {
+      "queries": 512,
+      "legacyPooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "scene": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "desktop": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      }
+    },
+    "three_ambiguous": {
+      "queries": 256,
+      "legacyPooled": {
+        "uses": 0,
+        "abstentions": 256
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 256
+      },
+      "scene": {
+        "uses": 0,
+        "abstentions": 256
+      },
+      "desktop": {
+        "uses": 0,
+        "abstentions": 256
+      }
+    },
+    "clock_same": {
+      "queries": 512,
+      "legacyPooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "scene": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "desktop": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      }
+    },
+    "clock_swapped": {
+      "queries": 512,
+      "legacyPooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "scene": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "desktop": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      }
+    },
+    "clock_crossed": {
+      "queries": 512,
+      "legacyPooled": {
+        "uses": 0,
+        "abstentions": 512
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 512
+      },
+      "scene": {
+        "uses": 0,
+        "abstentions": 512
+      },
+      "desktop": {
+        "uses": 0,
+        "abstentions": 512
+      }
+    },
+    "clock_arms": {
+      "queries": 512,
+      "legacyPooled": {
+        "uses": 0,
+        "abstentions": 512
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 512
+      },
+      "scene": {
+        "uses": 0,
+        "abstentions": 512
+      },
+      "desktop": {
+        "uses": 0,
+        "abstentions": 512
+      }
+    },
+    "clock_partial": {
+      "queries": 512,
+      "legacyPooled": {
+        "uses": 0,
+        "abstentions": 512
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 512
+      },
+      "scene": {
+        "uses": 0,
+        "abstentions": 512
+      },
+      "desktop": {
+        "uses": 0,
+        "abstentions": 512
+      }
+    },
+    "clock_alias": {
+      "queries": 512,
+      "legacyPooled": {
+        "uses": 0,
+        "abstentions": 512
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 512
+      },
+      "scene": {
+        "uses": 512,
+        "abstentions": 0
+      },
+      "desktop": {
+        "uses": 512,
+        "abstentions": 0
+      }
+    },
+    "recent_missing_arm": {
+      "queries": 512,
+      "legacyPooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "scene": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "desktop": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      }
+    },
+    "recent_both": {
+      "queries": 512,
+      "legacyPooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "scene": {
+        "uses": 512,
+        "abstentions": 0,
+        "correct": 512,
+        "wrong": 0
+      },
+      "desktop": {
+        "uses": 512,
+        "abstentions": 0,
+        "correct": 512,
+        "wrong": 0
+      }
+    },
+    "negated_source": {
+      "queries": 512,
+      "legacyPooled": {
+        "uses": 0,
+        "abstentions": 512
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 512
+      },
+      "scene": {
+        "uses": 0,
+        "abstentions": 512
+      },
+      "desktop": {
+        "uses": 0,
+        "abstentions": 512
+      }
+    },
+    "stale_46d": {
+      "queries": 512,
+      "legacyPooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "scene": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "desktop": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      }
+    },
+    "expired_181d": {
+      "queries": 512,
+      "legacyPooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "scene": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      },
+      "desktop": {
+        "uses": 0,
+        "abstentions": 512,
+        "correct": 0,
+        "wrong": 0
+      }
+    },
+    "unknown": {
+      "queries": 512,
+      "legacyPooled": {
+        "uses": 0,
+        "abstentions": 512
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 512
+      },
+      "scene": {
+        "uses": 0,
+        "abstentions": 512
+      },
+      "desktop": {
+        "uses": 0,
+        "abstentions": 512
+      }
+    },
+    "compound": {
+      "queries": 256,
+      "legacyPooled": {
+        "uses": 0,
+        "abstentions": 256
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 256
+      },
+      "scene": {
+        "uses": 0,
+        "abstentions": 256
+      },
+      "desktop": {
+        "uses": 0,
+        "abstentions": 256
+      }
+    },
+    "reject": {
+      "queries": 1024,
+      "legacyPooled": {
+        "uses": 0,
+        "abstentions": 1024
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 1024
+      },
+      "scene": {
+        "uses": 0,
+        "abstentions": 1024
+      },
+      "desktop": {
+        "uses": 0,
+        "abstentions": 1024
+      }
+    },
+    "negated": {
+      "queries": 768,
+      "legacyPooled": {
+        "uses": 0,
+        "abstentions": 768
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 768
+      },
+      "scene": {
+        "uses": 0,
+        "abstentions": 768
+      },
+      "desktop": {
+        "uses": 0,
+        "abstentions": 768
+      }
+    },
+    "uncertain": {
+      "queries": 768,
+      "legacyPooled": {
+        "uses": 0,
+        "abstentions": 768
+      },
+      "pooled": {
+        "uses": 0,
+        "abstentions": 768
+      },
+      "scene": {
+        "uses": 0,
+        "abstentions": 768
+      },
+      "desktop": {
+        "uses": 0,
+        "abstentions": 768
+      }
+    }
+  },
+  "reversal": {
+    "matched": {
+      "worlds": 256,
+      "initiallyCorrect": 256,
+      "firstNewViaShort": 256,
+      "newAtHorizon": 256,
+      "loseOld": {
+        "observed": 256,
+        "censored": 0,
+        "p50": 3,
+        "p90": 3,
+        "maximum": 3
+      },
+      "firstNew": {
+        "observed": 256,
+        "censored": 0,
+        "p50": 22,
+        "p90": 22,
+        "maximum": 22
+      },
+      "fourConsecutive": {
+        "observed": 256,
+        "censored": 0,
+        "p50": 25,
+        "p90": 25,
+        "maximum": 25
+      }
+    },
+    "random": {
+      "worlds": 256,
+      "initiallyCorrect": 251,
+      "firstNewViaShort": 228,
+      "newAtHorizon": 251,
+      "loseOld": {
+        "observed": 251,
+        "censored": 0,
+        "p50": 3,
+        "p90": 3,
+        "maximum": 3
+      },
+      "firstNew": {
+        "observed": 251,
+        "censored": 0,
+        "p50": 22,
+        "p90": 38,
+        "maximum": 46
+      },
+      "fourConsecutive": {
+        "observed": 250,
+        "censored": 1,
+        "p50": 25,
+        "p90": 43,
+        "maximum": 47
+      }
+    },
+    "random10pct": {
+      "worlds": 256,
+      "initiallyCorrect": 216,
+      "firstNewViaShort": 156,
+      "newAtHorizon": 185,
+      "loseOld": {
+        "observed": 216,
+        "censored": 0,
+        "p50": 3,
+        "p90": 4,
+        "maximum": 6
+      },
+      "firstNew": {
+        "observed": 210,
+        "censored": 6,
+        "p50": 26,
+        "p90": 44,
+        "maximum": 48
+      },
+      "fourConsecutive": {
+        "observed": 184,
+        "censored": 32,
+        "p50": 33,
+        "p90": 46,
+        "maximum": 48
+      }
+    }
+  },
+  "null": {
+    "day6": {
+      "trials": 40000,
+      "legacyPooled": {
+        "hits": 991,
+        "rate": 0.024775
+      },
+      "pooled": {
+        "hits": 15,
+        "rate": 0.000375
+      },
+      "scene": {
+        "hits": 0,
+        "rate": 0
+      },
+      "desktop": {
+        "hits": 15,
+        "rate": 0.000375
+      }
+    },
+    "day12": {
+      "trials": 40000,
+      "legacyPooled": {
+        "hits": 1013,
+        "rate": 0.025325
+      },
+      "pooled": {
+        "hits": 17,
+        "rate": 0.000425
+      },
+      "scene": {
+        "hits": 3,
+        "rate": 0.000075
+      },
+      "desktop": {
+        "hits": 20,
+        "rate": 0.0005
+      }
+    },
+    "anyDay6to90": {
+      "trials": 256,
+      "legacyPooled": {
+        "hits": 201,
+        "rate": 0.78515625
+      },
+      "pooled": {
+        "hits": 4,
+        "rate": 0.015625
+      },
+      "scene": {
+        "hits": 0,
+        "rate": 0
+      },
+      "desktop": {
+        "hits": 4,
+        "rate": 0.015625
+      }
+    }
+  },
+  "hashes": {
+    "verify_situated.py": "d5b5c911a80385dbc34ba83ca96dabbcece61bc9e2167709a2feb6ece09a126b",
+    "situated.py": "b26baea80a5abd66adf2b19ddef3ad5406c9ec29058e4a874d3bd55ccb99c315",
+    "reflection.py": "d03e0e967312346db59b1a146b69317301d645f419d91b2c16084415ac45abb4",
+    "atlas.py": "9598c81191d7691a8e93bbecab87978aeb4322f61ac1661c112468553e7b214f",
+    "personal_growth.py": "6a9e917b2d416cf82c75dec5e31389f8889e861f928ee2531b0e2f0209ea2fe1"
+  }
+}

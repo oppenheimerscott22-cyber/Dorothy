@@ -17,7 +17,7 @@ def run(folder):
     import ipc, core, atlas, reflection, personal_growth, language, experience_net
     from local_cpu import open_model
     from paired_desktop import digest
-    assert (folder/"version.txt").read_text("ascii").strip() == "v2.2.0"
+    assert (folder/"version.txt").read_text("ascii").strip() in {"v2.2.0","v2.4.0"}
     for module in (core, atlas, reflection, personal_growth, experience_net):
         assert Path(module.__file__).parent == folder/"engine"
     assert ipc.model_assets()["personal"]
@@ -198,6 +198,14 @@ def run(folder):
             if i not in (10,11,23,27,35,47):
                 continue
             history = show()
+            if i==23 and "longitudinal" in history:
+                trial=history["longitudinal"]["active"]
+                assert trial["motor"]==0 and 0<trial["observed"]<trial["required"]==12
+                # A local self-check is not an extra free decision. It may
+                # appear beside a correction or a bodily calibration project.
+                assert "后续反馈" in talk("你现在的目标是什么？",cancel=True)[1]
+                assert "核对" in talk("我们相处久了有什么变化？",cancel=True)[1]
+                assert history==show()
             arm = history["mirror"]["shift"]
             live = d.growth.view.mirror
             t = "晚风把长廊尽头的风铃吹响了。"
@@ -220,12 +228,20 @@ def run(folder):
         assert windows[0]["shift"] == 0 and windows[2]["shift"] > 0
         assert windows[3]["shift"] == 0 and windows[-1]["shift"] < 0
         assert history["pairs"] == 0 and history["network"]["pairs"] == 0
+        if "longitudinal" in history:
+            review=history["longitudinal"]
+            assert review["finished"]>0 and review["past"]
+            assert all(item["tested"][0]>item["sources"][1] and item["observed"]==12
+                       for item in review["past"])
         # Same 48 observations with no next-body training pairs. The shift
         # must survive a cold restart, then disappear at a fresh learning origin.
         d.close()
         d = open_book()
         assert show() == history
-        assert show("restart",confirmed=True)["mirror"]["shift"] == 0.
+        restart=show("restart",confirmed=True)
+        assert restart["mirror"]["shift"] == 0.
+        if "longitudinal" in restart:
+            assert not restart["longitudinal"]["total"] and not restart["longitudinal"]["past"]
         assert shared == digest(model)
         print(json.dumps(dict(experiment=2202, confirmed=96, windows=windows,
                               control="diagnostic midpoint; same body, same draw",

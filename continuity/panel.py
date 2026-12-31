@@ -67,6 +67,7 @@ class Panel:
         self.messages = queue.SimpleQueue()
         self.qq, self.dy = tk.BooleanVar(), tk.BooleanVar()
         self.dm, self.qq_reply, self.dy_reply = tk.BooleanVar(), tk.BooleanVar(), tk.BooleanVar()
+        self.context_flags = {name:tk.BooleanVar() for name in ("qq","dy")}
         self.resume = tk.BooleanVar()
         self.public = {action: tk.BooleanVar() for action in PUBLIC}
         self.actions = []
@@ -94,6 +95,8 @@ class Panel:
                 self.dm.set(bool(self.saved.get("dy_peer")))
                 self.qq_reply.set(self.saved.get("qq_reply") is True)
                 self.dy_reply.set(self.saved.get("dy_reply") is True)
+                for name,var in self.context_flags.items():
+                    var.set(self.saved.get(name+"_context") == "V2.4")
                 if self.saved.get("public_consent") == "V5G.1":
                     for action, flag in self.public.items():
                         flag.set(action in self.saved.get("public_actions", []))
@@ -105,7 +108,7 @@ class Panel:
 
     def build(self):
         r = self.root
-        r.title("Dorothy  /  多渠道创作 · 2.2")
+        r.title("Dorothy  /  多渠道创作 · 2.4"+(" · 独立验收" if hub.preview() else ""))
         r.protocol("WM_DELETE_WINDOW", self.close)
         r.columnconfigure(0, weight=1)
         r.rowconfigure(0, weight=1)
@@ -150,6 +153,7 @@ class Panel:
         field(qq, 5, 2, "qq_token", "访问令牌")
         hint(qq, 6, "接收和发送用不同端口。未授权回复时，不保存发送令牌。\n"
              "若同时绑定抖音私信，请确认两个联系人是同一人。")
+        toggle(qq, 7, self.context_flags["qq"], "参与情境学习 · 与桌面同一联系人共享确认和纠正记录（需自动回复）")
         field(dy, 0, 0, "douyin", "她的抖音号")
         ttk.Button(dy, text="打开独立扫码窗口（仅观看）", command=self.login).grid(
             row=0, column=2, columnspan=2, sticky="ew", padx=5)
@@ -165,6 +169,7 @@ class Panel:
         field(dy, 7, 0, "dy_token", "授权令牌")
         field(dy, 7, 2, "dy_expiry", "本地到期时间")
         hint(dy, 8, "格式：年-月-日 时:分（24 小时制）。公网 HTTPS 回调需自行转发至本机。")
+        toggle(dy, 9, self.context_flags["dy"], "参与情境学习 · 仅此私信联系人，不含视频或评论（需自动回复）")
         for index, (action, flag) in enumerate(self.public.items()):
             if action == "create":
                 toggle(public, 1, flag, PUBLIC[action] + "   ·   仅制作可不勾选公开发布")
@@ -252,7 +257,7 @@ class Panel:
                 value = datetime.fromtimestamp(value).strftime(CLOCK)
             var.set(str(value))
         for switch in (self.qq, self.dy, self.dm, self.qq_reply, self.dy_reply,
-                       *self.public.values()):
+                       *self.public.values(), *self.context_flags.values()):
             switch.set(False)
 
     def resume_changed(self):
@@ -381,6 +386,14 @@ class Panel:
             raise SetupError("请先勾选接收 QQ 好友私信")
         if data["dy_reply"] and not self.dm.get():
             raise SetupError("请先勾选接收抖音私信")
+        for name, flag in self.context_flags.items():
+            if flag.get():
+                if data[name+"_reply"]:
+                    data[name+"_context"] = "V2.4"
+                elif resuming:
+                    flag.set(False)
+                else:
+                    raise SetupError("情境学习只用已送达的回复，请先开启相应私信回复或取消情境学习")
         actions = data["public_actions"] = sorted(k for k, flag in self.public.items() if flag.get())
         if set(actions).difference({"publish","create"}) and not data["watch"]:
             raise SetupError("点赞、关注、评论须先启用抖音观看")
@@ -485,6 +498,11 @@ class Panel:
             note += ("\n\n同时授权通过 " + "、".join(replies) +
                      " 真实发送自动私信回复，并将确认的对话写入此桌面个体。"
                      "抖音回复须持有对应应用和专号的私信授权。")
+        linked = [label for k,label in (("qq","QQ"),("dy","抖音")) if data.get(k+"_context")=="V2.4"]
+        if linked:
+            note += ("\n\n情境学习：" + "、".join(linked) +
+                     "。同一会话中明确的确认、纠正可与桌面及其他已选渠道共同影响回应方式。"
+                     "不传给云端，不新增公开权限。停止后不再收集；已有记录可在桌面「经历」排除。")
         if data["resume"]:
             note += "\n\n允许下次启动桌面时恢复本次绑定与权限，直至停止值守或关闭恢复。"
         note += "\n\n确认吗？"
@@ -853,6 +871,7 @@ def self_test(root):
         assert not incoming.called and not confirm.called
         assert panel.saved["root"] == str(base / "local") and len(panel.saved["lease"]) == 32
         assert "qq_token" not in panel.saved and not panel.saved["qq_reply"]
+        assert not panel.live.context_routes and not any(x.get() for x in panel.context_flags.values())
         assert panel.live.alive.read_text("ascii") == panel.saved["lease"]
         with patch.object(hub, "desktop_rows", return_value=[(1, 1, "虚构原话")]):
             panel.history()
@@ -878,6 +897,8 @@ def self_test(root):
         panel.qq.set(True)
         panel.qq_reply.set(True)
         panel.dy_reply.set(True)
+        panel.context_flags["qq"].set(True)
+        panel.context_flags["dy"].set(True)
         for k, v in dict(qq="10001", peer="10002", secret="synthetic-key-12345",
                          qq_token="synthetic-api", dy_token="synthetic-grant",
                          dy_expiry="2000-01-01 12:00").items():
@@ -887,10 +908,12 @@ def self_test(root):
         panel.fields["dy_expiry"].set(datetime.fromtimestamp(time.time()+3600).strftime(CLOCK))
         panel.start()
         assert not panel.live and confirm.call_count == 1
+        assert "情境学习：QQ、抖音" in confirm.call_args.args[1]
         confirm.return_value = True
         panel.resume.set(True)
         panel.start()
         assert panel.live and panel.live.permissions == {"qq", "dy"} and confirm.call_count == 2
+        assert panel.live.context_routes == {"qq","dy"}
         assert (base / "v5f.resume").read_bytes() == b""
         assert b"synthetic-grant" not in panel.file.read_bytes()
         lease = panel.saved["lease"]
@@ -900,6 +923,8 @@ def self_test(root):
         panel.dm.set(True)
         panel.dy_reply.set(True)
         panel.qq_reply.set(True)
+        for name,flag in panel.context_flags.items():
+            flag.set(panel.saved.get(name+"_context")=="V2.4")
         panel.start(resuming=True)
         assert panel.live and panel.saved["lease"] != lease and confirm.call_count == 2
         items = (("internal-key", "qq", 10000), ("opaque-id", "抖音私信", 10001))
@@ -926,6 +951,7 @@ def self_test(root):
         panel.dy.set(True)
         panel.start(resuming=True)
         assert panel.live and panel.degraded and panel.live.permissions == {"qq"}
+        assert panel.live.context_routes == {"qq"} and "dy_context" not in panel.saved
         assert panel.dm_server and not monitor.called and not panel.saved["watch"]
         assert "dy_token" not in panel.saved and "扫码" in panel.status.get()
         panel.stop(disable=False)
@@ -1020,20 +1046,21 @@ def public_test(panel, base, confirm, monitor):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("install", nargs="?", type=Path, default=HERE.parents[1] / "Dorothy")
+    parser.add_argument("install", nargs="?", type=Path, default=HERE.parent if hub.preview() else HERE.parents[1] / "Dorothy")
     parser.add_argument("--self-test", action="store_true")
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
     root = tk.Tk()
     if args.self_test:
         return self_test(root)
+    home=hub.panel_home(args.install)
     import msvcrt
     folder = Path(os.environ["LOCALAPPDATA"]) / "DorothyChannelsPilot" / "v1"
     folder.mkdir(parents=True, exist_ok=True)
     with (folder / "instance.lock").open("a+b") as lock:
         try:
             msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
-            Panel(root, args.install.resolve(), folder, args.resume)
+            Panel(root, home, folder, args.resume)
         except Exception:
             root.withdraw()
             messagebox.showerror("Dorothy", "请检查是否已打开值守窗口，或当前 Windows 用户的本地配置是否可读。")

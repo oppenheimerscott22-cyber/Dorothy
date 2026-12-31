@@ -1,0 +1,1809 @@
+{
+  "experiment": 2405,
+  "smoke": false,
+  "synthetic": true,
+  "tag": "v2.4.0",
+  "method": "packaged core.Desktop, fixed UTC clock, confirmed local receipts, no network",
+  "interventionDay": 41,
+  "plans": {
+    "rise": [
+      2,
+      "3min to 10h quadratic ramp, then 3min"
+    ],
+    "fall": [
+      2,
+      "10h to 3min linear ramp, then 10h"
+    ],
+    "short_long": [
+      2,
+      "3min then 10h"
+    ],
+    "long_short": [
+      2,
+      "10h then 3min"
+    ],
+    "hour": [
+      2,
+      "1h"
+    ],
+    "regular": [
+      2,
+      "4h"
+    ],
+    "cluster": [
+      4,
+      "3min each"
+    ],
+    "spaced": [
+      4,
+      "3h each"
+    ],
+    "irregular": [
+      2,
+      "independent daily choice of 3min/1h/4h/10h"
+    ],
+    "tail_draw": [
+      2,
+      "4h, draw in [0.95,1) then [0,0.05); stress only"
+    ],
+    "disabled": [
+      2,
+      "4h, profile active=False"
+    ]
+  },
+  "hashes": {
+    "run_sleep_desktop.py": "7bbe6c36435f4de60d61f86fc1c94af0f79bc87a436aa408363337c620af8872",
+    "year_desktop.py": "cd81add05ed85c6ca894d8ae749e469d082b627a0eef68c078730ec629f0c571",
+    "paired_desktop.py": "a4efbc062b51ac6c18260639b43d574628ccf6c8802784aaa70d5ac0480ec61e",
+    "core.py": "5622e8e277f6bfea661333358352735480d0ec0440b166a92d04aee3f1bb0aab",
+    "body.py": "5c3d863bc1c478ea18576fbda9ba5fb29fe648c03d28aafc446bb319a0e12cfc",
+    "consolidation.py": "582a9bfae0e738b101be73537a898d44ea1535f83f8bdd164946f0a8bdec232f",
+    "personal_growth.py": "f988a3fa3ee006850d061c0fec2f3e88e3eea5d82632e4b01790d6766adb5a9b",
+    "growth_state.py": "f3c58f8e73a9b040a04cf27e20ba444d4eeb0632f0303477d7b647a7c4b27fa6",
+    "full.npz": "7d367c579132aaaa3697384b0767d0a80dc9997e8e67025e51431bfb186c42de"
+  },
+  "branches": [
+    {
+      "name": "rise",
+      "seed": 240501,
+      "active": true,
+      "days": 60,
+      "turns": 120,
+      "arms": [
+        65,
+        55
+      ],
+      "wakes": 59,
+      "cycles": 59,
+      "candidates": 5,
+      "maxEffective": 14,
+      "vetoes": 4,
+      "activeAfterTurns": 5,
+      "uses": [
+        117,
+        118,
+        119,
+        120
+      ],
+      "first": {
+        "day": 59,
+        "turn": 117,
+        "pairs": 58,
+        "wake": 276,
+        "training": [
+          2,
+          273
+        ],
+        "tested": 12,
+        "dates": 12,
+        "mse": [
+          0.0022293676678180395,
+          0.00033814145061467283,
+          0.00021582414003827661
+        ],
+        "change": 0.008906293970228699
+      },
+      "checks": {
+        "cancel": true,
+        "restart": true,
+        "pause": true,
+        "resume": true,
+        "excludedReceipt": 345,
+        "pairsAfterExclude": 57,
+        "activeAfterExclude": false,
+        "replayEqual": true,
+        "singleSettlement": true,
+        "restartAfterUse": true
+      },
+      "allPairs": {
+        "n": 60,
+        "mse": [
+          0.002042244326,
+          0.000834180926,
+          0.000833536359
+        ],
+        "improved": 2,
+        "worse": 0
+      },
+      "correctedPairs": {
+        "n": 2,
+        "mse": [
+          0.002442360292,
+          0.000023577066,
+          0.00000424006
+        ],
+        "improved": 2,
+        "worse": 0
+      },
+      "correctedFromDay41": {
+        "n": 2,
+        "mse": [
+          0.002442360292,
+          0.000023577066,
+          0.00000424006
+        ],
+        "improved": 2,
+        "worse": 0
+      },
+      "maxDelta": 0.0089062955,
+      "restartEqual": true,
+      "sharedModelUnchanged": true
+    },
+    {
+      "name": "fall",
+      "seed": 240501,
+      "active": true,
+      "days": 60,
+      "turns": 120,
+      "arms": [
+        64,
+        56
+      ],
+      "wakes": 59,
+      "cycles": 59,
+      "candidates": 7,
+      "maxEffective": 14,
+      "vetoes": 6,
+      "activeAfterTurns": 5,
+      "uses": [
+        117,
+        118,
+        119,
+        120
+      ],
+      "first": {
+        "day": 59,
+        "turn": 117,
+        "pairs": 58,
+        "wake": 276,
+        "training": [
+          2,
+          273
+        ],
+        "tested": 12,
+        "dates": 12,
+        "mse": [
+          0.010014288316125186,
+          0.0015987211621890758,
+          0.0011394844209878946
+        ],
+        "change": 0.008664642084500018
+      },
+      "checks": {
+        "cancel": true,
+        "restart": true,
+        "pause": true,
+        "resume": true,
+        "excludedReceipt": 345,
+        "pairsAfterExclude": 57,
+        "activeAfterExclude": false,
+        "replayEqual": true,
+        "singleSettlement": true,
+        "restartAfterUse": true
+      },
+      "allPairs": {
+        "n": 60,
+        "mse": [
+          0.00605206025,
+          0.003237865398,
+          0.003229578241
+        ],
+        "improved": 2,
+        "worse": 0
+      },
+      "correctedPairs": {
+        "n": 2,
+        "mse": [
+          0.01034088904,
+          0.000525693218,
+          0.000277078483
+        ],
+        "improved": 2,
+        "worse": 0
+      },
+      "correctedFromDay41": {
+        "n": 2,
+        "mse": [
+          0.01034088904,
+          0.000525693218,
+          0.000277078483
+        ],
+        "improved": 2,
+        "worse": 0
+      },
+      "maxDelta": 0.0086646534,
+      "restartEqual": true,
+      "sharedModelUnchanged": true
+    },
+    {
+      "name": "short_long",
+      "seed": 240501,
+      "active": true,
+      "days": 60,
+      "turns": 120,
+      "arms": [
+        67,
+        53
+      ],
+      "wakes": 59,
+      "cycles": 59,
+      "candidates": 4,
+      "maxEffective": 21,
+      "vetoes": 3,
+      "activeAfterTurns": 18,
+      "uses": [
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "first": {
+        "day": 33,
+        "turn": 65,
+        "pairs": 32,
+        "wake": 120,
+        "training": [
+          2,
+          117
+        ],
+        "tested": 12,
+        "dates": 12,
+        "mse": [
+          0.0005887971200284474,
+          0.000017726598235041616,
+          0.000010493185411509453
+        ],
+        "change": 0.0014392406312119313
+      },
+      "checks": {
+        "cancel": true,
+        "restart": true,
+        "pause": true,
+        "resume": true,
+        "excludedReceipt": 189,
+        "pairsAfterExclude": 31,
+        "activeAfterExclude": false,
+        "replayEqual": true,
+        "singleSettlement": true,
+        "restartAfterUse": true
+      },
+      "allPairs": {
+        "n": 60,
+        "mse": [
+          0.003553384624,
+          0.001053700859,
+          0.001056575367
+        ],
+        "improved": 8,
+        "worse": 1
+      },
+      "correctedPairs": {
+        "n": 9,
+        "mse": [
+          0.001639555714,
+          0.001524769595,
+          0.001543932978
+        ],
+        "improved": 8,
+        "worse": 1
+      },
+      "correctedFromDay41": {
+        "n": 1,
+        "mse": [
+          0.0087178543,
+          0.013619881795,
+          0.013841052447
+        ],
+        "improved": 0,
+        "worse": 1
+      },
+      "maxDelta": 0.0014392433,
+      "restartEqual": true,
+      "sharedModelUnchanged": true
+    },
+    {
+      "name": "long_short",
+      "seed": 240501,
+      "active": true,
+      "days": 60,
+      "turns": 120,
+      "arms": [
+        67,
+        53
+      ],
+      "wakes": 59,
+      "cycles": 59,
+      "candidates": 9,
+      "maxEffective": 12,
+      "vetoes": 8,
+      "activeAfterTurns": 0,
+      "uses": [],
+      "first": null,
+      "checks": null,
+      "allPairs": {
+        "n": 60,
+        "mse": [
+          0.009726869167,
+          0.003955209284,
+          0.003955209284
+        ],
+        "improved": 0,
+        "worse": 0
+      },
+      "correctedPairs": {
+        "n": 0,
+        "mse": [],
+        "improved": 0,
+        "worse": 0
+      },
+      "correctedFromDay41": {
+        "n": 0,
+        "mse": [],
+        "improved": 0,
+        "worse": 0
+      },
+      "maxDelta": 0,
+      "restartEqual": true,
+      "sharedModelUnchanged": true
+    },
+    {
+      "name": "hour",
+      "seed": 240501,
+      "active": true,
+      "days": 60,
+      "turns": 120,
+      "arms": [
+        67,
+        53
+      ],
+      "wakes": 59,
+      "cycles": 59,
+      "candidates": 4,
+      "maxEffective": 24,
+      "vetoes": 4,
+      "activeAfterTurns": 46,
+      "uses": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96
+      ],
+      "first": {
+        "day": 26,
+        "turn": 51,
+        "pairs": 25,
+        "wake": 78,
+        "training": [
+          2,
+          75
+        ],
+        "tested": 12,
+        "dates": 12,
+        "mse": [
+          0.00017606640345104338,
+          0.000020870250781878884,
+          0.000015938073583775797
+        ],
+        "change": 0.0019458169514612062
+      },
+      "checks": {
+        "cancel": true,
+        "restart": true,
+        "pause": true,
+        "resume": true,
+        "excludedReceipt": 147,
+        "pairsAfterExclude": 24,
+        "activeAfterExclude": false,
+        "replayEqual": true,
+        "singleSettlement": true,
+        "restartAfterUse": true
+      },
+      "allPairs": {
+        "n": 60,
+        "mse": [
+          0.000309284601,
+          0.000041977324,
+          0.000040346081
+        ],
+        "improved": 21,
+        "worse": 2
+      },
+      "correctedPairs": {
+        "n": 23,
+        "mse": [
+          0.000386567122,
+          0.000016351592,
+          0.000012096177
+        ],
+        "improved": 21,
+        "worse": 2
+      },
+      "correctedFromDay41": {
+        "n": 8,
+        "mse": [
+          0.000431163528,
+          0.00000894603,
+          0.000006297855
+        ],
+        "improved": 6,
+        "worse": 2
+      },
+      "maxDelta": 0.0019458174,
+      "restartEqual": true,
+      "sharedModelUnchanged": true
+    },
+    {
+      "name": "regular",
+      "seed": 240501,
+      "active": true,
+      "days": 60,
+      "turns": 120,
+      "arms": [
+        65,
+        55
+      ],
+      "wakes": 59,
+      "cycles": 59,
+      "candidates": 6,
+      "maxEffective": 16,
+      "vetoes": 6,
+      "activeAfterTurns": 10,
+      "uses": [
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        119,
+        120
+      ],
+      "first": {
+        "day": 44,
+        "turn": 87,
+        "pairs": 43,
+        "wake": 186,
+        "training": [
+          2,
+          183
+        ],
+        "tested": 12,
+        "dates": 12,
+        "mse": [
+          0.0011664137902110696,
+          0.000011204206547388625,
+          0.000008691088431294504
+        ],
+        "change": 0.0006616599408813817
+      },
+      "checks": {
+        "cancel": true,
+        "restart": true,
+        "pause": true,
+        "resume": true,
+        "excludedReceipt": 255,
+        "pairsAfterExclude": 42,
+        "activeAfterExclude": false,
+        "replayEqual": true,
+        "singleSettlement": true,
+        "restartAfterUse": true
+      },
+      "allPairs": {
+        "n": 60,
+        "mse": [
+          0.001398635698,
+          0.000400594596,
+          0.000400501075
+        ],
+        "improved": 3,
+        "worse": 2
+      },
+      "correctedPairs": {
+        "n": 5,
+        "mse": [
+          0.001154361182,
+          0.000008491246,
+          0.000007368995
+        ],
+        "improved": 3,
+        "worse": 2
+      },
+      "correctedFromDay41": {
+        "n": 5,
+        "mse": [
+          0.001154361182,
+          0.000008491246,
+          0.000007368995
+        ],
+        "improved": 3,
+        "worse": 2
+      },
+      "maxDelta": 0.0006616649,
+      "restartEqual": true,
+      "sharedModelUnchanged": true
+    },
+    {
+      "name": "cluster",
+      "seed": 240501,
+      "active": true,
+      "days": 60,
+      "turns": 240,
+      "arms": [
+        138,
+        102
+      ],
+      "wakes": 59,
+      "cycles": 59,
+      "candidates": 20,
+      "maxEffective": 12,
+      "vetoes": 20,
+      "activeAfterTurns": 0,
+      "uses": [],
+      "first": null,
+      "checks": null,
+      "allPairs": {
+        "n": 180,
+        "mse": [
+          0.000330681333,
+          0.000020528336,
+          0.000020528336
+        ],
+        "improved": 0,
+        "worse": 0
+      },
+      "correctedPairs": {
+        "n": 0,
+        "mse": [],
+        "improved": 0,
+        "worse": 0
+      },
+      "correctedFromDay41": {
+        "n": 0,
+        "mse": [],
+        "improved": 0,
+        "worse": 0
+      },
+      "maxDelta": 0,
+      "restartEqual": true,
+      "sharedModelUnchanged": true
+    },
+    {
+      "name": "spaced",
+      "seed": 240501,
+      "active": true,
+      "days": 60,
+      "turns": 240,
+      "arms": [
+        126,
+        114
+      ],
+      "wakes": 59,
+      "cycles": 59,
+      "candidates": 31,
+      "maxEffective": 11,
+      "vetoes": 31,
+      "activeAfterTurns": 0,
+      "uses": [],
+      "first": null,
+      "checks": null,
+      "allPairs": {
+        "n": 180,
+        "mse": [
+          0.000442392559,
+          0.000227188877,
+          0.000227188877
+        ],
+        "improved": 0,
+        "worse": 0
+      },
+      "correctedPairs": {
+        "n": 0,
+        "mse": [],
+        "improved": 0,
+        "worse": 0
+      },
+      "correctedFromDay41": {
+        "n": 0,
+        "mse": [],
+        "improved": 0,
+        "worse": 0
+      },
+      "maxDelta": 0,
+      "restartEqual": true,
+      "sharedModelUnchanged": true
+    },
+    {
+      "name": "irregular",
+      "seed": 240501,
+      "active": true,
+      "days": 60,
+      "turns": 120,
+      "arms": [
+        65,
+        55
+      ],
+      "wakes": 59,
+      "cycles": 59,
+      "candidates": 5,
+      "maxEffective": 5,
+      "vetoes": 4,
+      "activeAfterTurns": 0,
+      "uses": [],
+      "first": null,
+      "checks": null,
+      "allPairs": {
+        "n": 60,
+        "mse": [
+          0.002583573961,
+          0.002457032471,
+          0.002457032471
+        ],
+        "improved": 0,
+        "worse": 0
+      },
+      "correctedPairs": {
+        "n": 0,
+        "mse": [],
+        "improved": 0,
+        "worse": 0
+      },
+      "correctedFromDay41": {
+        "n": 0,
+        "mse": [],
+        "improved": 0,
+        "worse": 0
+      },
+      "maxDelta": 0,
+      "restartEqual": true,
+      "sharedModelUnchanged": true
+    },
+    {
+      "name": "tail_draw",
+      "seed": 240501,
+      "active": true,
+      "days": 60,
+      "turns": 120,
+      "arms": [
+        40,
+        80
+      ],
+      "wakes": 59,
+      "cycles": 59,
+      "candidates": 6,
+      "maxEffective": 24,
+      "vetoes": 6,
+      "activeAfterTurns": 50,
+      "uses": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90
+      ],
+      "first": {
+        "day": 21,
+        "turn": 41,
+        "pairs": 20,
+        "wake": 48,
+        "training": [
+          2,
+          45
+        ],
+        "tested": 12,
+        "dates": 12,
+        "mse": [
+          0.0017649716866504211,
+          0.0017649716866504211,
+          0.0011521300455456928
+        ],
+        "change": 0.008951939642429352
+      },
+      "checks": {
+        "cancel": true,
+        "restart": true,
+        "pause": true,
+        "resume": true,
+        "excludedReceipt": 117,
+        "pairsAfterExclude": 19,
+        "activeAfterExclude": false,
+        "replayEqual": true,
+        "singleSettlement": true,
+        "restartAfterUse": true
+      },
+      "allPairs": {
+        "n": 60,
+        "mse": [
+          0.001509373087,
+          0.001205457991,
+          0.00099359347
+        ],
+        "improved": 24,
+        "worse": 1
+      },
+      "correctedPairs": {
+        "n": 25,
+        "mse": [
+          0.001438025479,
+          0.001393141119,
+          0.000884666268
+        ],
+        "improved": 24,
+        "worse": 1
+      },
+      "correctedFromDay41": {
+        "n": 5,
+        "mse": [
+          0.001264510594,
+          0.001040088795,
+          0.00066747003
+        ],
+        "improved": 4,
+        "worse": 1
+      },
+      "maxDelta": 0.0089519434,
+      "restartEqual": true,
+      "sharedModelUnchanged": true
+    },
+    {
+      "name": "disabled",
+      "seed": 240501,
+      "active": false,
+      "days": 60,
+      "turns": 120,
+      "arms": [
+        65,
+        55
+      ],
+      "wakes": 59,
+      "cycles": 0,
+      "candidates": 0,
+      "maxEffective": 0,
+      "vetoes": 0,
+      "activeAfterTurns": 0,
+      "uses": [],
+      "first": null,
+      "checks": null,
+      "allPairs": {
+        "n": 0,
+        "mse": [],
+        "improved": 0,
+        "worse": 0
+      },
+      "correctedPairs": {
+        "n": 0,
+        "mse": [],
+        "improved": 0,
+        "worse": 0
+      },
+      "correctedFromDay41": {
+        "n": 0,
+        "mse": [],
+        "improved": 0,
+        "worse": 0
+      },
+      "maxDelta": 0,
+      "restartEqual": true,
+      "sharedModelUnchanged": true
+    },
+    {
+      "name": "rise",
+      "seed": 240502,
+      "active": true,
+      "days": 60,
+      "turns": 120,
+      "arms": [
+        63,
+        57
+      ],
+      "wakes": 59,
+      "cycles": 59,
+      "candidates": 6,
+      "maxEffective": 14,
+      "vetoes": 5,
+      "activeAfterTurns": 5,
+      "uses": [
+        117,
+        118,
+        119,
+        120
+      ],
+      "first": {
+        "day": 59,
+        "turn": 117,
+        "pairs": 58,
+        "wake": 276,
+        "training": [
+          2,
+          273
+        ],
+        "tested": 12,
+        "dates": 12,
+        "mse": [
+          0.0022054760484996132,
+          0.0003379798222533633,
+          0.00021560223915749664
+        ],
+        "change": 0.00864937694843685
+      },
+      "checks": {
+        "cancel": true,
+        "restart": true,
+        "pause": true,
+        "resume": true,
+        "excludedReceipt": 345,
+        "pairsAfterExclude": 57,
+        "activeAfterExclude": false,
+        "replayEqual": true,
+        "singleSettlement": true,
+        "restartAfterUse": true
+      },
+      "allPairs": {
+        "n": 60,
+        "mse": [
+          0.002086048935,
+          0.00083463953,
+          0.00083362943
+        ],
+        "improved": 2,
+        "worse": 0
+      },
+      "correctedPairs": {
+        "n": 2,
+        "mse": [
+          0.002432947647,
+          0.000031434012,
+          0.000001131013
+        ],
+        "improved": 2,
+        "worse": 0
+      },
+      "correctedFromDay41": {
+        "n": 2,
+        "mse": [
+          0.002432947647,
+          0.000031434012,
+          0.000001131013
+        ],
+        "improved": 2,
+        "worse": 0
+      },
+      "maxDelta": 0.0086493838,
+      "restartEqual": true,
+      "sharedModelUnchanged": true
+    },
+    {
+      "name": "fall",
+      "seed": 240502,
+      "active": true,
+      "days": 60,
+      "turns": 120,
+      "arms": [
+        57,
+        63
+      ],
+      "wakes": 59,
+      "cycles": 59,
+      "candidates": 7,
+      "maxEffective": 14,
+      "vetoes": 6,
+      "activeAfterTurns": 5,
+      "uses": [
+        117,
+        118,
+        119,
+        120
+      ],
+      "first": {
+        "day": 59,
+        "turn": 117,
+        "pairs": 58,
+        "wake": 276,
+        "training": [
+          2,
+          273
+        ],
+        "tested": 12,
+        "dates": 12,
+        "mse": [
+          0.010083379062964784,
+          0.0013145262407694167,
+          0.0008993944315714119
+        ],
+        "change": 0.008743360078817153
+      },
+      "checks": {
+        "cancel": true,
+        "restart": true,
+        "pause": true,
+        "resume": true,
+        "excludedReceipt": 345,
+        "pairsAfterExclude": 57,
+        "activeAfterExclude": false,
+        "replayEqual": true,
+        "singleSettlement": true,
+        "restartAfterUse": true
+      },
+      "allPairs": {
+        "n": 60,
+        "mse": [
+          0.0059987915,
+          0.003095210126,
+          0.003088210843
+        ],
+        "improved": 2,
+        "worse": 0
+      },
+      "correctedPairs": {
+        "n": 2,
+        "mse": [
+          0.009952707353,
+          0.000402125013,
+          0.000192146531
+        ],
+        "improved": 2,
+        "worse": 0
+      },
+      "correctedFromDay41": {
+        "n": 2,
+        "mse": [
+          0.009952707353,
+          0.000402125013,
+          0.000192146531
+        ],
+        "improved": 2,
+        "worse": 0
+      },
+      "maxDelta": 0.0087433605,
+      "restartEqual": true,
+      "sharedModelUnchanged": true
+    },
+    {
+      "name": "short_long",
+      "seed": 240502,
+      "active": true,
+      "days": 60,
+      "turns": 120,
+      "arms": [
+        71,
+        49
+      ],
+      "wakes": 59,
+      "cycles": 59,
+      "candidates": 4,
+      "maxEffective": 21,
+      "vetoes": 3,
+      "activeAfterTurns": 18,
+      "uses": [
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "first": {
+        "day": 33,
+        "turn": 65,
+        "pairs": 32,
+        "wake": 120,
+        "training": [
+          2,
+          117
+        ],
+        "tested": 12,
+        "dates": 12,
+        "mse": [
+          0.0005950100548887412,
+          0.00001406307805476029,
+          0.0000072589130430058675
+        ],
+        "change": 0.0017345025345679825
+      },
+      "checks": {
+        "cancel": true,
+        "restart": true,
+        "pause": true,
+        "resume": true,
+        "excludedReceipt": 189,
+        "pairsAfterExclude": 31,
+        "activeAfterExclude": false,
+        "replayEqual": true,
+        "singleSettlement": true,
+        "restartAfterUse": true
+      },
+      "allPairs": {
+        "n": 60,
+        "mse": [
+          0.003544797879,
+          0.001066019569,
+          0.0010699897
+        ],
+        "improved": 8,
+        "worse": 1
+      },
+      "correctedPairs": {
+        "n": 9,
+        "mse": [
+          0.001508152072,
+          0.001448898114,
+          0.001475365655
+        ],
+        "improved": 8,
+        "worse": 1
+      },
+      "correctedFromDay41": {
+        "n": 1,
+        "mse": [
+          0.008268290595,
+          0.013004237569,
+          0.013265125747
+        ],
+        "improved": 0,
+        "worse": 1
+      },
+      "maxDelta": 0.0017345054,
+      "restartEqual": true,
+      "sharedModelUnchanged": true
+    },
+    {
+      "name": "long_short",
+      "seed": 240502,
+      "active": true,
+      "days": 60,
+      "turns": 120,
+      "arms": [
+        59,
+        61
+      ],
+      "wakes": 59,
+      "cycles": 59,
+      "candidates": 9,
+      "maxEffective": 12,
+      "vetoes": 8,
+      "activeAfterTurns": 0,
+      "uses": [],
+      "first": null,
+      "checks": null,
+      "allPairs": {
+        "n": 60,
+        "mse": [
+          0.009550767745,
+          0.003845738787,
+          0.003845738787
+        ],
+        "improved": 0,
+        "worse": 0
+      },
+      "correctedPairs": {
+        "n": 0,
+        "mse": [],
+        "improved": 0,
+        "worse": 0
+      },
+      "correctedFromDay41": {
+        "n": 0,
+        "mse": [],
+        "improved": 0,
+        "worse": 0
+      },
+      "maxDelta": 0,
+      "restartEqual": true,
+      "sharedModelUnchanged": true
+    },
+    {
+      "name": "hour",
+      "seed": 240502,
+      "active": true,
+      "days": 60,
+      "turns": 120,
+      "arms": [
+        73,
+        47
+      ],
+      "wakes": 59,
+      "cycles": 59,
+      "candidates": 3,
+      "maxEffective": 24,
+      "vetoes": 2,
+      "activeAfterTurns": 56,
+      "uses": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106
+      ],
+      "first": {
+        "day": 26,
+        "turn": 51,
+        "pairs": 25,
+        "wake": 78,
+        "training": [
+          2,
+          75
+        ],
+        "tested": 12,
+        "dates": 12,
+        "mse": [
+          0.00019637700971568742,
+          0.000025475304620422568,
+          0.000019937712890016837
+        ],
+        "change": 0.0019508427643205699
+      },
+      "checks": {
+        "cancel": true,
+        "restart": true,
+        "pause": true,
+        "resume": true,
+        "excludedReceipt": 147,
+        "pairsAfterExclude": 24,
+        "activeAfterExclude": false,
+        "replayEqual": true,
+        "singleSettlement": true,
+        "restartAfterUse": true
+      },
+      "allPairs": {
+        "n": 60,
+        "mse": [
+          0.000295504832,
+          0.000040623055,
+          0.00003923643
+        ],
+        "improved": 28,
+        "worse": 0
+      },
+      "correctedPairs": {
+        "n": 28,
+        "mse": [
+          0.000362433846,
+          0.000009709427,
+          0.000006738088
+        ],
+        "improved": 28,
+        "worse": 0
+      },
+      "correctedFromDay41": {
+        "n": 13,
+        "mse": [
+          0.000412139304,
+          0.00000824421,
+          0.000005340592
+        ],
+        "improved": 13,
+        "worse": 0
+      },
+      "maxDelta": 0.0019508442,
+      "restartEqual": true,
+      "sharedModelUnchanged": true
+    },
+    {
+      "name": "regular",
+      "seed": 240502,
+      "active": true,
+      "days": 60,
+      "turns": 120,
+      "arms": [
+        56,
+        64
+      ],
+      "wakes": 59,
+      "cycles": 59,
+      "candidates": 7,
+      "maxEffective": 13,
+      "vetoes": 6,
+      "activeAfterTurns": 2,
+      "uses": [
+        79,
+        80
+      ],
+      "first": {
+        "day": 40,
+        "turn": 79,
+        "pairs": 39,
+        "wake": 162,
+        "training": [
+          2,
+          159
+        ],
+        "tested": 12,
+        "dates": 12,
+        "mse": [
+          0.001235410059001738,
+          0.00000541721550580946,
+          0.000003844066430583367
+        ],
+        "change": 0.0006191831390462976
+      },
+      "checks": {
+        "cancel": true,
+        "restart": true,
+        "pause": true,
+        "resume": true,
+        "excludedReceipt": 231,
+        "pairsAfterExclude": 38,
+        "activeAfterExclude": false,
+        "replayEqual": true,
+        "singleSettlement": true,
+        "restartAfterUse": true
+      },
+      "allPairs": {
+        "n": 60,
+        "mse": [
+          0.001394439336,
+          0.000398035033,
+          0.000398050232
+        ],
+        "improved": 0,
+        "worse": 1
+      },
+      "correctedPairs": {
+        "n": 1,
+        "mse": [
+          0.001366134811,
+          0.000006868525,
+          0.000007780456
+        ],
+        "improved": 0,
+        "worse": 1
+      },
+      "correctedFromDay41": {
+        "n": 0,
+        "mse": [],
+        "improved": 0,
+        "worse": 0
+      },
+      "maxDelta": 0.0006191873,
+      "restartEqual": true,
+      "sharedModelUnchanged": true
+    },
+    {
+      "name": "cluster",
+      "seed": 240502,
+      "active": true,
+      "days": 60,
+      "turns": 240,
+      "arms": [
+        143,
+        97
+      ],
+      "wakes": 59,
+      "cycles": 59,
+      "candidates": 10,
+      "maxEffective": 12,
+      "vetoes": 10,
+      "activeAfterTurns": 0,
+      "uses": [],
+      "first": null,
+      "checks": null,
+      "allPairs": {
+        "n": 180,
+        "mse": [
+          0.000320145626,
+          0.00002178534,
+          0.00002178534
+        ],
+        "improved": 0,
+        "worse": 0
+      },
+      "correctedPairs": {
+        "n": 0,
+        "mse": [],
+        "improved": 0,
+        "worse": 0
+      },
+      "correctedFromDay41": {
+        "n": 0,
+        "mse": [],
+        "improved": 0,
+        "worse": 0
+      },
+      "maxDelta": 0,
+      "restartEqual": true,
+      "sharedModelUnchanged": true
+    },
+    {
+      "name": "spaced",
+      "seed": 240502,
+      "active": true,
+      "days": 60,
+      "turns": 240,
+      "arms": [
+        116,
+        124
+      ],
+      "wakes": 59,
+      "cycles": 59,
+      "candidates": 26,
+      "maxEffective": 18,
+      "vetoes": 26,
+      "activeAfterTurns": 8,
+      "uses": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "first": {
+        "day": 9,
+        "turn": 33,
+        "pairs": 24,
+        "wake": 32,
+        "training": [
+          2,
+          29
+        ],
+        "tested": 12,
+        "dates": 4,
+        "mse": [
+          0.00048162218593376395,
+          0.0004012351399359769,
+          0.00030952349954343946
+        ],
+        "change": 0.004220950441072041
+      },
+      "checks": {
+        "cancel": true,
+        "restart": true,
+        "pause": true,
+        "resume": true,
+        "excludedReceipt": 61,
+        "pairsAfterExclude": 23,
+        "activeAfterExclude": false,
+        "replayEqual": true,
+        "singleSettlement": true,
+        "restartAfterUse": true
+      },
+      "allPairs": {
+        "n": 180,
+        "mse": [
+          0.000433900507,
+          0.000225397063,
+          0.000224432153
+        ],
+        "improved": 5,
+        "worse": 1
+      },
+      "correctedPairs": {
+        "n": 6,
+        "mse": [
+          0.000311475589,
+          0.000116980066,
+          0.000088032761
+        ],
+        "improved": 5,
+        "worse": 1
+      },
+      "correctedFromDay41": {
+        "n": 0,
+        "mse": [],
+        "improved": 0,
+        "worse": 0
+      },
+      "maxDelta": 0.0042209548,
+      "restartEqual": true,
+      "sharedModelUnchanged": true
+    },
+    {
+      "name": "irregular",
+      "seed": 240502,
+      "active": true,
+      "days": 60,
+      "turns": 120,
+      "arms": [
+        57,
+        63
+      ],
+      "wakes": 59,
+      "cycles": 59,
+      "candidates": 5,
+      "maxEffective": 5,
+      "vetoes": 5,
+      "activeAfterTurns": 0,
+      "uses": [],
+      "first": null,
+      "checks": null,
+      "allPairs": {
+        "n": 60,
+        "mse": [
+          0.003853857542,
+          0.00325009162,
+          0.00325009162
+        ],
+        "improved": 0,
+        "worse": 0
+      },
+      "correctedPairs": {
+        "n": 0,
+        "mse": [],
+        "improved": 0,
+        "worse": 0
+      },
+      "correctedFromDay41": {
+        "n": 0,
+        "mse": [],
+        "improved": 0,
+        "worse": 0
+      },
+      "maxDelta": 0,
+      "restartEqual": true,
+      "sharedModelUnchanged": true
+    },
+    {
+      "name": "tail_draw",
+      "seed": 240502,
+      "active": true,
+      "days": 60,
+      "turns": 120,
+      "arms": [
+        40,
+        80
+      ],
+      "wakes": 59,
+      "cycles": 59,
+      "candidates": 6,
+      "maxEffective": 24,
+      "vetoes": 5,
+      "activeAfterTurns": 50,
+      "uses": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90
+      ],
+      "first": {
+        "day": 21,
+        "turn": 41,
+        "pairs": 20,
+        "wake": 48,
+        "training": [
+          2,
+          45
+        ],
+        "tested": 12,
+        "dates": 12,
+        "mse": [
+          0.0017567493186729797,
+          0.0017567493186729797,
+          0.0011462102190135787
+        ],
+        "change": 0.008894558995962143
+      },
+      "checks": {
+        "cancel": true,
+        "restart": true,
+        "pause": true,
+        "resume": true,
+        "excludedReceipt": 117,
+        "pairsAfterExclude": 19,
+        "activeAfterExclude": false,
+        "replayEqual": true,
+        "singleSettlement": true,
+        "restartAfterUse": true
+      },
+      "allPairs": {
+        "n": 60,
+        "mse": [
+          0.001524238303,
+          0.001217737477,
+          0.001001099711
+        ],
+        "improved": 24,
+        "worse": 1
+      },
+      "correctedPairs": {
+        "n": 25,
+        "mse": [
+          0.001477221267,
+          0.001428073606,
+          0.000908142968
+        ],
+        "improved": 24,
+        "worse": 1
+      },
+      "correctedFromDay41": {
+        "n": 5,
+        "mse": [
+          0.00130041505,
+          0.001054676746,
+          0.000671132516
+        ],
+        "improved": 4,
+        "worse": 1
+      },
+      "maxDelta": 0.0088945636,
+      "restartEqual": true,
+      "sharedModelUnchanged": true
+    },
+    {
+      "name": "disabled",
+      "seed": 240502,
+      "active": false,
+      "days": 60,
+      "turns": 120,
+      "arms": [
+        54,
+        66
+      ],
+      "wakes": 59,
+      "cycles": 0,
+      "candidates": 0,
+      "maxEffective": 0,
+      "vetoes": 0,
+      "activeAfterTurns": 0,
+      "uses": [],
+      "first": null,
+      "checks": null,
+      "allPairs": {
+        "n": 0,
+        "mse": [],
+        "improved": 0,
+        "worse": 0
+      },
+      "correctedPairs": {
+        "n": 0,
+        "mse": [],
+        "improved": 0,
+        "worse": 0
+      },
+      "correctedFromDay41": {
+        "n": 0,
+        "mse": [],
+        "improved": 0,
+        "worse": 0
+      },
+      "maxDelta": 0,
+      "restartEqual": true,
+      "sharedModelUnchanged": true
+    }
+  ],
+  "mseOrder": [
+    "shared",
+    "logged awake",
+    "actual"
+  ],
+  "units": "turns are confirmed replies; only observed adjacent pairs score a correction",
+  "ordinary": {
+    "branches": 18,
+    "correctedBranches": 11,
+    "turns": 2640,
+    "uses": 174,
+    "scored": 89
+  }
+}

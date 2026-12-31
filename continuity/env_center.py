@@ -23,8 +23,9 @@ import render_policy
 from maintenance_view import Maintenance,scroll_page
 
 G=tools.GIB
-TITLE="Dorothy  /  环境管理中心"
-HELP="https://github.com/oppenheimerscott22-cyber/Dorothy/blob/v2.2.0/continuity/README.md"
+TITLE="Dorothy  /  环境管理中心"+(" · 独立验收" if hub.preview() else "")
+HELP=(str(HERE.parent/"使用说明.txt") if hub.preview() else
+      "https://github.com/oppenheimerscott22-cyber/Dorothy/blob/main/continuity/README.md")
 
 
 def processor():
@@ -377,6 +378,7 @@ def main():
             center.close()
         print("Environment panel: worker, version check, upgrade/repair cancel OK")
         return
+    home=hub.panel_home(args.home)
     lockdir=Path(os.environ["LOCALAPPDATA"])/"DorothyChannelsPilot"
     lockdir.mkdir(exist_ok=True)
     with (lockdir/"setup.lock").open("a+b") as f:
@@ -386,7 +388,7 @@ def main():
         except OSError:
             root.destroy()
             return
-        center=Center(root,args.home.resolve(),lockdir/"video-models.txt")
+        center=Center(root,home,lockdir/"video-models.txt")
         center.scan()
         root.mainloop()
 

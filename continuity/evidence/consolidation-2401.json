@@ -1,0 +1,220 @@
+{
+  "split": "holdout",
+  "seeds": [
+    240201,
+    240202,
+    240203,
+    240204,
+    240205,
+    240206,
+    240207,
+    240208,
+    240209,
+    240210,
+    240211,
+    240212,
+    240213,
+    240214,
+    240215,
+    240216,
+    240217,
+    240218,
+    240219,
+    240220,
+    240221,
+    240222,
+    240223,
+    240224
+  ],
+  "synthetic": true,
+  "mix": 0.18,
+  "windows": {
+    "single.all": {
+      "points": 5760,
+      "used": 5184,
+      "wins": 24,
+      "losses": 0,
+      "base": 0.0019581782,
+      "recent24": 0.0000453925,
+      "reference": 0.0019581782,
+      "candidate": 0.0013927989,
+      "pairedSeedCI95Pct": [
+        28.6494,
+        29.1054
+      ],
+      "improvementPct": 28.8727
+    },
+    "balanced.all": {
+      "points": 5760,
+      "used": 5,
+      "wins": 0,
+      "losses": 2,
+      "base": 0.0019581782,
+      "recent24": 0.0000453925,
+      "reference": 0.0001348774,
+      "candidate": 0.0001349175,
+      "pairedSeedCI95Pct": [
+        -0.0795,
+        0
+      ],
+      "improvementPct": -0.0297
+    },
+    "balanced-drift.all": {
+      "points": 5760,
+      "used": 3328,
+      "wins": 24,
+      "losses": 0,
+      "base": 0.0023819713,
+      "recent24": 0.000050562,
+      "reference": 0.0001750202,
+      "candidate": 0.0001473877,
+      "pairedSeedCI95Pct": [
+        14.3568,
+        17.005
+      ],
+      "improvementPct": 15.7882
+    },
+    "single-reverse.all": {
+      "points": 5760,
+      "used": 4488,
+      "wins": 24,
+      "losses": 0,
+      "base": 0.0019651998,
+      "recent24": 0.0003190225,
+      "reference": 0.0019651998,
+      "candidate": 0.0015442474,
+      "pairedSeedCI95Pct": [
+        21.2983,
+        21.5335
+      ],
+      "improvementPct": 21.4203
+    },
+    "single-reverse.first": {
+      "points": 24,
+      "used": 24,
+      "wins": 0,
+      "losses": 24,
+      "base": 0.0018733417,
+      "recent24": 0.0075832954,
+      "reference": 0.0018733417,
+      "candidate": 0.0026113384,
+      "pairedSeedCI95Pct": [
+        -41.2626,
+        -38.0185
+      ],
+      "improvementPct": -39.3947
+    },
+    "single-reverse.first24": {
+      "points": 576,
+      "used": 24,
+      "wins": 0,
+      "losses": 24,
+      "base": 0.0019564793,
+      "recent24": 0.0027730454,
+      "reference": 0.0019564793,
+      "candidate": 0.0019872292,
+      "pairedSeedCI95Pct": [
+        -1.6284,
+        -1.5098
+      ],
+      "improvementPct": -1.5717
+    },
+    "single-reverse.last60": {
+      "points": 1440,
+      "used": 1440,
+      "wins": 24,
+      "losses": 0,
+      "base": 0.0019629697,
+      "recent24": 0.0000364719,
+      "reference": 0.0019629697,
+      "candidate": 0.0015031889,
+      "pairedSeedCI95Pct": [
+        23.1487,
+        23.673
+      ],
+      "improvementPct": 23.4227
+    },
+    "balanced-reverse.all": {
+      "points": 5760,
+      "used": 5,
+      "wins": 0,
+      "losses": 2,
+      "base": 0.0019651998,
+      "recent24": 0.0003190225,
+      "reference": 0.0002106341,
+      "candidate": 0.0002106742,
+      "pairedSeedCI95Pct": [
+        -0.0511,
+        0
+      ],
+      "improvementPct": -0.019
+    },
+    "balanced-reverse.first": {
+      "points": 24,
+      "used": 0,
+      "wins": 0,
+      "losses": 0,
+      "base": 0.0018733417,
+      "recent24": 0.0075832954,
+      "reference": 0.007430957,
+      "candidate": 0.007430957,
+      "pairedSeedCI95Pct": [
+        0,
+        0
+      ],
+      "improvementPct": 0
+    },
+    "balanced-reverse.first24": {
+      "points": 576,
+      "used": 0,
+      "wins": 0,
+      "losses": 0,
+      "base": 0.0019564793,
+      "recent24": 0.0027730454,
+      "reference": 0.0007897528,
+      "candidate": 0.0007897528,
+      "pairedSeedCI95Pct": [
+        0,
+        0
+      ],
+      "improvementPct": 0
+    },
+    "balanced-reverse.last60": {
+      "points": 1440,
+      "used": 0,
+      "wins": 0,
+      "losses": 0,
+      "base": 0.0019629697,
+      "recent24": 0.0000364719,
+      "reference": 0.000037322,
+      "candidate": 0.000037322,
+      "pairedSeedCI95Pct": [
+        0,
+        0
+      ],
+      "improvementPct": 0
+    },
+    "noise.all": {
+      "points": 5760,
+      "used": 0,
+      "wins": 0,
+      "losses": 0,
+      "base": 0.0019823406,
+      "recent24": 0.0020884213,
+      "reference": 0.0019823539,
+      "candidate": 0.0019823539,
+      "pairedSeedCI95Pct": [
+        0,
+        0
+      ],
+      "improvementPct": 0
+    }
+  },
+  "checks": {
+    "stationary": true,
+    "drift": true,
+    "noMajorRegression": true,
+    "recovered": true,
+    "noise": true
+  }
+}

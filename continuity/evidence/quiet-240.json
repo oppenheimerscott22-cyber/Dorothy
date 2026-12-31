@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "messages": 13,
+  "turns": 5,
+  "qqMock": 2,
+  "dyMock": 3,
+  "private": 2,
+  "queuedBlocked": true,
+  "draftCancelled": true,
+  "persistedRoutes": 2,
+  "externalCalls": 0
+}

@@ -15,7 +15,7 @@ public partial class MainWindow
         string profile=current;
         bool confirmed=action=="restart";
         if(confirmed && verify==null &&
-           MessageBox.Show(this,"从下一条新经历重新积累当前对象的个人适配？\n\n个人网络、反馈判断和当前目标将重新开始。旧对话、记忆星图、原有七层状态和其他对象都保留。此操作不能直接撤销，可先到「档案」备份。","重新积累 · "+ContactLabel.Text,
+           MessageBox.Show(this,"从下一条新经历重新积累当前对象的个人适配？\n\n个人网络、情境反馈、睡醒巩固和当前目标将重新开始。旧对话、记忆星图、原有七层状态和其他对象都保留。此操作不能直接撤销，可先到「档案」备份。","重新积累 · "+ContactLabel.Text,
                MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)!=MessageBoxResult.Yes)return;
         var offset=Growth.VerticalOffset;
         Render(await engine.Ask(new{op="growth",action,uid=profile,peer=owner,version,confirmed}));
@@ -35,7 +35,8 @@ public partial class MainWindow
         int pairs=data.I("pairs"),days=data.I("days"),used=data.I("applied");
         int[] samples=data.A("samples").Select(n=>n!.GetValue<int>()).ToArray();
         var net=data.O("network");
-        var active=data.N("strength")>0||net.B("active");
+        var rest=data.O("consolidation");
+        var active=data.N("strength")>0||net.B("active")||rest.B("active");
         bool ready=pairs>=data.I("minPairs")&&days>=data.I("minDays")&&samples.Min()>=data.I("minArm");
         string status=(!enabled?"仅共享基线":paused?"已暂停":asleep?"休眠中":active?"参与预测":ready?"保留原预测":"积累中");
         var header=Add(panel,new DockPanel{LastChildFill=true});
@@ -45,7 +46,7 @@ public partial class MainWindow
         DockPanel.SetDock(chip,Dock.Right);Add(header,chip);
         Add(header,Txt("个人适配   /   我和 "+ContactLabel.Text,18,"Ink",true)).VerticalAlignment=VerticalAlignment.Center;
         Paragraph(panel,!enabled?"这份档案没有启用个人预测校准。":paused?
-            "已暂停当前对象的个人网络、对话反馈和目标尝试。之前的权重保留，暂停期间的经历不会补学。":
+            "已暂停当前对象的个人预测、情境反馈、巩固应用和目标尝试。之前的权重保留，暂停期间的经历不会补学。":
             "只在真实回应得到确认、下次相遇也被记录后学习。先预测精力和负荷的变化，再用实测结果校正，不按聊天长短打分。",8,"Dim",13);
         var body=Add(panel,new UniformGrid{Columns=3,Margin=new Thickness(-4,14,-4,0)});
         void Metric(string label,string value,string detail){
@@ -60,14 +61,14 @@ public partial class MainWindow
         Metric("两种回应的样本",$"{samples[0]:N0}   /   {samples[1]:N0}","倾听   /   给出思路");
         Metric("同一次抽样的改选",$"{data.I("flips")}   /   {data.I("compared")}",$"近期 {used} 次用了适配");
         string note;
-        if(!ready){
+        if(!ready&&!active){
             var lacks=new List<string>();
             if(pairs<data.I("minPairs"))lacks.Add($"还差 {data.I("minPairs")-pairs} 对有效回访");
             if(days<data.I("minDays"))lacks.Add($"还差 {data.I("minDays")-days} 个记录日");
             if(samples.Min()<data.I("minArm"))lacks.Add($"两种回应各需至少 {data.I("minArm")} 对");
             note=string.Join("，",lacks)+"。达到样本门槛后，还要验证预测误差是否降低。";
         }else if(!active)note="近期的预测改善还不够稳定，这组个人权重暂不介入。";
-        else note=$"原个人层修正强度 {Pct(data.N("strength"))}，新网络融合比例 {Pct(net.N("strength"))}。它们是预测修正比例，不是感情分数。";
+        else note=$"原个人层修正强度 {Pct(data.N("strength"))}，个人网络融合比例 {Pct(net.N("strength"))}，睡醒巩固融合比例 {Pct(rest.N("strength"))}。这些比例不是感情分数。";
         if(enabled&&!paused)Paragraph(panel,note,12,"Accent",13);
         var latest=data.O("last");
         if(latest.Count!=0){

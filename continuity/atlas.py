@@ -126,6 +126,8 @@ class Node:
     day:int
     # At most eight independent neighbors, no stored transcript copy.
     links:dict=field(default_factory=dict)
+    # No cached text: only whether this source could anchor a topic split.
+    plain_topic:bool=False
 
 
 @dataclass(slots=True)
@@ -207,7 +209,8 @@ class Index:
             pattern=re.sub(r"\d+","#",content)
             n=Node(i,t,bool(pin),bool(wake),channel,terms,fingerprint(content),
                    fingerprint(pattern),skeleton(pattern),slot,bool(edit),
-                   datetime.fromtimestamp(t).date().toordinal())
+                   datetime.fromtimestamp(t).date().toordinal(),
+                   plain_topic=not slot and not edit and reflection.plain_topic(content))
             if n.form and n.signature not in self.first:
                 self.forms[n.form]+=1
                 if self.forms[n.form]==3:self.revision+=1

@@ -17,6 +17,11 @@ internal static class Updates
     internal static readonly DirectoryInfo Here=new(ProgramRoot);
     internal static readonly bool Nested=Here.Parent?.Name==".dorothy-updates";
     internal static readonly string Home=Nested ? Here.Parent!.Parent!.FullName : ProgramRoot;
+    // A locally built acceptance copy is deliberately not an update channel.
+    // Standard releases never carry this marker.
+    internal static readonly bool IsPreview=File.Exists(Path.Combine(ProgramRoot,"engine","isolated.preview"));
+    internal static readonly string PreviewData=Path.Combine(Home,".dorothy-preview");
+    internal static readonly string DataRoot=IsPreview?PreviewData:Home;
     internal static readonly string Cache=Path.Combine(Home,".dorothy-updates");
     internal static readonly string Disabled=Path.Combine(Cache,"disabled");
     internal static readonly string Pending=Path.Combine(Cache,"pending.json");
@@ -61,6 +66,20 @@ internal static class Updates
     }
 
     internal static async Task<string?> Prepare(){
+        if(IsPreview){
+            if(Nested||File.Exists(Path.Combine(Home,"local","index.db"))||File.Exists(Path.Combine(Cache,"active")))
+                throw new IOException("请把验收版解压到独立的新文件夹，不要覆盖原来的 Dorothy。");
+            Directory.CreateDirectory(PreviewData);
+            foreach(var part in new[]{"","local","DorothyChannelsPilot",Path.Combine("DorothyChannelsPilot","v1")}){
+                var folder=Path.Combine(PreviewData,part);
+                if(Directory.Exists(folder)&&(File.GetAttributes(folder)&FileAttributes.ReparsePoint)!=0)
+                    throw new IOException("验收数据应当位于当前文件夹内。");
+            }
+            // The Python subprocesses inherit this value. Never read, resume
+            // or change grants made in the user's ordinary installation.
+            Environment.SetEnvironmentVariable("LOCALAPPDATA",PreviewData);
+            return null;
+        }
         if(Nested){
             if(!string.Equals(Active(),ProgramRoot,StringComparison.OrdinalIgnoreCase)
                ||!File.Exists(Path.Combine(Home,"local","index.db")))
@@ -100,6 +119,12 @@ public partial class MainWindow
     private void StartUpdates(){
         if(verify!=null||updaterStarted)return;
         updaterStarted=true;
+        if(Updates.IsPreview){
+            Title="Dorothy · "+Updates.Tag+" 独立验收版";
+            UpdateButton.Content="独立验收  ·  "+Updates.Tag;
+            UpdateButton.ToolTip="验收版的档案、专号设置和正式版分开保存。自动更新关闭。";
+            return;
+        }
         UpdateLabel();
         Closed+=(_,_)=>{updatesTimer.Stop();updateRequest?.Cancel();};
         updatesTimer.Tick+=async(_,_)=>await CheckUpdate(true);
@@ -127,6 +152,10 @@ public partial class MainWindow
     }
     private void UpdateMenu(object sender,RoutedEventArgs e){
         if(verify!=null)return;
+        if(Updates.IsPreview){
+            Alert("独立验收版不接收正式更新。对话和专号配置分别保存在 .dorothy-preview 下的 local 和 DorothyChannelsPilot 文件夹。");
+            return;
+        }
         var menu=new ContextMenu{PlacementTarget=UpdateButton,Placement=PlacementMode.Top};
         menu.Items.Add(new MenuItem{Header="Dorothy "+Updates.Tag,IsEnabled=false});
         var check=new MenuItem{Header=Updates.Ready?"新版已就绪 · 下次启动生效":updateRequest!=null?"正在检查或下载…":"立即检查并下载",IsEnabled=!Updates.Ready&&updateRequest==null};
