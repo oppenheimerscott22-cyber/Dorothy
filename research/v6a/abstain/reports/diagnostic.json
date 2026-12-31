@@ -1,0 +1,78 @@
+{
+  "descriptiveOnly": true,
+  "split": "validation",
+  "validationRaw": "fd2fff7258de33f3cb47176a889d6bee679d323f981fb8bc12f455949f2105be",
+  "break": {
+    "before": {
+      "positions": 864,
+      "active": 305,
+      "harmful": 143,
+      "excess": -0.007899344705362256
+    },
+    "first": {
+      "positions": 72,
+      "active": 23,
+      "harmful": 15,
+      "excess": 0.04711650547093904
+    },
+    "nextFive": {
+      "positions": 360,
+      "active": 88,
+      "harmful": 33,
+      "excess": -0.020164491680766495
+    },
+    "next24": {
+      "positions": 1728,
+      "active": 619,
+      "harmful": 276,
+      "excess": -0.01710709549251893
+    },
+    "after30": {
+      "positions": 1044,
+      "active": 380,
+      "harmful": 177,
+      "excess": -0.01292744704500546
+    },
+    "sameDecisionAsSteady": 72,
+    "withdrawnImmediatelyAfterFirst": 8
+  },
+  "channel": {
+    "before": {
+      "positions": 864,
+      "active": 305,
+      "harmful": 142,
+      "excess": -0.0075884397818917135
+    },
+    "first": {
+      "positions": 72,
+      "active": 20,
+      "harmful": 15,
+      "excess": 0.039874165774852574
+    },
+    "nextFive": {
+      "positions": 360,
+      "active": 132,
+      "harmful": 61,
+      "excess": -0.00393598671505701
+    },
+    "next24": {
+      "positions": 1728,
+      "active": 450,
+      "harmful": 228,
+      "excess": 0.004517002844566625
+    },
+    "after30": {
+      "positions": 1044,
+      "active": 210,
+      "harmful": 97,
+      "excess": -0.00924639836224361
+    },
+    "sameDecisionAsSteady": 65,
+    "withdrawnImmediatelyAfterFirst": 9
+  },
+  "noise": {
+    "families": 24,
+    "touched": 14,
+    "worsened": 12
+  }
+}
