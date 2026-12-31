@@ -1,3 +1,8 @@
+.gitattributes text eol=lf
 Dorothy/** -text
 Dorothy_runs/** -text
 Dorothy/model/V4F/full.npz filter=lfs diff=lfs merge=lfs -text
+continuity/*.py text eol=lf
+research/v6a/**/*.py text eol=lf
+research/v6a/**/*.json text eol=lf
+research/v6a/**/*.md text eol=lf
