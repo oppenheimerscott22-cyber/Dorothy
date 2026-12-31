@@ -1,8 +1,28 @@
 # Windows 便携版构建与更新
 
-**2.2.0 主入口**：Windows x64 + CPython 3.14.7（含 Tk 9）+ .NET 10 SDK + Git LFS。在根目录运行 `py -3.14 -I -B -X utf8 continuity/build_v5f.py release`。脚本在干净副本上集成个人预测层、经历网络、自我核验与短期目标、星图、环境维护、面板、渠道、运行时与原引擎，校验 ZIP 解压、UI、IPC、隔离演练和模拟升级。参阅[专号使用说明](../continuity/README.md)与[发行工作流](../.github/workflows/portable.yml)。下面直接运行 portable.py 的说明仅用于重现 1.4.2 基线。
+**当前分支：2.4.0，尚未对外发布。** 在 Windows x64 上准备 CPython 3.14.7（含 Tk 9）、.NET 10 SDK、Visual Studio x64 CRT、Node 和 Git LFS。下列两种方式使用同一个[集成构建器](../continuity/build_v5f.py)，不会直接安装、标记版本、上传或改写旧基线。
 
-维护者执行仓库测试时，先在构建用 Python 中运行 `py -3.14 -I -B -m pip --isolated install --require-hashes --only-binary=:all: --no-deps -r packaging/test-numeric.txt`。发行包的运行环境独立携带 NumPy。详见[个人权重复验](../continuity/GROWTH.md#复验)。本版解压后实测包含至少 187 项界面检查、个人层与反馈闭环、权重恢复、五组兼容性检查与 2.0.1 升级演练。另见[联合版复验](../continuity/JOINT.md)和[非线性网络留出验证](../continuity/EXPERIENCE_NET.md)。
+### 独立验收，推荐先用这一项
+
+在仓库根目录运行。输出目录必须不存在，不得放在任何已安装的 Dorothy 内。
+
+~~~powershell
+git lfs pull
+py -3.14 -I -B -X utf8 continuity\build_v5f.py preview .\dist-preview
+py -3.14 -I -B -X utf8 continuity\verify_240.py .\dist-preview\Dorothy
+~~~
+
+通过所有检查后才生成 `Dorothy-2.4.0-preview-windows-x64.zip` 及同名 `.sha256`。新目录中还有可直接运行的 `Dorothy\Dorothy.exe`。验收版 EXE 和 Python 面板都固定使用独立路径；丢失标识文件也不会自动转为正式版。只有 `.dorothy-preview\local` 和 `.dorothy-preview\DorothyChannelsPilot` 存放本次的档案和专号设置。不要复制已安装版的档案或登录状态。不要上传运行过的文件夹。验收版关闭自动更新。
+
+[check_preview.py](check_preview.py) 只对自己构建的验收 ZIP 运行：用真实解压器在临时目录验证残缺子目录不可借用父级安装，正常首次启动零对话；删除临时副本的辅助标识后再启动，仍为同一独立个体、不继承专号。不会打开或关掉用户的正式程序。
+
+### 标准包（本地构建）
+
+在根目录运行 `py -3.14 -I -B -X utf8 continuity/build_v5f.py release`，产物为 `dist/Dorothy-2.4.0-windows-x64.zip` 和校验文件。此命令只构建和验证文件。标准包使用正常更新和数据路径，不能当作隔离验收包。参阅[专号使用说明](../continuity/README.md)、[版本说明](release-2.4.0.md)与[现有发行工作流](../.github/workflows/portable.yml)。
+
+维护者执行仓库测试时，先在构建用 Python 中运行 `py -3.14 -I -B -m pip --isolated install --require-hashes --only-binary=:all: --no-deps -r packaging/test-numeric.txt`。发行包独立携带 NumPy。2.4 的构建门槛包含重新解压、至少 200 项界面检查、各面板、个人适配、情境与反馈闭环、五组兼容检查、模拟 IPC 和同包模拟升级。[完整实验](../continuity/SITUATED.md)和[旧版兼容验收](../continuity/verify_upgrade.py)与日常构建分开。使用真实旧程序测试时传入旧版和新版的程序目录，档案由脚本在临时目录中从头创建。
+
+### 已发布标准版的更新（不适用于验收版）
 
 旧版首次升级：先备份并退出，将新版解压到全新目录。首次运行前，把旧版完整的 local 文件夹复制到新版 Dorothy.exe 旁边（不是 local/local），保留原目录。请使用同一 Windows 账户。以后始终启动最外层 Dorothy.exe。
 
@@ -12,7 +32,7 @@
 
 桌面用户应直接下载 [GitHub Releases](https://github.com/oppenheimerscott22-cyber/Dorothy/releases) 的 **windows-x64.zip**。以下只用于维护者复现构建。
 
-## 本地构建
+## 仅复现 1.4.2 基线的本地构建
 
 准备 Windows x64、Git LFS、CPython 3.14 x64 和 pip、.NET SDK 10.0.400，以及 Visual Studio 中有权随应用分发的 x64 VC++ CRT。在仓库根目录运行：
 
@@ -25,7 +45,7 @@ py -3.14 -I -B -X utf8 packaging/portable.py
 
 使用短路径和本地可写的临时目录。首次下载时请允许访问官方 Python、PyPI 和 NuGet。可执行文件的时间戳、编译器和 VC++ 运行库可能不同，不同机器生成的 ZIP 不要求逐字节相同。
 
-## 验收与发布
+## 基线验收与发布
 
 - 用受限 PATH 及无效的外部 Python 设置验证内置解释器。首次 IPC 回执应显示零对话、云协作关闭、40,202,627 个共享参数。
 - 重新解压到包含中文和空格的目录，复测离线引擎，启动随包 EXE 的隔离界面验收。至少通过 149 项，且没有在程序路径生成用户档案。只在全部通过后生成同名 .sha256 文件。

@@ -2,6 +2,14 @@
 
 **[Download Windows x64 portable ZIP · v2.2.0](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v2.2.0/Dorothy-2.2.0-windows-x64.zip)** · [Release notes and SHA-256](https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v2.2.0)
 
+## 2.4.0 preview · Context, reassessment and sleep
+
+The download above remains **2.2.0**. This branch combines 2.3 and 2.4. The independent preview starts empty, uses a separate profile and channel directory, and does not take automatic updates. Build it with [the Windows instructions](packaging/README.md). Never install a preview over an existing app.
+
+Press **Ctrl+3**. Dorothy can distinguish two topics when the same contact gives consistently opposite feedback, test an earlier conclusion on 12 later observations and compare two bodily predictions after waking. A topic replaces, rather than stacks with, the pooled signal. Private feedback needs separate opt-in per channel. The same seven layers make one decision. No persona, value or preferred action is supplied.
+
+In synthetic desktop comparisons the topic changed the selected response at a controlled draw. Sleep corrections reduced prediction error by 3.20% on 89 affected pairs but only 0.062% across all 1,560 eligible pairs. These are not measurements of human satisfaction. None of the three V6A experiments qualified for the app. [Methods and results](continuity/SITUATED.md) · [V6A research](research/v6a/README.md)
+
 **2.2.0 · Experience learning, self-assessment and short-term goals** (2.1 + 2.2). Press **Ctrl+3** to inspect a correction, a later attempt to check the same topic, and the evidence for its result. The desktop can answer “你怎么看自己？” and “你现在有什么目标？” locally. Silence is not a verdict. Withdrawing a source removes dependent claims, not the conversation.
 
 A 1,826-parameter network can now learn nonlinear corrections per individual/contact, alongside 444 existing coefficients. It must outperform both alternatives before it can influence predictions. Explicit conversational feedback is evaluated separately; no persona, values or action preference are seeded. This is evidence-based self-monitoring, not a claim of sentience. [Design, tests and limits](continuity/JOINT.md) · [Numerical holdout](continuity/EXPERIENCE_NET.md)
@@ -30,7 +38,7 @@ A local-first Windows desktop companion for studying how different histories cha
 
 ![Welcome screen](Dorothy/evidence/01-welcome.png)
 
-## Building the current desktop (2.2.0)
+## Building this branch (2.4.0)
 
 The portable entry point is [continuity/build_v5f.py](continuity/build_v5f.py). It integrates features into a clean copy without overwriting the baseline. Follow the [Windows build instructions](packaging/README.md) and [release workflow](.github/workflows/portable.yml) for pinned prerequisites and offline verification. [Desktop follow-up experiments](continuity/GROWTH_FOLLOWUP.md) distinguish changes in the strength of a learned association from actual reversals. The numerical holdout does not measure human conversations.
 
